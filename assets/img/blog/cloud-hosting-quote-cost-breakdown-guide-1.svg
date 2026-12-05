@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Five cost layers of a cloud hosting quote">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bg)"/>
+  <text x="40" y="52" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Anatomy of an Accurate Cloud Hosting Quote</text>
+  <text x="40" y="76" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Verify all five layers before comparing provider proposals or signing an annual commitment</text>
+
+  <!-- Layer 1 -->
+  <rect x="40" y="102" width="345" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="40" y="102" width="6" height="84" rx="3" fill="#3b82f6"/>
+  <text x="62" y="130" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. COMPUTE &amp; CPU TIER</text>
+  <text x="62" y="152" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Dedicated vs. Shared vCPU &amp; RAM</text>
+  <text x="62" y="172" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Check steal time, clock speed, and ECC memory</text>
+
+  <!-- Layer 2 -->
+  <rect x="415" y="102" width="345" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="415" y="102" width="6" height="84" rx="3" fill="#06b6d4"/>
+  <text x="437" y="130" fill="#67e8f9" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. STORAGE &amp; IOPS</text>
+  <text x="437" y="152" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="15" font-weight="600">NVMe Capacity, IOPS &amp; Snapshots</text>
+  <text x="437" y="172" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Audit burst vs. sustained read/write throughput</text>
+
+  <!-- Layer 3 -->
+  <rect x="40" y="204" width="345" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="40" y="204" width="6" height="84" rx="3" fill="#10b981"/>
+  <text x="62" y="232" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3. NETWORK &amp; EGRESS</text>
+  <text x="62" y="254" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Outbound TB, Port Speed &amp; Overages</text>
+  <text x="62" y="274" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Confirm per-GB overage fees and DDoS filtering</text>
+
+  <!-- Layer 4 -->
+  <rect x="415" y="204" width="345" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="415" y="204" width="6" height="84" rx="3" fill="#f59e0b"/>
+  <text x="437" y="232" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4. BACKUPS &amp; RECOVERY</text>
+  <text x="437" y="254" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Off-Site Retention &amp; Restore SLA</text>
+  <text x="437" y="274" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Separate local snapshots from remote backups</text>
+
+  <!-- Layer 5 (Full width) -->
+  <rect x="40" y="306" width="720" height="84" rx="10" fill="#0f172a" stroke="url(#accent)" stroke-width="2"/>
+  <text x="64" y="334" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="12" font-weight="700">5. SOFTWARE &amp; CONTROL PANEL LICENSING</text>
+  <text x="64" y="357" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Decouple Infrastructure from Panel, OS, Web Server &amp; Backup Licenses</text>
+  <text x="64" y="377" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Use independent automated IP licensing (cPanel, CloudLinux, LiteSpeed, JetBackup, WHMCS) to avoid vendor lock-in</text>
+</svg>
