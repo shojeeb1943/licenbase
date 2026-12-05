@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="cPanel Admin vs Pro vs Plus vs Premier VPS tier comparison">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bg1)"/>
+  <text x="40" y="50" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">cPanel &amp; WHM VPS Tier Sizing Matrix</text>
+  <text x="40" y="74" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Pick the tier that matches active cPanel accounts rather than paying for unused capacity</text>
+
+  <rect x="40" y="104" width="165" height="270" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="58" y="138" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="13" font-weight="700">ADMIN</text>
+  <text x="58" y="172" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Up to 5</text>
+  <text x="58" y="194" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">cPanel Accounts</text>
+  <text x="58" y="236" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Best for:</text>
+  <text x="58" y="256" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">Single business</text>
+  <text x="58" y="274" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">or 2–5 client sites</text>
+  <text x="58" y="316" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">VPS: 2–4 GB RAM</text>
+
+  <rect x="225" y="104" width="165" height="270" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="243" y="138" fill="#22d3ee" font-family="system-ui, sans-serif" font-size="13" font-weight="700">PRO</text>
+  <text x="243" y="172" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Up to 30</text>
+  <text x="243" y="194" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">cPanel Accounts</text>
+  <text x="243" y="236" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Best for:</text>
+  <text x="243" y="256" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">Web agencies &amp;</text>
+  <text x="243" y="274" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">growing dev teams</text>
+  <text x="243" y="316" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">VPS: 4–8 GB RAM</text>
+
+  <rect x="410" y="104" width="165" height="270" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="428" y="138" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="700">PLUS</text>
+  <text x="428" y="172" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Up to 50</text>
+  <text x="428" y="194" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">cPanel Accounts</text>
+  <text x="428" y="236" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Best for:</text>
+  <text x="428" y="256" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">Small resellers &amp;</text>
+  <text x="428" y="274" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">mid-size VPS hosts</text>
+  <text x="428" y="316" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">VPS: 8–16 GB RAM</text>
+
+  <rect x="595" y="104" width="165" height="270" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="613" y="138" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">PREMIER</text>
+  <text x="613" y="172" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">100+</text>
+  <text x="613" y="194" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">cPanel Accounts</text>
+  <text x="613" y="236" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Best for:</text>
+  <text x="613" y="256" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">Shared hosting</text>
+  <text x="613" y="274" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">providers &amp; nodes</text>
+  <text x="613" y="316" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">VPS/Metal: 16+ GB</text>
+</svg>
