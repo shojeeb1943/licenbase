@@ -752,6 +752,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://licenbase.com/blog/cloud-hosting-quote-cost-breakdown-guide</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://licenbase.com/assets/img/og/blog-cloud-hosting-quote-cost-breakdown-guide.png</image:loc>
+      <image:title>Cloud Hosting Quote: Cost Breakdown Guide</image:title>
+      <image:caption>Learn how to build and compare a cloud hosting quote across compute, NVMe storage, egress, backups, and IP-based server licenses without hidden fees.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://licenbase.com/blog/cloudlinux-license-calculator-budget-server-os-costs</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.7</priority>
@@ -1382,6 +1392,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://licenbase.com/blog/cpanel-tier-guide-admin-pro-plus-premier</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://licenbase.com/assets/img/og/blog-cpanel-tier-guide-admin-pro-plus-premier.png</image:loc>
+      <image:title>cPanel Admin vs Pro vs Plus vs Premier Guide</image:title>
+      <image:caption>Compare cPanel Admin, Pro, Plus, and Premier account limits, CloudLinux compatibility, and VPS licensing costs so you pick the right tier.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://licenbase.com/blog/cpanel-vps-cost-configuration-practical-guide</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.7</priority>
@@ -1939,6 +1959,16 @@
       <image:loc>https://licenbase.com/assets/img/og/blog-fix-unusually-high-failed-login-attempts-whm.png</image:loc>
       <image:title>Fix High Failed Login Attempts WHM</image:title>
       <image:caption>Fix the &#x27;Unusually high number of failed login attempts&#x27; alert in WHM. Learn how to configure cPHulk, unblock admin IPs, and stop brute-force attacks.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://licenbase.com/blog/fix-virtualizor-license-sync-error-vps-node</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://licenbase.com/assets/img/og/blog-fix-virtualizor-license-sync-error-vps-node.png</image:loc>
+      <image:title>Fix Virtualizor License Sync Error on VPS Node</image:title>
+      <image:caption>Troubleshoot and fix Virtualizor license sync errors, expired key warnings, firewall blocks, and IP mismatches on KVM, OpenVZ, and Proxmox nodes.</image:caption>
     </image:image>
   </url>
   <url>
