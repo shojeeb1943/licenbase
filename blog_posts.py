@@ -67194,3 +67194,10 @@ Total Required Storage = 75 + 92.4 = 167.4 GB</code></pre>
 """
 })
 
+from blog_store import load_json_posts as _load_json_posts
+
+_existing_slugs = {p["slug"] for p in POSTS}
+for _jp in _load_json_posts():
+    if _jp["slug"] not in _existing_slugs:
+        POSTS.append(_jp)
+        _existing_slugs.add(_jp["slug"])
