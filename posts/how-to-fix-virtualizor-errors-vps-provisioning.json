@@ -1,0 +1,53 @@
+{
+  "slug": "how-to-fix-virtualizor-errors-vps-provisioning",
+  "title": "How to Fix Virtualizor Errors: VPS Provisioning Solutions",
+  "seo_title": "Fix Virtualizor Errors: VPS Provisioning Guide",
+  "description": "Resolve common Virtualizor VPS provisioning errors: fix storage pool locks, bridge networking failures, VNC console disconnects, and WHMCS API timeouts.",
+  "excerpt": "Troubleshoot common Virtualizor VPS errors: storage allocation bugs, network bridge drops, OS template download failures, and WHMCS API sync fixes.",
+  "category": "How-to",
+  "date": "2026-10-13",
+  "updated": "2026-10-13",
+  "image_alt": "Virtualizor VPS provisioning diagnostic flowchart covering storage and bridge network",
+  "og": {
+    "headline": "Fix Virtualizor Errors",
+    "icon": "layout-grid",
+    "subtitle": "VPS Provisioning & Network Troubleshooting"
+  },
+  "related": [
+    [
+      "virtualizor-license",
+      "Virtualizor License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "whmcs-license",
+      "WHMCS License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why does Virtualizor return 'Could not create storage' during VPS provisioning?",
+      "This occurs when your LVM Volume Group has run out of unallocated extents or is locked by a stale process. Run `vgs` and `lvs` via SSH to verify free physical space, and ensure the storage pool path configured in Virtualizor matches your active drive mount."
+    ],
+    [
+      "How do I fix the 'Could not add IP to bridge' network error in Virtualizor?",
+      "This error happens when the physical ethernet interface is disconnected from the bridge device (viifbr0 or br0). Check `/etc/sysconfig/network-scripts` or Netplan to verify bridge bindings, and run `systemctl restart virtnetwork` to rebuild virtual interfaces."
+    ],
+    [
+      "What causes WHMCS to time out when provisioning a Virtualizor VPS?",
+      "WHMCS provisioning timeouts typically stem from firewall restrictions blocking TCP port 4085 or port 4084 between your WHMCS billing server and the Virtualizor master node, or incorrect API key/API secret credentials."
+    ],
+    [
+      "How do I refresh an expired Virtualizor license on a Linux node?",
+      "Log in via SSH as root and execute `php /usr/local/virtualizor/scripts/license.php`. If your IP is registered with LicenBase, Virtualizor syncs with the licensing server and renews instantly."
+    ],
+    [
+      "Can Virtualizor run cPanel VPS templates out of the box?",
+      "Yes. Virtualizor supports pre-built AlmaLinux 8/9 and Ubuntu operating system templates. Once the VM boots, you can automate cPanel installation via Virtualizor post-install bash scripts."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\"><strong>Virtualizor</strong> is one of the most powerful, feature-rich hypervisor management panels in the hosting industry, enabling system administrators to deploy KVM, Xen, and OpenVZ/LXC virtual private servers automatically from a single master dashboard. However, when automated provisioning fails—whether due to storage volume group locks, broken Linux bridge networking, or WHMCS API synchronization timeouts—new customer orders can stall, frustrating clients and increasing tier-1 support tickets. This troubleshooting guide walks you through diagnosing and fixing the most frequent Virtualizor VPS provisioning errors.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Storage Pool Errors: 'Could Not Create Storage' and LVM Locks</h2>\n  <p>The most common provisioning roadblock occurs when Virtualizor cannot allocate logical storage volumes for a newly requested virtual machine. Symptoms include error messages such as <code>\"Could not allocate storage\"</code> or <code>\"Storage Volume Group not found\"</code>.</p>\n  <p>To diagnose and fix storage pool failures via SSH:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># 1. Inspect physical and volume group free space\nvgs &amp;&amp; pvs\n\n# 2. Check for active volume group locks\nls -la /var/lock/lvm/\nrm -f /var/lock/lvm/*\n\n# 3. Rescan all volume groups\nvgscan &amp;&amp; vgchange -ay\n\n# 4. Verify Virtualizor storage config in admin dashboard\n# Navigate to: Storage &gt; List Storage &gt; Verify VG Name Matches System VG</code></pre>\n  <p>Ensure that thin-pool metadata allocations have not exceeded 95% capacity, which can freeze QEMU/KVM disk creation.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/how-to-fix-virtualizor-errors-vps-provisioning-1.svg\" alt=\"Virtualizor VPS provisioning diagnostic flowchart covering storage and bridge network\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Virtualizor VPS provisioning diagnostic flowchart and terminal commands.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Network Bridge Failures: 'Could Not Add IP to Bridge'</h2>\n  <p>When Virtualizor creates a KVM guest, it binds the virtual NIC (tap interface) to a host network bridge—typically named <code>viifbr0</code> or <code>br0</code>. If network scripts are misconfigured, provisioning aborts immediately.</p>\n  <p>To repair broken bridge networking on RHEL/AlmaLinux:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># 1. Verify bridge status and active port bindings\nbrctl show\n\n# 2. Restart Virtualizor's internal networking daemon\nsystemctl restart virtnetwork\n\n# 3. Verify IP Pool subnet and gateway in WHMCS / Virtualizor\n# Admin Panel &gt; IP Pool &gt; Ensure Gateway, Netmask, and IP range match host subnet</code></pre>\n  <p>If you are deploying on Hetzner or OVH bare-metal dedicated servers, remember that virtual MAC addresses must be assigned to each secondary IP before bridge traffic will route through the hypervisor gateway.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. WHMCS Provisioning Timeouts and API Authentication Errors</h2>\n  <p>If client orders fail to create automatically in WHMCS, check the <strong>Module Log</strong> under <em>Utilities &gt; Logs &gt; Module Log</em>. Common root causes include:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Firewall Port Blocking:</strong> Virtualizor communicates over ports <strong>4084</strong> (plain) and <strong>4085</strong> (SSL). Ensure your dedicated server firewall allows incoming connections on port 4085 from your WHMCS billing server IP.</li>\n    <li><strong>Invalid API Credentials:</strong> In Virtualizor, navigate to <em>Configuration &gt; Admin ACL &gt; API Credentials</em>, regenerate your API Key and Secret, and update your WHMCS Server settings.</li>\n    <li><strong>Incompatible Plan ID:</strong> Verify that the Plan ID specified in WHMCS module settings matches an active plan in Virtualizor.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. VNC Console Disconnects and NoVNC WebSocket Errors</h2>\n  <p>When clients click \"VNC\" in their client portal and receive a blank black screen or <code>\"Failed to connect to server\"</code> error, the issue is usually an unmapped SSL certificate or blocked WebSocket port:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># 1. Restart NoVNC proxy service\nsystemctl restart virtualizor\n\n# 2. Ensure ports 5900 to 6000 are open in CSF / iptables\n# Edit /etc/csf/csf.conf and add 5900:6000 to TCP_IN, then reload:\ncsf -r</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Refreshing and Maintaining an Authorized Virtualizor License</h2>\n  <p>If provisioning stalls with a <code>\"License Expired\"</code> notification in the admin header, your license status must be refreshed:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Force license update from LicenBase automated gateway\nphp /usr/local/virtualizor/scripts/license.php</code></pre>\n  <p>LicenBase provides genuine automated IP <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor licenses</a> starting from just $4.00/month for KVM, Xen, and OpenVZ hypervisors. Combine your Virtualizor infrastructure with our <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel licenses</a> and <a href=\"/whmcs-license\" class=\"text-blue-600 font-semibold hover:underline\">WHMCS licensing solutions</a> to deliver fully automated, profitable VPS hosting services.</p>\n</section>"
+}

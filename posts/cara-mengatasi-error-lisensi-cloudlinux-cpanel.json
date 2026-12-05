@@ -1,0 +1,53 @@
+{
+  "slug": "cara-mengatasi-error-lisensi-cloudlinux-cpanel",
+  "title": "Cara Mengatasi Error Lisensi CloudLinux pada Server cPanel",
+  "seo_title": "Mengatasi Error Lisensi CloudLinux cPanel",
+  "description": "Langkah praktis memperbaiki error lisensi CloudLinux di cPanel: kode 401 Unauthorized, cl-rhn-check gagal, sinkronisasi jam NTP & pembaruan kernel LVE.",
+  "excerpt": "Panduan troubleshooting lengkap lisensi CloudLinux tidak aktif di cPanel: diagnosa cl-rhn-check, perbaikan waktu NTP, dan pemulihan CageFS seketika.",
+  "category": "How-to",
+  "date": "2026-10-15",
+  "updated": "2026-10-15",
+  "image_alt": "Diagram pemecahan masalah error lisensi CloudLinux pada server cPanel VPS",
+  "og": {
+    "headline": "Error CloudLinux cPanel",
+    "icon": "cpu",
+    "subtitle": "Panduan Mengatasi Lisensi Tidak Aktif VPS"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ]
+  ],
+  "faq": [
+    [
+      "Apa penyebab utama lisensi CloudLinux tiba-tiba tidak aktif?",
+      "Penyebab paling umum adalah ketidakcocokan waktu server (NTP clock drift) yang menyebabkan kegagalan SSL handshake, IP server berubah tanpa re-issue lisensi, firewall memblokir port 443 keluar, atau token registrasi kadaluarsa."
+    ],
+    [
+      "Bagaimana cara memeriksa apakah lisensi CloudLinux aktif?",
+      "Jalankan perintah cl-rhn-check --check atau cldiag --check-license melalui terminal SSH sebagai root. Jika tidak ada pesan error yang muncul, lisensi Anda berstatus valid."
+    ],
+    [
+      "Apakah CageFS akan berhenti bekerja jika lisensi CloudLinux expired?",
+      "CageFS akan tetap membatasi akses file secara lokal sementara waktu, namun Anda tidak akan dapat menambah user baru, mengupdate package, atau menggunakan PHP Selector sampai lisensi diaktifkan kembali."
+    ],
+    [
+      "Bagaimana cara memperbaiki error 401 Unauthorized pada cl-rhn-check?",
+      "Error 401 menandakan bahwa IP server belum terdaftar di LicenBase atau lisensi belum di-refresh. Jalankan skrip re-aktivasi LicenBase dan pastikan IP publik server sesuai dengan yang terdaftar di client dashboard."
+    ],
+    [
+      "Apakah perbaikan lisensi CloudLinux memerlukan reboot server?",
+      "Tidak. Sinkronisasi lisensi dan registrasi ulang RHN berjalan secara dinamis tanpa memerlukan reboot sistem atau downtime pada website klien."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Bagi administrator sistem yang mengelola server cPanel &amp; WHM dengan sistem operasi CloudLinux, pesan peringatan \"CloudLinux license is invalid\" atau \"License has expired\" dapat menimbulkan kepanikan. Masalah lisensi yang tidak aktif bukan hanya mematikan fitur LVE Manager dan pembaruan paket di WHM, tetapi juga dapat mengganggu fungsionalitas CageFS, PHP Selector, dan MySQL Governor. Namun, sebagian besar kegagalan lisensi CloudLinux bukan disebabkan oleh kerusakan sistem, melainkan oleh faktor sepele seperti ketidakcocokan jam server (NTP), pemblokiran port firewall, atau IP publik yang belum tersinkronisasi. Dalam panduan troubleshooting teknis ini, kami memandu Anda <strong>cara mengatasi error lisensi CloudLinux pada server cPanel</strong> secara tuntas dalam hitungan menit.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Langkah 1: Diagnosa Status Lisensi dengan Perintah Resmi</h2>\n  <p>Sebelum melakukan tindakan perbaikan, cari tahu penyebab spesifik kegagalan lisensi dengan menjalankan perintah diagnostik melalui SSH sebagai root:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/usr/sbin/cl-rhn-check</code></pre>\n  <p>Jika lisensi valid, perintah di atas akan selesai tanpa menampilkan output apapun (silent exit). Namun, jika lisensi bermasalah, Anda akan melihat pesan seperti:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><code>XMLRPC Error 401: Unauthorized / Expired</code> &mdash; Menandakan IP server belum aktif di sistem verifikasi.</li>\n    <li><code>Certificate validation failed / Peer's Certificate issuer is not recognized</code> &mdash; Menandakan jam sistem server tidak akurat atau SSL root certificate kadaluarsa.</li>\n    <li><code>Connection timed out to rhn.cloudlinux.com</code> &mdash; Menandakan firewall lokal (seperti CSF atau iptables) memblokir koneksi keluar pada port 443.</li>\n  </ul>\n  <p>Anda juga dapat menjalankan utility diagnostik menyeluruh dengan perintah:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>cldiag --check-license</code></pre>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/cara-mengatasi-error-lisensi-cloudlinux-cpanel-1.svg\" alt=\"Diagram pemecahan masalah error lisensi CloudLinux pada server cPanel VPS\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Diagram alur pemecahan masalah dan perbaikan lisensi CloudLinux di cPanel.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Langkah 2: Sinkronkan Jam Server (NTP) dan Buka Port Firewall</h2>\n  <p>Lebih dari 40% error lisensi CloudLinux terjadi karena selisih waktu (clock drift) antara server lokal dan server lisensi CloudLinux. Perbaiki waktu server seketika menggunakan chrony atau ntpdate:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>chronyc -a makestep || ntpdate pool.ntp.org</code></pre>\n  <p>Pastikan juga firewall ConfigServer Security &amp; Firewall (CSF) mengizinkan koneksi HTTPS keluar ke jaringan repositori CloudLinux. Periksa file <code>/etc/csf/csf.conf</code> dan pastikan port 443 ada di parameter <code>TCP_OUT</code>, lalu restart CSF:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>csf -r</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Langkah 3: Registrasi Ulang dan Re-Aktivasi via LicenBase</h2>\n  <p>Jika IP server Anda telah terdaftar di LicenBase namun statusnya masih invalid, bersihkan cache lokal RHN dan jalankan registrasi ulang:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Bersihkan cache paket sistem dan file sertifikat lama:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>yum clean all &amp;&amp; rm -f /etc/sysconfig/rhn/systemid</code></pre>\n    </li>\n    <li>Jalankan skrip aktivasi LicenBase:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>curl -s -L https://licenbase.com/installer/cloudlinux.sh | bash</code></pre>\n    </li>\n    <li>Verifikasi kembali dengan perintah:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>cl-rhn-check &amp;&amp; cagefsctl --remount-all</code></pre>\n    </li>\n  </ol>\n  <p>LVE Manager dan CageFS Anda akan kembali normal tanpa memerlukan reboot server.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Memperbaiki Error Kernel LVE dan Modul CageFS Corrupt</h2>\n  <p>Jika lisensi telah berstatus aktif namun fitur LVE Manager atau CageFS masih menampilkan peringatan di WHM, lakukan langkah pemulihan modul berikut:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Verifikasi Kernel CloudLinux Aktif:</strong> Periksa kernel yang sedang berjalan dengan perintah <code>uname -r</code>. Pastikan output mengandung string <code>.lve.</code>. Jika masih kernel generik, reboot server dan pilih kernel CloudLinux pada menu GRUB.</li>\n    <li><strong>Inisialisasi Ulang CageFS Skeleton:</strong> Jalankan perintah <code>cagefsctl --force-update</code> untuk memperbarui seluruh template sandbox pengguna tanpa mengganggu file website yang ada.</li>\n    <li><strong>Periksa MySQL Governor Daemon:</strong> Pastikan service pengawas database berjalan normal dengan perintah <code>systemctl restart db_governor</code> dan pantau log aktivitas di <code>/var/log/db_governor.log</code>.</li>\n    <li><strong>Cek Lisensi PHP Selector:</strong> Pastikan paket alt-php terdaftar dengan benar melalui perintah <code>yum reinstall alt-php* -y</code> agar pelanggan cPanel dapat mengganti versi PHP secara mandiri.</li>\n  </ul>\n  <p>Kombinasikan CloudLinux Anda dengan <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">lisensi cPanel</a> murah dan akselerasi website dengan server web <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed</a>.</p>\n  <p>Lihat berbagai penawaran di <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">halaman diskon</a> kami, kenali layanan kami di halaman <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">tentang kami</a>, pahami komitmen kami di <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">kebijakan lisensi</a>, atau konsultasikan kendala Anda dengan tim support kami di <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">kontak kami</a>.</p>\n</section>"
+}

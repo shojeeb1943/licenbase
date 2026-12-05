@@ -1,0 +1,53 @@
+{
+  "slug": "cpanel-email-going-to-spam-fix-spf-dkim-rdns",
+  "title": "cPanel Email Going to Spam? Fix SPF, DKIM, DMARC & rDNS",
+  "seo_title": "cPanel Email Going to Spam? Fix SPF & DKIM",
+  "description": "Stop cPanel emails landing in spam. Configure SPF, DKIM, DMARC, and PTR reverse DNS records properly to ensure 100% inbox delivery in 2026.",
+  "excerpt": "Fix cPanel email deliverability issues: step-by-step setup for SPF, DKIM 2048-bit keys, strict DMARC, and data center PTR reverse DNS.",
+  "category": "How-to",
+  "date": "2026-10-14",
+  "updated": "2026-10-14",
+  "image_alt": "cPanel email deliverability and authentication DNS verification flow",
+  "og": {
+    "headline": "cPanel Email Spam Fix",
+    "icon": "shield-check",
+    "subtitle": "Fix SPF, DKIM, DMARC and Reverse DNS"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ],
+    [
+      "deals",
+      "License Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "Why do emails sent from my cPanel VPS land in Gmail or Outlook spam?",
+      "Major email providers (Google, Microsoft, Yahoo) require strict sender authentication. If your domain lacks a valid SPF record, a signed 2048-bit DKIM key, an aligned DMARC policy, or a valid Reverse DNS (PTR) record matching your server hostname, your messages are automatically quarantined as spam."
+    ],
+    [
+      "How do I enable DKIM and SPF in cPanel for all accounts?",
+      "In cPanel, go to *Email Deliverability*. Click *Manage* next to the domain to view the recommended SPF and DKIM DNS records. In WHM, you can automate this across all domains under *DNS Functions > Enable DKIM/SPF Globally*."
+    ],
+    [
+      "Where do I configure Reverse DNS (PTR record) for my server?",
+      "Reverse DNS cannot be configured in cPanel; it must be set in your VPS or cloud hosting provider's control panel (Hetzner, OVH, DigitalOcean, Linode) where your public IPv4 address is assigned. Map your IPv4 address directly to your server FQDN hostname."
+    ],
+    [
+      "What is a safe initial DMARC record for a cPanel domain?",
+      "Start with monitoring mode: `v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com`. Once you verify that all legitimate emails pass SPF and DKIM alignment, upgrade the policy to `p=quarantine` or `p=reject`."
+    ],
+    [
+      "Can LicenBase help with email security licensing?",
+      "Yes. LicenBase provides wholesale licensing for cPanel and security add-ons like CloudLinux and Imunify360, giving you automated malware defense and outbound spam monitoring to keep your server IP off global blacklists."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Email deliverability has undergone a massive transformation. Leading email service providers—including Google, Yahoo, and Microsoft—now enforce strict, mandatory sender authentication standards. If your cPanel VPS sends transactional notifications, client invoices, or marketing campaigns without proper DNS authentication, your messages will be silently discarded or routed directly into recipients' spam and junk folders. Fixing poor email deliverability is not a matter of luck; it requires configuring four essential cryptographic and DNS verification pillars: <strong>SPF, DKIM, DMARC, and Reverse DNS (PTR)</strong>. Here is the step-by-step sysadmin runbook to resolve cPanel email deliverability issues and achieve pristine inbox placement in 2026.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">The Four Pillars of Modern Email Deliverability</h2>\n  <p>To pass modern spam filters, every outbound email must satisfy four distinct authentication checks:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>SPF (Sender Policy Framework):</strong> A DNS TXT record declaring which IP addresses are authorized to send mail on behalf of your domain name.</li>\n    <li><strong>DKIM (DomainKeys Identified Mail):</strong> A public-private cryptographic key pair that signs email headers in Exim, guaranteeing the message was not modified in transit.</li>\n    <li><strong>DMARC (Domain-based Message Authentication):</strong> An instruction set telling receiving mail servers how to handle emails that fail SPF or DKIM checks.</li>\n    <li><strong>rDNS / PTR (Reverse DNS):</strong> A data center network record verifying that your sending server IP points back to its declared hostname.</li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/cpanel-email-going-to-spam-fix-spf-dkim-rdns-1.svg\" alt=\"cPanel email deliverability and authentication DNS verification flow\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Four mandatory sender authentication layers required for 100% email inbox delivery.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Configure Proper SPF Records in cPanel DNS</h2>\n  <p>Navigate to <em>cPanel &gt; Email Deliverability</em>. Locate your domain and click <strong>Manage</strong>. Ensure your SPF TXT record includes your server's primary public IPv4 and IPv6 addresses:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Typical SPF TXT record:\nv=spf1 ip4:198.51.100.25 +a +mx ~all\n\n# If using external relay services like SendGrid or Mailgun, include them:\nv=spf1 ip4:198.51.100.25 include:sendgrid.net ~all</code></pre>\n  <p>Never create more than one SPF TXT record for a single domain name, as having multiple SPF records immediately invalidates authentication according to RFC standards.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Generate 2048-Bit DKIM Keys in WHM</h2>\n  <p>DKIM adds an encrypted signature to every outbound message. Older 1024-bit keys are increasingly flagged by Gmail as weak; modern cPanel instances default to robust 2048-bit RSA keys.</p>\n  <p>Enable DKIM across your entire server via SSH:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Enable DKIM and SPF for all existing cPanel users\n/usr/local/cpanel/bin/whmapi1 enable_support_for_all_users_domains\n\n# Test DKIM record publication in DNS\ndig TXT default._domainkey.yourdomain.com +short</code></pre>\n  <p>Ensure the public key published in DNS matches the private key stored inside <code>/var/cpanel/domain_keys/private/</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Implement and Align DMARC Policies</h2>\n  <p>Google and Yahoo mandate DMARC records for bulk and transactional senders. Add a DNS TXT record named <code>_dmarc.yourdomain.com</code>:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Initial monitoring policy (recommended for the first 30 days):\nv=DMARC1; p=none; sp=none; rua=mailto:dmarc-reports@yourdomain.com; pct=100\n\n# Strict enforcement policy once deliverability is verified:\nv=DMARC1; p=quarantine; rua=mailto:dmarc-reports@yourdomain.com; adkim=r; aspf=r</code></pre>\n  <p>Monitoring reports notify you if unauthorized third parties attempt to spoof emails using your brand name.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Set Up Forward-Confirmed Reverse DNS (FCrDNS)</h2>\n  <p>Missing or mismatched Reverse DNS (PTR) is the number one cause of immediate email rejection by Outlook and Spamhaus. A valid setup requires bidirectional symmetry:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li><strong>Forward DNS (A record):</strong> <code>server.yourdomain.com</code> must resolve to your VPS IPv4 address (<code>198.51.100.25</code>).</li>\n    <li><strong>Reverse DNS (PTR record):</strong> In your cloud console (Hetzner, OVH, Vultr, DigitalOcean), set the PTR record for <code>198.51.100.25</code> to point exactly to <code>server.yourdomain.com</code>.</li>\n    <li><strong>Exim Banner Match:</strong> In WHM under <em>Exim Configuration Manager</em>, ensure the SMTP HELO/EHLO greeting banner announces <code>server.yourdomain.com</code>.</li>\n  </ol>\n  <p>Verify your PTR record using the terminal:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code>dig -x 198.51.100.25 +short\n# Must return: server.yourdomain.com.</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Check Real-Time Blacklists (RBLs) and Outbound Spam Limits</h2>\n  <p>If your VPS inherited an IP address previously abused by spammers, check your IP against major blacklists using Spamhaus and MXToolbox. In WHM, set outbound email limits per domain to prevent compromised WordPress sites from spewing spam:</p>\n  <p>Navigate to <em>WHM &gt; Tweak Settings &gt; Mail</em> and set <strong>Max hourly emails per domain</strong> to a reasonable threshold (e.g., 100 to 200).</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Build a Bulletproof Mail Server with LicenBase</h2>\n  <p>Delivering emails reliably requires a rock-solid control panel foundation. LicenBase provides genuine wholesale IP licensing for <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM</a> starting at just $4.00/month, allowing you to configure enterprise-grade Exim mail handling and automated DKIM signatures effortlessly.</p>\n  <p>Combine cPanel with a <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a> to prevent runaway scripts from hijacking server resources. Explore our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo discount packages</a>, visit our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about page</a>, review our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">licensing policies</a>, or <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact our 24/7 technical team</a> for email server setup guidance.</p>\n</section>"
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "turkiye-reseller-hosting-icin-en-iyi-lisans-paketleri",
+  "title": "Türkiye Reseller Hosting İçin En İyi Lisans Paketleri ve Tasarruf",
+  "seo_title": "Reseller Hosting İçin En İyi Lisans Paketleri",
+  "description": "Türkiye'de reseller hosting altyapısı kurarken gereken lisanslar: cPanel, LiteSpeed, CloudLinux, WHMCS paket indirimleri ve sabit gider tasarrufu rehberi.",
+  "excerpt": "Reseller hosting için en uygun lisans kombinasyonları: cPanel, LiteSpeed, CloudLinux ve WHMCS ile %70 maliyet avantajı.",
+  "category": "Guide",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "Türkiye reseller hosting için en iyi lisans paketleri ve kombine tasarruf",
+  "og": {
+    "headline": "Reseller Lisans Paketleri",
+    "icon": "layers",
+    "subtitle": "Türkiye hosting altyapısı için rehber"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM Lisansı"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed Lisansı"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux Lisansı"
+    ],
+    [
+      "whmcs-license",
+      "WHMCS Lisansı"
+    ]
+  ],
+  "faq": [
+    [
+      "Profesyonel bir reseller hosting sunucusunda hangi yazılımlar bulunmalıdır?",
+      "Sektör standardı bir bayi hosting sunucusunda cPanel & WHM (kontrol paneli), LiteSpeed Web Server (WordPress hızlandırma), CloudLinux OS (müşteri izolasyonu ve LVE kaynak sınırı), Imunify360 (güvenlik ve antivirüs) ve WHMCS (otomasyon ve faturalama) bulunmalıdır."
+    ],
+    [
+      "Reseller hosting satarken CloudLinux neden zorunludur?",
+      "CloudLinux olmadan standart bir sunucuda bir müşteri sitelerinden birine saldırı aldığında veya aşırı MySQL sorgusu çalıştırdığında tüm sunucu kilitlenir ve diğer tüm reseller müşterileri kesinti yaşar. CloudLinux her hesabı izole ederek sunucu kararlılığını garanti eder."
+    ],
+    [
+      "LicenBase'den lisans paketi almak aylık ne kadar tasarruf sağlar?",
+      "Resmi perakende fiyatlarla cPanel, LiteSpeed, CloudLinux ve WHMCS lisanslarının toplam maliyeti aylık $120 ila $160 (yaklaşık 4.200 TL - 5.600 TL) arasındadır. LicenBase toptan lisanslama ile aynı altyapıyı aylık sadece $15 - $16 (yaklaşık 550 TL) karşılığında kurabilir, yılda 40.000 TL'den fazla tasarruf edebilirsiniz."
+    ],
+    [
+      "Lisanslar Türkiye'deki veri merkezlerinde (DGN, Radore, PlusClouds vb.) çalışır mı?",
+      "Evet. LicenBase IP lisanslama sistemi Türkiye dahil dünya genelindeki tüm veri merkezleri, bulut sağlayıcıları (Hetzner, OVH, DigitalOcean) ve yerel sunucular ile %100 tam uyumlu çalışır."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Türkiye'de web tasarım ajansları, serbest çalışan yazılımcılar ve hosting girişimcileri için <strong>bayi (reseller) hosting hizmeti sunmak</strong>, düzenli ve yüksek karlı bir pasif gelir modeli oluşturmanın en etkili yollarından biridir. Kendi müşterilerinize veya alt bayilerinize kurumsal web barındırma hizmeti sağlarken sunucunuzun kesintisiz, hızlı ve güvenli çalışması marka itibarınız için hayati önem taşır. Ancak günümüzde profesyonel bir reseller hosting altyapısı kurmak; kontrol panelinden web sunucusuna, işletim sistemi güvenliğinden faturalama otomasyonuna kadar birden fazla lisansın bir arada çalışmasını gerektirir. Döviz kurlarının yüksek olduğu bu dönemde resmi perakende lisans ücretleri girişimcilerin belini bükmektedir. Bu kapsamlı rehberde, Türkiye reseller hosting pazarı için en ideal lisans bileşenlerini ve LicenBase ile bu yığını en uygun maliyetle nasıl kuracağınızı açıklıyoruz.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Başarılı Bir Reseller Sunucusunun 4 Temel Direği</h2>\n  <p>Müşteri memnuniyetini garanti altına almak ve destek taleplerini asgari düzeyde tutmak için reseller sunucunuzda şu dört temel bileşenin bulunması şarttır:</p>\n  <div class=\"overflow-x-auto rounded-xl border border-gray-200\">\n    <table class=\"w-full text-left text-sm text-gray-600\">\n      <thead class=\"bg-gray-50 text-xs font-bold uppercase text-gray-700\">\n        <tr>\n          <th class=\"p-3\">Bileşen</th>\n          <th class=\"p-3\">Önerilen Yazılım</th>\n          <th class=\"p-3\">Temel Görevi</th>\n          <th class=\"p-3\">LicenBase Fiyatı</th>\n        </tr>\n      </thead>\n      <tbody class=\"divide-y divide-gray-100\">\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">1. Kontrol Paneli</td>\n          <td class=\"p-3 font-semibold text-blue-600\">cPanel &amp; WHM</td>\n          <td class=\"p-3\">Bayi yetkilendirmesi ve müşteri arayüzü</td>\n          <td class=\"p-3 text-emerald-600 font-semibold\">$4.00/ay</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">2. Web Sunucusu</td>\n          <td class=\"p-3 font-semibold text-emerald-600\">LiteSpeed Enterprise</td>\n          <td class=\"p-3\">WordPress LSCache hızlandırma ve düşük CPU</td>\n          <td class=\"p-3 text-emerald-600 font-semibold\">$4.00/ay</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">3. İşletim Sistemi</td>\n          <td class=\"p-3 font-semibold text-purple-600\">CloudLinux OS</td>\n          <td class=\"p-3\">LVE kaynak izolasyonu ve CageFS güvenliği</td>\n          <td class=\"p-3 text-emerald-600 font-semibold\">$4.00/ay</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">4. Müşteri Otomasyonu</td>\n          <td class=\"p-3 font-semibold text-amber-600\">WHMCS Faturalama</td>\n          <td class=\"p-3\">Otomatik sipariş, fatura ve hesap açılışı</td>\n          <td class=\"p-3 text-emerald-600 font-semibold\">$4/ay veya $20 ömürlük</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/turkiye-reseller-hosting-icin-en-iyi-lisans-paketleri-1.svg\" alt=\"Türkiye reseller hosting için en iyi lisans paketleri ve kombine tasarruf\" width=\"960\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Türkiye bayi hosting sunucuları için 4 temel lisans yığını ve maliyet yapısı.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Neden cPanel Reseller Hosting İçin Vazgeçilmezdir?</h2>\n  <p>Türkiye'deki son kullanıcılar ve web tasarımcılar hosting satın alırken ilk olarak kontrol panelinin cPanel olup olmadığını sorarlar. Bir <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel lisansı</a> ile donatılmış sunucuda:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>WHM üzerinden bayilerinize özel paket limitleri (disk, trafik, hesap adedi) tanımlayabilirsiniz.</li>\n    <li>Bayileriniz kendi müşterileri için bağımsız cPanel hesapları oluşturabilir ve şifre sıfırlamalarını kendileri yönetebilir.</li>\n    <li>Ücretsiz AutoSSL sertifikası sayesinde her yeni eklenen alan adı anında HTTPS güvenliğine kavuşur.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. CloudLinux ve LiteSpeed İkilisi: Kararlılık ve Hız</h2>\n  <p>Paylaşımlı ve reseller hosting ortamlarının en büyük kabusu, tek bir müşterinin tüm sunucuyu yavaşlatmasıdır. Bu sorunu ortadan kaldıran iki teknoloji:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>CloudLinux OS:</strong> Bir <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux lisansı</a>, her cPanel hesabına özel CPU, RAM ve giriş işlemi sınırı koyar. Bir sitede aşırı trafik veya veritabanı kilitlenmesi olsa bile yalnızca o siteye 503 hatası verilir; komşu bayiler ve müşteriler hiçbir yavaşlama hissetmez.</li>\n    <li><strong>LiteSpeed Web Server:</strong> Bir <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed lisansı</a>, sunucunun saniyede binlerce isteği saliseler içinde yanıtlamasını sağlar. Bayilerinizin müşterilerine \"10 kat hızlı WordPress hosting\" pazarlaması yapmasına olanak tanır.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. WHMCS ile 7/24 Otonom Satış Sistemi</h2>\n  <p>İşinizi büyütmek için siparişleri manuel onaylamak yerine bir <a href=\"/whmcs-license\" class=\"text-blue-600 font-semibold hover:underline\">WHMCS lisansı</a> kurarak tüm süreci otomatikleştirin. Müşteriniz sitenizden kredi kartıyla ödeme yaptığı anda WHMCS sunucunuza bağlanır, cPanel hesabını anında oluşturur ve giriş bilgilerini otomatik e-posta ile iletir. Üstelik LicenBase ile sınırsız müşteri destekleyen ömürlük lisansa tek seferde sadece $20 ödeyerek sahip olabilirsiniz.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. İki Kademeli Bayilik ve WHMReseller Eklentisi Avantajı</h2>\n  <p>Reseller hosting hizmetinizi bir adım öteye taşımak ve müşterilerinize alt bayilik (Master Reseller veya Alpha Reseller) satmak isterseniz, altyapınıza <a href=\"/whmreseller-license\" class=\"text-blue-600 font-semibold hover:underline\">WHMReseller eklentisini</a> ekleyebilirsiniz. WHMReseller sayesinde bayileriniz kendi alt bayilerini oluşturabilir ve hosting paketlerini bağımsız olarak pazarlayabilir. LicenBase üzerinden ayda sadece $1.50 gibi cüzi bir ücretle sunucunuza WHMReseller kurarak Türkiye pazarında rakiplerinizin sunamadığı ayrıcalıklı paketleri müşterilerinize sunabilirsiniz.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. LicenBase Paket Fırsatları ile Yıllık 40.000 TL Tasarruf</h2>\n  <p>Tüm bu lisansları resmi distribütörlerden tek tek satın aldığınızda yıllık maliyet 50.000 TL'nin üzerine çıkarken, LicenBase'in <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">indirimli paket fırsatları</a> ile aynı altyapıyı yılda sadece 6.000 TL - 7.000 TL aralığında çalıştırabilirsiniz. Kalan sermayenizi güçlü NVMe sunucu donanımına ve Google/Meta reklamlarına harcayarak Türkiye hosting pazarında hızla büyüyebilirsiniz.</p>\n</section>"
+}

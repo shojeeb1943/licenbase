@@ -1,0 +1,53 @@
+{
+  "slug": "how-to-find-largest-files-linux-vps",
+  "title": "How to Find Largest Files on a Linux VPS: Free Disk Space",
+  "seo_title": "Find Largest Files on Linux VPS",
+  "description": "Discover how to find the largest files and bloated directories on a Linux VPS using find, du, and ncdu commands to reclaim valuable disk storage.",
+  "excerpt": "Learn how to locate large files and bloated directories on a Linux VPS: terminal find & du commands, log file truncations, and ncdu audits.",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "Linux VPS disk space audit toolkit commands for finding bloated log files and database caches",
+  "og": {
+    "headline": "Find Largest Linux Files",
+    "icon": "database",
+    "subtitle": "Clean VPS Storage & Bloated Logs"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "virtualizor-license",
+      "Virtualizor License"
+    ],
+    [
+      "jetbackup-license",
+      "JetBackup License"
+    ]
+  ],
+  "faq": [
+    [
+      "What single terminal command finds all files larger than 100MB on Linux?",
+      "Run `find / -type f -size +100M -exec ls -lh {} + 2>/dev/null | awk '{ print $5, $9 }' | sort -hr | head -20`. This scans all partitions and lists the top 20 largest individual files formatted with human-readable file sizes."
+    ],
+    [
+      "Why does df -h show 100% disk usage even after I deleted large files?",
+      "When a file is deleted while an active Linux process (like Apache, Nginx, or MySQL) still holds its file descriptor open, the operating system retains the disk blocks until the daemon terminates. Run `lsof +L1` to find unlinked open files, then restart the relevant service."
+    ],
+    [
+      "How do I clear a bloated log file without crashing the running service?",
+      "Never delete an active log file with `rm`. Instead, truncate it to zero bytes by running `> /var/log/service.log` or `truncate -s 0 /var/log/service.log`. This instantly frees disk space without breaking open file descriptors."
+    ],
+    [
+      "What is the best interactive terminal tool to explore disk usage?",
+      "`ncdu` (NCurses Disk Usage) is the premier terminal disk browser. Install it via `dnf install ncdu` or `apt install ncdu`. Running `ncdu /` provides a fast, visual directory tree that allows instant navigation and safe file deletion."
+    ],
+    [
+      "Can running out of disk space break cPanel licensing and MySQL?",
+      "Yes. When disk space hits 100%, MySQL crashes immediately to protect data integrity, and cPanel cannot write session files or license keys. LicenBase recommends maintaining at least 15% free disk capacity on all nodes."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Running out of disk storage on a production Linux virtual private server is an emergency. When a filesystem reaches 100% capacity, MySQL/MariaDB daemons crash to prevent table corruption, email servers bounce incoming customer messages with \"Disk Quota Exceeded\", and cPanel fails to write temporary session files. Before you purchase an expensive disk upgrade from your VPS host, you can often reclaim tens of gigabytes of disk space in under five minutes by finding and purging bloated log files, stale backup archives, and orphaned package caches. In this tutorial, we share the <strong>fastest Linux commands to identify and safely clean the largest files on your server</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Checking Overall Filesystem &amp; Inode Capacity</h2>\n  <p>Start by identifying which partition has exhausted its storage:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>df -h</code></pre>\n  <p>Next, check filesystem <strong>inodes</strong> (the total number of files permitted on disk):</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>df -i</code></pre>\n  <p>If <code>df -h</code> shows plenty of free gigabytes but <code>df -i</code> reports 100% inode utilization, thousands of tiny cache files (such as PHP session files in <code>/var/cpanel/php/sessions</code> or WordPress transients) are paralyzing your filesystem.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/how-to-find-largest-files-linux-vps-1.svg\" alt=\"Linux VPS disk space audit toolkit commands for finding bloated log files and database caches\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Storage audit pipeline: find commands, directory size sorting, open file descriptors, and safe log truncation.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Top Commands to Locate Files Larger than 100MB</h2>\n  <p>To pinpoint the largest individual files across your entire server, execute:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>find / -type f -size +100M -exec ls -lh {} + 2>/dev/null | awk '{ print $5, $9 }' | sort -hr | head -15</code></pre>\n  <p>Sample diagnostic output:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>18G /var/log/httpd/error_log\n8.2G /var/lib/mysql/ibdata1\n4.1G /home/user/backup-10.19.2026.tar.gz\n2.3G /var/log/journal/849204820482048/system.journal</code></pre>\n  <p>This single command immediately exposes runaway log files, uncompressed database tables, and forgotten backup tarballs consuming gigabytes of NVMe storage.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Finding the Heaviest Directories with du</h2>\n  <p>If individual files appear small but directories are bloated with millions of items, sort folder sizes:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>du -ahx / 2>/dev/null | sort -rh | head -20</code></pre>\n  <p>The <code>-x</code> flag ensures <code>du</code> stays on the current filesystem, skipping virtual mountpoints like <code>/proc</code>, <code>/sys</code>, and <code>/dev</code>.</p>\n  <p>For an interactive visual interface, install and launch <code>ncdu</code>:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>dnf install ncdu -y || apt install ncdu -y\nncdu /</code></pre>\n  <p>You can browse directories using arrow keys and press <code>d</code> to delete offending files instantly.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Reclaiming Space from Open Deleted Files (lsof)</h2>\n  <p>A classic Linux sysadmin trap occurs when an administrator runs <code>rm huge_file.log</code>, but <code>df -h</code> still reports 100% disk usage. This happens because the web server daemon still holds an open file handle to the deleted file:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>lsof +L1</code></pre>\n  <p>Sample output showing deleted files still occupying disk sectors:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF NLINK NAME\nhttpd   14201 root    2w   REG  253,0  1849201928     0 /var/log/httpd/error_log (deleted)</code></pre>\n  <p>To release the disk space immediately without rebooting your VPS, restart the offending daemon:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/restartsrv_httpd</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Quick-Win Cleanups for Common Bloat Locations</h2>\n  <p>Run these safe cleanup routines to reclaim immediate headroom:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Vacuum Systemd Journals:</strong> <code>journalctl --vacuum-size=200M</code></li>\n    <li><strong>Clean Package Caches:</strong> <code>dnf clean all || apt clean</code></li>\n    <li><strong>Delete Archived Gzip Logs:</strong> <code>find /var/log -type f -name \"*.gz\" -delete</code></li>\n    <li><strong>Purge Abandoned cpmove Tarballs:</strong> <code>find /home -maxdepth 2 -name \"cpmove-*.tar.gz\" -delete</code></li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Optimize Storage with Wholesale Licensing</h2>\n  <p>Optimize your server resources and data protection with authentic software licensing from LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Deploy authentic <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel licenses</a> starting at just $4.00/mo.</li>\n    <li>Automate point-in-time incremental off-server backups using <a href=\"/jetbackup-license\" class=\"text-blue-600 font-semibold hover:underline\">JetBackup 5</a>.</li>\n    <li>Partition and manage VPS hypervisors using <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor</a>.</li>\n    <li>Speed up website delivery and reduce server memory load with an official <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a>.</li>\n    <li>Discover bundle deals on our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages page</a>.</li>\n  </ul>\n  <p>Read our mission on our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us page</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or connect with our support engineers on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

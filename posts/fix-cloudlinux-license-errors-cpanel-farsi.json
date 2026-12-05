@@ -1,0 +1,53 @@
+{
+  "slug": "fix-cloudlinux-license-errors-cpanel-farsi",
+  "title": "آموزش رفع خطاهای لایسنس CloudLinux در سرورهای cPanel",
+  "seo_title": "رفع خطاهای لایسنس CloudLinux در cPanel",
+  "description": "آموزش گام به گام رفع خطاهای لایسنس CloudLinux در cPanel: خطای 401، تنظیم ساعت NTP، رفع مشکل cl-rhn-check و بازیابی کامل CageFS بدون قطعی سرور.",
+  "excerpt": "راهنمای حل ارورهای لایسنس CloudLinux در سرور cPanel: رفع خطای cl-rhn-check، همگام‌سازی ساعت سرور و فعال‌سازی مجدد LVE Manager و CageFS در چند دقیقه.",
+  "category": "How-to",
+  "date": "2026-10-15",
+  "updated": "2026-10-15",
+  "image_alt": "آموزش رفع خطای لایسنس کلودلینوکس در سرورهای مجازی cPanel",
+  "og": {
+    "headline": "خطای لایسنس CloudLinux",
+    "icon": "shield-check",
+    "subtitle": "آموزش رفع خطا در سرورهای cPanel 2026"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ]
+  ],
+  "faq": [
+    [
+      "دلیل اصلی از کار افتادن لایسنس CloudLinux در سرور چیست؟",
+      "شایع‌ترین دلایل شامل عدم تطابق ساعت سرور با ساعت جهانی (NTP drift)، مسدود بودن پورت ۴۴۳ خروجی توسط فایروال CSF، تغییر آی‌پی سرور بدون ثبت مجدد، یا کش شدن اطلاعات قدیمی در پوشه RHN است."
+    ],
+    [
+      "دستور بررسی سلامت لایسنس CloudLinux در لینوکس چیست؟",
+      "دستور cl-rhn-check را در محیط SSH با دسترسی root اجرا کنید. در صورتی که خروجی بدون خطا به پایان برسد، لایسنس فعال است. همچنین دستور cldiag --check-license جزئیات بیشتری نمایش می‌دهد."
+    ],
+    [
+      "آیا انقضای لایسنس CloudLinux سایت‌ها را با قطعی مواجه می‌کند؟",
+      "خیر. وب‌سایت‌ها از دسترس خارج نمی‌شوند، اما امکاناتی نظیر LVE Manager، ایزولاسیون امنیتی CageFS، ماژول PHP Selector و دریافت آپدیت‌ها در WHM غیرفعال می‌گردند."
+    ],
+    [
+      "چگونه خطای XMLRPC Error 401 در کلودلینوکس را برطرف کنیم؟",
+      "این خطا به دلیل عدم تایید آی‌پی توسط سرور مرجع رخ می‌دهد. با بررسی تطابق آی‌پی سرور در پنل LicenBase و اجرای اسکریپت به‌روزرسانی لایسن‌بیس، این مشکل سریعاً رفع می‌شود."
+    ],
+    [
+      "آیا رفع خطای لایسنس نیاز به ریبوت (Reboot) سرور دارد؟",
+      "خیر. رفع اشکال لایسنس و همگام‌سازی مجدد رجیستری نیازی به ریبوت سرور ندارد و بدون قطعی در سرویس‌ها انجام می‌پذیرد."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">سیستم‌عامل <strong>CloudLinux OS</strong> بر روی سرورهای میزبان cPanel نقش حیاتی در کنترل منابع سخت‌افزاری (LVE Manager)، ایزولاسیون فایل‌ها (CageFS) و پیشگیری از سرازیر شدن بار پردازشی به سرور ایفا می‌کند. با این حال، گاهی مدیران سرور با هشدارهایی نظیر \"CloudLinux License Invalid\" یا خطای عدم دسترسی در WHM مواجه می‌شوند. بروز این خطاها معمولاً به معنای خرابی فایل‌های هسته لینوکس نیست؛ بلکه در بیشتر موارد به دلیل عدم همگام‌سازی ساعت سرور، تنظیمات اشتباه فایروال یا عدم تطابق آدرس آی‌پی رخ می‌دهد. در این راهنمای تخصصی، نحوه <strong>رفع خطاهای لایسنس CloudLinux در سرورهای cPanel</strong> را گام‌به‌گام و به زبان ساده بررسی می‌کنیم تا بتوانید در سریع‌ترین زمان ممکن وضعیت سرور خود را به حالت عادی بازگردانید.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">گام اول: عیب‌یابی اولیه و شناسایی کد خطای لایسنس</h2>\n  <p>برای شروع بررسی، ابتدا از طریق ترمینال SSH و با نام کاربری root وارد سرور شوید و دستور زیر را اجرا کنید:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/usr/sbin/cl-rhn-check</code></pre>\n  <p>اگر لایسنس سالم باشد، این دستور هیچ متنی چاپ نکرده و خط فرمان مجدداً باز می‌شود. اما اگر خطایی وجود داشته باشد، پیام‌های زیر مشاهده می‌شوند:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>خطای XMLRPC 401 Unauthorized:</strong> به این معناست که آدرس آی‌پی سرور شما در سیستم لایسنس رجیستر نشده یا منقضی گردیده است.</li>\n    <li><strong>خطای Certificate Verification Failed:</strong> معمولاً به علت اختلاف زمانی ساعت سیستم با ساعت شبکه بین‌المللی رخ می‌دهد.</li>\n    <li><strong>خطای Connection Timed Out:</strong> نشان می‌دهد که ارتباط خروجی سرور به پورت ۴۴۳ مسدود شده است.</li>\n  </ul>\n  <p>دستور تکمیلی زیر نیز گزارش کاملی از وضعیت ماژول‌های فعال ارائه می‌دهد:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>cldiag --check-license</code></pre>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/fix-cloudlinux-license-errors-cpanel-farsi-1.svg\" alt=\"آموزش رفع خطای لایسنس کلودلینوکس در سرورهای مجازی cPanel\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">مراحل گام به گام رفع خطای لایسنس CloudLinux در سرورهای مجازی.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">گام دوم: تنظیم دقیق ساعت سیستم و بررسی فایروال</h2>\n  <p>ناهماهنگی ساعت سرور یکی از رایج‌ترین علل خرابی ارتباط امن SSL لایسنس است. برای حل سریع آن از ابزار chrony استفاده کنید:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>chronyc -a makestep</code></pre>\n  <p>همچنین مطمئن شوید که فایروال سرور (مانند CSF) پورت ۴۴۳ خروجی را نبسته باشد. برای تست اتصال، دستور زیر را اجرا کنید:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>curl -I https://cl-net.cloudlinux.com/</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">گام سوم: پاک‌سازی کش و فعال‌سازی مجدد لایسنس LicenBase</h2>\n  <p>اگر آی‌پی سرور در پنل LicenBase فعال است اما سیستم خطای ۴۰۱ می‌دهد، اطلاعات کش قدیمی را حذف کرده و اسکریپت را مجدداً اجرا نمایید:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>فایل شناسایی قبلی را پاک کنید:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>rm -f /etc/sysconfig/rhn/systemid &amp;&amp; yum clean all</code></pre>\n    </li>\n    <li>اسکریپت فعال‌ساز رسمی LicenBase را اجرا کنید:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>curl -s -L https://licenbase.com/installer/cloudlinux.sh | bash</code></pre>\n    </li>\n    <li>دستور همگام‌سازی نهایی و راه‌اندازی مجدد ماژول CageFS را وارد نمایید:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/usr/sbin/cl-rhn-check &amp;&amp; cagefsctl --remount-all</code></pre>\n    </li>\n  </ol>\n  <p>با اجرای این مراحل، کنترل‌پنل CloudLinux در محیط WHM به طور کامل بدون نیاز به ریبوت سرور در دسترس قرار خواهد گرفت.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">بررسی سلامت هسته LVE و بازیابی ساختار CageFS</h2>\n  <p>در صورتی که پس از تایید اعتبار لایسنس، ماژول‌های مدیریتی در پنل WHM همچنان با خطا مواجه می‌شوند، مراحل زیر را برای بازیابی هسته دنبال کنید:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>بررسی نسخه کرنل فعال:</strong> دستور <code>uname -r</code> را در ترمینال اجرا کنید. مطمئن شوید که نسخه کرنل دارای عبارت <code>lve</code> باشد. اگر از کرنل پیش‌فرض استفاده می‌شود، سرور را ریبوت کرده و کرنل کلودلینوکس را در گراب انتخاب نمایید.</li>\n    <li><strong>به‌روزرسانی ساختار CageFS:</strong> دستور <code>cagefsctl --force-update</code> را وارد کنید تا تمامی اسکلت‌ها و محیط‌های ایزوله کاربران بدون آسیب به فایل‌های سایت‌ها نوسازی شوند.</li>\n    <li><strong>راه‌اندازی مجدد ماژول دیتابیس:</strong> سرویس گاورنر دیتابیس را با دستور <code>systemctl restart db_governor</code> مجدداً فعال کنید تا از کرش کردن MariaDB بر اثر کوئری‌های سنگین جلوگیری شود.</li>\n    <li><strong>بررسی مخازن کلودلینوکس:</strong> کش مدیر بسته را پاک کرده و با اجرای <code>yum check-update</code> مطمئن شوید ارتباط سرور با مخازن رسمی بدون مانع برقرار است.</li>\n  </ul>\n  <p>سرور خود را با یک <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">لایسنس cPanel</a> اقتصادی مجهز کنید و برای دستیابی به حداکثر سرعت از وب‌سرور <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed</a> استفاده نمایید.</p>\n  <p>برای مشاهده پکیج‌های اشتراکی به بخش <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">تخفیف‌ها</a> بروید، پیشینه کاری ما را در صفحه <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">درباره ما</a> ملاحظه کنید، <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">قوانین و تعهدات</a> را بررسی نموده یا با تیم پشتیبانی در صفحه <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">تماس با ما</a> در ارتباط باشید.</p>\n</section>"
+}

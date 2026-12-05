@@ -1,0 +1,53 @@
+{
+  "slug": "como-corrigir-erros-dns-whm-guia-pratico",
+  "title": "Como Corrigir Erros de DNS no WHM: Guia Prático para Servidores",
+  "seo_title": "Corrigir Erros de DNS no WHM",
+  "description": "Como corrigir erros de DNS no WHM e BIND named. Aprenda a validar arquivos de zona, corrigir números seriais e sincronizar clusters de servidores DNS.",
+  "excerpt": "Guia prático para corrigir erros de DNS no WHM: validação com named-checkzone, correção de seriais e sincronização de clusters DNS-Only.",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "Diagrama de fluxo para correção de erros de zona DNS e BIND named no WHM",
+  "og": {
+    "headline": "Corrigir DNS no WHM",
+    "icon": "globe",
+    "subtitle": "Guia BIND Named e Zonas DNS"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "Licença cPanel"
+    ],
+    [
+      "litespeed-license",
+      "Licença LiteSpeed"
+    ],
+    [
+      "cloudlinux-license",
+      "Licença CloudLinux"
+    ]
+  ],
+  "faq": [
+    [
+      "Como testar a sintaxe de um arquivo de zona DNS no cPanel?",
+      "Execute `named-checkzone dominio.com /var/named/dominio.com.db` no terminal SSH como root. O comando apontará exatamente a linha com erro de sintaxe ou serial."
+    ],
+    [
+      "O que causa o erro 'Zone loading failed: out of range' no BIND?",
+      "Esse erro ocorre quando o número serial SOA no arquivo de zona é formatado incorretamente ou foi reduzido em relação ao serial anterior. O BIND exige números seriais estritamente crescentes."
+    ],
+    [
+      "Qual comando reconstrói todas as configurações de DNS no cPanel?",
+      "Execute `/scripts/rebuilddnsconfig` e em seguida `/scripts/fixndc`. Isso sincroniza o `/etc/named.conf` com as zonas ativas em `/var/named` e reinicia o serviço com segurança."
+    ],
+    [
+      "Como sincronizar zonas DNS corrigidas em um cluster cPanel DNS-Only?",
+      "Execute `/scripts/dnscluster syncall` no terminal do servidor master para forçar a propagação de todas as zonas locais para os nós secundários do cluster."
+    ],
+    [
+      "Falhas no DNS podem impedir a validação da licença do cPanel?",
+      "Sim. Se o resolvedor de DNS local não conseguir resolver nomes externos porque o named está inoperante, a verificação da licença falhará."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">O sistema de resolução de nomes (DNS) é o alicerce fundamental de qualquer infraestrutura de hospedagem web. No cPanel &amp; WHM, o daemon <strong>BIND (named)</strong> ou PowerDNS é responsável por direcionar o tráfego de milhares de domínios, e-mails e registros de segurança (SPF, DKIM, DMARC). Contudo, quando um arquivo de zona sofre um erro de digitação, serial inválido ou registro duplicado, o serviço named pode falhar ao reiniciar, causando indisponibilidade generalizada nos sites. Neste tutorial prático, ensinamos <strong>como diagnosticar erros em zonas DNS, corrigir seriais SOA e reconstruir o BIND no WHM</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Sintomas Comuns de Falhas no BIND Named</h2>\n  <p>Erros de zona DNS no WHM manifestam-se através de diversos alertas:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Alerta no WHM:</strong> <code>The named service could not be reloaded because the zone file is invalid.</code></li>\n    <li><strong>Falha na Entrega de E-mails:</strong> Servidores externos rejeitam mensagens com <code>DNS temporary failure</code>.</li>\n    <li><strong>Erros no AutoSSL:</strong> A validação DCV falha em todas as contas porque os servidores de nomes locais não respondem às consultas SOA.</li>\n  </ul>\n  <p>Para inspecionar o log do serviço named em tempo real via SSH:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>journalctl -u named -n 50 --no-pager</code></pre>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/como-corrigir-erros-dns-whm-guia-pratico-1.svg\" alt=\"Diagrama de fluxo para correção de erros de zona DNS e BIND named no WHM\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Pipeline de reparo de DNS: verificação com named-checkzone, correção de serial SOA e sincronização de cluster.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Validando Zonas com named-checkzone</h2>\n  <p>Em vez de procurar erros manualmente entre centenas de arquivos, use o utilitário nativo do BIND:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>named-checkzone dominio.com /var/named/dominio.com.db</code></pre>\n  <p>Erros comuns diagnosticados:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>\"missing trailing dot\":</strong> Se um registro CNAME foi inserido como <code>mail.dominio.com</code> em vez de <code>mail.dominio.com.</code>, o BIND adiciona a origem novamente, gerando <code>mail.dominio.com.dominio.com.</code>. Sempre inclua o ponto final.</li>\n    <li><strong>\"has no address records (A or AAAA)\":</strong> O servidor NS aponta para um hostname sem registro A correspondente.</li>\n    <li><strong>\"unknown RR type\":</strong> Registro TXT ou DKIM formatado com aspas não fechadas ou caracteres especiais corrompidos.</li>\n  </ul>\n  <p>Quando a sintaxe está perfeita, o comando retorna: <code>OK (serial 2026101901)</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Corrigindo Números Seriais SOA no BIND</h2>\n  <p>No arquivo de zona, o serial SOA deve seguir o padrão <code>AAAAMMDDNN</code> (ano, mês, dia e número da revisão):</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Zone loading failed: out of range</code></pre>\n  <p>Para corrigir, edite o arquivo <code>/var/named/dominio.com.db</code> e atualize o serial para o dia atual:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>@   IN  SOA  ns1.dominio.com. admin.dominio.com. (\n              2026101901 ; Serial\n              3600       ; Refresh\n              1800       ; Retry\n              1209600    ; Expire\n              86400 )    ; Minimum</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Reconstruindo a Configuração do Servidor DNS</h2>\n  <p>Se vários arquivos apresentarem problemas de sincronização, execute o reparo automatizado do cPanel:</p>\n  <p><strong>Passo 1: Corrigir as chaves do daemon RNDC</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/fixndc</code></pre>\n  <p><strong>Passo 2: Reconstruir o arquivo /etc/named.conf</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/rebuilddnsconfig</code></pre>\n  <p><strong>Passo 3: Reiniciar o daemon named com segurança</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/restartsrv_named</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Sincronização em Cluster cPanel DNS-Only</h2>\n  <p>Se você opera um cluster distribuído com servidores secundários cPanel DNS-Only, force a propagação de todas as zonas locais:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/dnscluster syncall</code></pre>\n  <p>A saída confirmará a atualização em todos os servidores remotos de nomes.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Infraestrutura de Alta Performance com LicenBase</h2>\n  <p>Garanta estabilidade e alta disponibilidade para seus servidores com as licenças oficiais do LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Adquira sua <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">licença cPanel &amp; WHM</a> por apenas $4.00/mês.</li>\n    <li>Acelere o processamento web com o <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server</a>.</li>\n    <li>Proteja os nós de hospedagem contra sobrecarga com o <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux OS</a>.</li>\n    <li>Economize contratando nossos <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">pacotes combinados promocionais</a>.</li>\n  </ul>\n  <p>Visite nossa página <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">sobre nós</a>, consulte nossa <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">política de licenças</a> ou fale com nossos especialistas na <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">página de contato</a>.</p>\n</section>"
+}

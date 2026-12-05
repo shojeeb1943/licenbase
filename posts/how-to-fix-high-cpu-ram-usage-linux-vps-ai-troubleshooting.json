@@ -1,0 +1,57 @@
+{
+  "slug": "how-to-fix-high-cpu-ram-usage-linux-vps-ai-troubleshooting",
+  "title": "Fix High CPU & RAM on Linux VPS: Commands & AI Tools",
+  "seo_title": "Fix High CPU & RAM on Linux VPS: Guide",
+  "description": "Step-by-step terminal commands and AI-assisted troubleshooting techniques to diagnose and fix 100% CPU spikes and memory exhaustion on Linux VPS.",
+  "excerpt": "Master Linux terminal commands and AI diagnostics to trace high CPU spikes, reclaim cached RAM, and eliminate MySQL bottlenecks on VPS.",
+  "category": "How-to",
+  "date": "2026-10-11",
+  "updated": "2026-10-11",
+  "image_alt": "Linux VPS CPU and RAM diagnostic flowchart and terminal command reference",
+  "og": {
+    "headline": "Fix High CPU & RAM VPS",
+    "icon": "cpu",
+    "subtitle": "Commands and AI-assisted troubleshooting tips"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux license"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed license"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ]
+  ],
+  "faq": [
+    [
+      "What command shows the top CPU-consuming processes on Linux?",
+      "Run <code>top -b -n 1 | head -n 20</code> or interactive <code>htop -s PERCENT_CPU</code> to identify runaway processes immediately."
+    ],
+    [
+      "Why does 'free -m' show 95% RAM used even on idle servers?",
+      "Linux uses available unused RAM for filesystem read caching (<code>buff/cache</code>). Look at the <code>available</code> column, not <code>free</code>, to see true usable memory."
+    ],
+    [
+      "How can AI help troubleshoot Linux server crashes?",
+      "Pipe summarized dmesg logs or MySQL slow query logs directly into an LLM CLI tool (e.g. <code>dmesg -T | grep -i oom | ai-analyze</code>) for instant root cause diagnosis."
+    ],
+    [
+      "How do I reduce PHP-FPM memory consumption on cPanel?",
+      "Lower <code>pm.max_children</code> in your PHP-FPM pool configuration and set <code>pm.max_requests = 500</code> to recycle child processes before memory leaks accumulate."
+    ],
+    [
+      "How do I identify which cPanel user is overloading the CPU?",
+      "Run <code>ps -eo user,%cpu,%mem,cmd --sort=-%cpu | head -n 15</code> to group CPU consumption directly by Linux username."
+    ],
+    [
+      "What is the best permanent fix for VPS memory exhaustion?",
+      "Deploying CloudLinux LVE limits enforces strict per-user RAM boundaries, preventing any single website from consuming all available server memory."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">A virtual private server pinned at 100% CPU usage or running out of memory leads to slow database queries, timed-out HTTP requests, and frustrated website visitors. Pinpointing the exact cause—whether a compromised WordPress plugin, an unindexed database query, or run-away PHP workers—requires a structured diagnostic workflow. Here is how to diagnose and resolve high CPU and RAM usage on your Linux VPS using essential terminal commands and AI-assisted triage techniques in 2026.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/how-to-fix-high-cpu-ram-usage-linux-vps-ai-troubleshooting-1.svg\" alt=\"Linux VPS CPU and RAM diagnostic flowchart and terminal command reference\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Systematic triage workflow for diagnosing CPU spikes, memory leaks, and database bottlenecks.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Step 1: Real-Time Process Profiling with htop, top, and pidstat</h2>\n  <p class=\"text-gray-600\">Connect to your VPS via SSH as <code>root</code> and run process profiling commands to observe resource distribution:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>top -c -b -n 1 | head -n 25\npidstat -u 2 5</code></pre>\n  <p class=\"text-gray-600\">Inspect the <code>%CPU</code> and <code>COMMAND</code> columns. If multiple <code>php-fpm</code> processes are consuming 90%+ CPU, identify which cPanel accounts own those processes:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>ps -eo user,%cpu,%mem,comm --sort=-%cpu | head -n 15</code></pre>\n  <p class=\"text-gray-600\">This command groups resource utilization by username, immediately revealing if a specific client website is under attack or running intensive cron scripts.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Step 2: Differentiating True RAM Exhaustion from buff/cache</h2>\n  <p class=\"text-gray-600\">Linux automatically allocates unused RAM to buffer disk I/O, often leading administrators to mistake normal buffer allocation for critical memory starvation. Check true memory availability:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>free -h\nps aux --sort=-%mem | head -n 10</code></pre>\n  <p class=\"text-gray-600\">Pay attention strictly to the <strong>available</strong> column. If available memory drops below 10% of total physical RAM, system daemons risk being terminated by the Linux Out-Of-Memory (OOM) killer. Prevent sudden daemon crashes by configuring a 2 GB to 4 GB swap file on NVMe storage.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Step 3: MySQL and MariaDB Performance Diagnostics</h2>\n  <p class=\"text-gray-600\">Database bottlenecks are the single most common cause of high server load on dynamic WordPress servers. Inspect running queries in real time:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>mysqladmin proc stat\nmysql -e \"SHOW FULL PROCESSLIST;\" | grep -v Sleep</code></pre>\n  <p class=\"text-gray-600\">If you observe queries with execution times exceeding 10 seconds, enable the MySQL Slow Query Log in <code>/etc/my.cnf</code>. Set <code>long_query_time = 2</code> to log unindexed queries for developer optimization. Furthermore, verify that your <code>innodb_buffer_pool_size</code> is properly dimensioned to hold active table indexes in RAM, preventing continuous disk seek contention on shared virtual storage volumes.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Step 4: AI-Assisted Triage and Log Summarization</h2>\n  <p class=\"text-gray-600\">Instead of spending hours sifting through thousands of kernel error messages, pipe summarized log excerpts into an AI analysis prompt:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>dmesg -T | grep -i -E 'oom|kill|segfault' | tail -n 20</code></pre>\n  <p class=\"text-gray-600\">Providing this summarized diagnostic snippet to an LLM assistant provides instant, accurate configuration recommendations tailored to your exact PHP pool or MariaDB buffer pool size. AI tools can rapidly detect subtle configuration bottlenecks—such as thread concurrency starvation, excessive max_connections, or mismatched opcode cache sizes—that might otherwise take hours of manual log parsing to discover.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Step 5: Long-Term Infrastructure Hardening</h2>\n  <p class=\"text-gray-600\">To permanently eliminate server crashes caused by runaway scripts or abusive multi-tenant accounts, deploy a genuine <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a> ($7.00/mo) with LVE Manager. CloudLinux confines every cPanel account within isolated CPU, RAM, and IOPS parameters.</p>\n  <p class=\"text-gray-600\">Pair CloudLinux with <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server</a> ($6.00/mo) and an affordable wholesale <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> ($4.00/mo) from LicenBase to ensure sub-second response times and bulletproof hosting stability.</p>\n</section>"
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "how-to-fix-autossl-errors-cpanel-dcv-guide",
+  "title": "How to Fix AutoSSL Errors in cPanel: DNS & DCV Troubleshooting",
+  "seo_title": "How to Fix AutoSSL Errors in cPanel: DCV Guide",
+  "description": "Resolve cPanel AutoSSL failures and Let's Encrypt DCV errors. Fix CAA record blocks, DNS propagation delays, and .htaccess redirection conflicts.",
+  "excerpt": "Troubleshoot failed cPanel AutoSSL issuance: resolve domain control validation (DCV), CAA DNS records, and redirect loop errors on Linux.",
+  "category": "How-to",
+  "date": "2026-10-14",
+  "updated": "2026-10-14",
+  "image_alt": "Diagnostic flow for cPanel AutoSSL and domain control validation errors",
+  "og": {
+    "headline": "Fix AutoSSL in cPanel",
+    "icon": "lock",
+    "subtitle": "Troubleshoot DCV, DNS and SSL errors"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "deals",
+      "License Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "What does \"Local HTTP DCV failed\" mean in cPanel AutoSSL?",
+      "It means the AutoSSL validation engine could not retrieve the temporary verification token placed in `/.well-known/acme-challenge/` over HTTP port 80. Common reasons include aggressive .htaccess HTTPS rewrites, Cloudflare proxy caching, or geo-blocking firewalls."
+    ],
+    [
+      "How do I run AutoSSL manually for a single user via SSH?",
+      "Execute `/usr/local/cpanel/bin/autossl_check --user=username` via root terminal. It immediately initiates the DCV check and prints real-time logs to your console."
+    ],
+    [
+      "Why do CAA DNS records block AutoSSL certificate issuance?",
+      "A Certification Authority Authorization (CAA) record restricts which certificate authorities are allowed to issue SSL certificates for your domain. If your DNS has CAA records permitting only Sectigo, Let's Encrypt will fail validation."
+    ],
+    [
+      "Does AutoSSL cover subdomains and mail ports automatically?",
+      "Yes. AutoSSL automatically discovers subdomains (such as mail, cpanel, webmail, and www) configured in the cPanel account and includes them as Subject Alternative Names (SANs) on the certificate."
+    ],
+    [
+      "Can I use Let's Encrypt as the AutoSSL provider in cPanel?",
+      "Yes. In WHM under *Manage AutoSSL*, you can select *Let's Encrypt* as your default certificate authority provider. LicenBase genuine cPanel licenses fully support all official AutoSSL providers."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">The introduction of automated TLS certificate provisioning via <strong>cPanel AutoSSL</strong> revolutionized website security. By automatically issuing and renewing free 90-day certificates from Let's Encrypt or Sectigo across all domains, subdomains, and mail services, AutoSSL eliminated expired certificate warnings for millions of websites. However, when AutoSSL encounters a validation error, websites display terrifying browser warning screens (<em>\"Your connection is not private - NET::ERR_CERT_DATE_INVALID\"</em>), destroying user trust and tanking search engine rankings. In almost all instances, AutoSSL failures are caused by <strong>Domain Control Validation (DCV)</strong> breakdowns, DNS mismatches, or restrictive redirection rules. Here is how to diagnose and resolve cPanel AutoSSL errors decisively.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Understanding the AutoSSL DCV Verification Process</h2>\n  <p>Before a Certificate Authority (CA) issues an SSL certificate, it must cryptographically verify that your cPanel server owns the domain name. AutoSSL performs this verification using the HTTP-01 challenge:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>AutoSSL writes a temporary cryptographic token into <code>public_html/.well-known/acme-challenge/&lt;TOKEN&gt;</code>.</li>\n    <li>The CA sends an outbound HTTP request over port 80 to <code>http://yourdomain.com/.well-known/acme-challenge/&lt;TOKEN&gt;</code>.</li>\n    <li>If the server returns the exact token string with HTTP 200 OK, domain ownership is verified and the signed certificate is installed automatically.</li>\n  </ol>\n  <p>If any intermediate firewall, redirection rule, or DNS mismatch blocks this HTTP request, DCV fails.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/how-to-fix-autossl-errors-cpanel-dcv-guide-1.svg\" alt=\"Diagnostic flow for cPanel AutoSSL and domain control validation errors\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Diagnostic path for resolving cPanel AutoSSL domain control validation errors.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Check the AutoSSL User Log in WHM or CLI</h2>\n  <p>Never guess the failure reason. Inspect the detailed AutoSSL execution log directly:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># View the most recent AutoSSL log for a specific cPanel user\ntail -n 60 /var/cpanel/logs/autossl/*_user_username.log\n\n# Or trigger an immediate check via CLI\n/usr/local/cpanel/bin/autossl_check --user=username</code></pre>\n  <p>The log will state precisely which domain failed and the exact HTTP response code received during the ACME challenge.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Fix .htaccess HTTPS Redirection Conflicts</h2>\n  <p>The most common cause of DCV failure is aggressive <code>.htaccess</code> rewrite rules that force all incoming HTTP requests to HTTPS before the certificate even exists, or that intercept requests to <code>.well-known</code>:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Add this exception at the top of your public_html/.htaccess file:\nRewriteEngine On\nRewriteCond %{REQUEST_URI} !^/\\.well-known/acme-challenge/\nRewriteCond %{HTTPS} off\nRewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</code></pre>\n  <p>This exception ensures that Let's Encrypt validation requests over plain HTTP port 80 reach the token file directly without triggering redirect loops.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Verify DNS A Records Across All Subdomains</h2>\n  <p>AutoSSL attempts to secure every subdomain configured in WHM, including <code>mail.domain.com</code>, <code>cpanel.domain.com</code>, and <code>webmail.domain.com</code>. If any of those subdomains point to an old server IP or lack an A record, AutoSSL will fail the entire batch:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Query DNS resolution for root and subdomains\ndig A yourdomain.com +short\ndig A mail.yourdomain.com +short\ndig A www.yourdomain.com +short</code></pre>\n  <p>If you use external DNS (like Cloudflare), ensure that every subdomain has an active A record pointing to your server's IPv4 address. Temporarily disable the Cloudflare proxy (orange cloud to grey cloud) during initial SSL issuance if caching blocks token verification.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Resolve CAA Record Restrictions in DNS</h2>\n  <p>Certification Authority Authorization (CAA) records tell DNS resolvers which Certificate Authorities are allowed to issue certificates. If a domain has a CAA record that only permits DigiCert or Sectigo, Let's Encrypt cannot issue a certificate:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Check for existing CAA records\ndig CAA yourdomain.com +short\n\n# If using Let's Encrypt, ensure this record is present in DNS:\nyourdomain.com. IN CAA 0 issue \"letsencrypt.org\"</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Clear Stale DCV Cache Files</h2>\n  <p>Occasionally, cPanel caches failed DCV attempts, preventing immediate retries even after DNS has propagated. Clear the cache files safely:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code>rm -rf /var/cpanel/ssl/dcv/*\n/usr/local/cpanel/bin/autossl_check --user=username</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Power Production cPanel Servers with LicenBase</h2>\n  <p>Reliable AutoSSL automation requires a fully licensed, official cPanel installation. LicenBase provides authentic wholesale IP licensing for <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM</a> starting at just $4.00/month, giving you direct access to official Let's Encrypt and Sectigo AutoSSL providers.</p>\n  <p>Pair cPanel with a high-speed <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a> for optimal HTTP/3 and QUIC performance over SSL. Check our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo discount packages</a>, explore our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us page</a>, review our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">licensing terms</a>, or <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact our support team</a> for instant assistance.</p>\n</section>"
+}

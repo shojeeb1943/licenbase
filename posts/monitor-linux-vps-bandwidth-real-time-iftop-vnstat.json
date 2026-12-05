@@ -1,0 +1,45 @@
+{
+  "slug": "monitor-linux-vps-bandwidth-real-time-iftop-vnstat",
+  "title": "How to Monitor Linux VPS Bandwidth in Real Time: iftop & vnStat",
+  "seo_title": "Monitor Linux VPS Bandwidth in Real Time: Tools",
+  "description": "Monitor Linux VPS bandwidth in real time using iftop, vnStat, and nload. Identify rogue traffic spikes, diagnose DDoS attacks, and track monthly bandwidth.",
+  "excerpt": "Discover how to inspect real-time network traffic on Linux VPS using iftop, vnStat, and nload to isolate bandwidth spikes fast.",
+  "category": "How-to",
+  "date": "2026-10-22",
+  "updated": "2026-10-22",
+  "image_alt": "Linux VPS real-time network bandwidth monitoring tools comparison diagram",
+  "og": {
+    "headline": "Monitor VPS Bandwidth",
+    "icon": "zap",
+    "subtitle": "Inspect real-time network traffic with iftop & vnStat"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "virtualizor-license",
+      "Virtualizor license"
+    ]
+  ],
+  "faq": [
+    [
+      "What is the difference between iftop and vnStat?",
+      "iftop provides live, interactive, socket-level inspection showing which specific remote host IP and port is currently transmitting data. vnStat is a lightweight background daemon that logs hourly, daily, and monthly bandwidth totals across network interfaces without packet sniffing overhead."
+    ],
+    [
+      "How can I see live bandwidth in Mbps instead of bytes in nload?",
+      "While running nload, press the 'u' key to toggle display units between Bytes/s, kBit/s, MBit/s, and GBit/s."
+    ],
+    [
+      "Will running iftop constantly slow down my Linux VPS?",
+      "iftop operates by capturing raw packets using libpcap. Running it temporarily during an investigation has minimal impact, but running it continuously on 10Gbps interfaces under heavy DDoS attacks can consume noticeable CPU cycles. For continuous 24/7 logging, vnStat is recommended."
+    ],
+    [
+      "How do I install iftop and vnStat on AlmaLinux or Ubuntu?",
+      "On AlmaLinux/Rocky Linux, run 'dnf install epel-release && dnf install iftop vnstat nload'. On Ubuntu/Debian, run 'apt update && apt install iftop vnstat nload'."
+    ]
+  ],
+  "body": "\n<p class=\"text-lg text-gray-600\">A sudden network traffic spike on a Linux VPS can signify many things: a viral marketing campaign, an aggressive web scraper, a broken backup script, or a distributed denial-of-service (DDoS) attack. When monthly bandwidth quotas are at risk or when network latency degrades hosted applications, administrators need instant, command-line visibility into what is consuming traffic. This tutorial reviews the top three open-source network monitoring utilities for Linux—<strong>iftop</strong>, <strong>vnStat</strong>, and <strong>nload</strong>—and demonstrates how to diagnose network congestion on your <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel or Linux server</a>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Choosing the Right Network Diagnostic Tool</h2>\n  <p>Different networking issues require different diagnostic perspectives:</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/monitor-linux-vps-bandwidth-real-time-iftop-vnstat-1.svg\" alt=\"Linux VPS real-time network bandwidth monitoring tools comparison diagram\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Figure 1: Choosing between socket inspection (iftop), historical logging (vnStat), and visual throughput (nload).</figcaption>\n</figure>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><strong>iftop:</strong> Ideal for live incident response. Shows which remote IP addresses and ports are exchanging data with your server right now.</li>\n    <li><strong>vnStat:</strong> Ideal for billing and capacity planning. Runs quietly in the background, logging hourly, daily, and monthly data transfer totals.</li>\n    <li><strong>nload:</strong> Ideal for quick visual confirmation. Renders ASCII graphs showing real-time incoming and outgoing bandwidth utilization.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Tool 1: iftop — Live Socket and Host Inspection</h2>\n  <p><code>iftop</code> listens to network traffic on a named interface and displays a table of current bandwidth usage by host pairs. It is the premier tool for identifying DDoS attack sources or massive file downloads.</p>\n  <p>Launch iftop on your primary network interface (e.g., <code>eth0</code> or <code>ens3</code>):</p>\n  <div class=\"bg-gray-900 rounded-lg p-4 font-mono text-xs text-gray-100 overflow-x-auto\">\n    <p class=\"text-gray-400\"># Run iftop showing port numbers and numerical IP addresses</p>\n    <p>iftop -i eth0 -P -N</p>\n  </div>\n  <p><strong>Interactive Shortcuts while inside iftop:</strong></p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li>Press <code>P</code> to toggle display of port numbers.</li>\n    <li>Press <code>N</code> to toggle DNS name resolution (turning DNS off speeds up rendering).</li>\n    <li>Press <code>T</code> to cycle between single-line and two-line host displays.</li>\n    <li>Press <code>1/2/3</code> to sort by the 2-second, 10-second, or 40-second average column.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Tool 2: vnStat — Historical Bandwidth Auditing</h2>\n  <p>Unlike packet sniffers, <code>vnStat</code> reads network statistics directly from the Linux kernel's <code>/proc/net/dev</code> interface. It introduces zero packet capture overhead, making it completely safe to run 24/7 on high-traffic production machines.</p>\n  <p>Enable and start the vnStat service:</p>\n  <div class=\"bg-gray-900 rounded-lg p-4 font-mono text-xs text-gray-100 overflow-x-auto\">\n    <p class=\"text-gray-400\"># Enable and start the background daemon</p>\n    <p>systemctl enable --now vnstat</p>\n  </div>\n  <p>Query transfer totals using practical flags:</p>\n  <div class=\"bg-gray-900 rounded-lg p-4 font-mono text-xs text-gray-100 overflow-x-auto\">\n    <p class=\"text-gray-400\"># Show daily bandwidth totals for the past 30 days</p>\n    <p>vnstat -d</p>\n    <p class=\"text-gray-400 mt-2\"># Show monthly breakdown</p>\n    <p>vnstat -m</p>\n    <p class=\"text-gray-400 mt-2\"># Show live real-time rate updates in terminal</p>\n    <p>vnstat -l</p>\n  </div>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Tool 3: nload — Visual Real-Time Graphing</h2>\n  <p><code>nload</code> is a lightweight console application that separates incoming and outgoing traffic into two distinct ASCII bar charts. It displays current, average, min, and max throughput at a glance:</p>\n  <div class=\"bg-gray-900 rounded-lg p-4 font-mono text-xs text-gray-100 overflow-x-auto\">\n    <p class=\"text-gray-400\"># Launch nload on eth0 specifying MBit/s display units</p>\n    <p>nload eth0 -u M</p>\n  </div>\n  <p>Use the Left and Right arrow keys to switch between network interfaces, or press <code>F2</code> to access the configuration dialog.</p>\n</section>\n\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Automating Bandwidth Alerts and Rate Limiting</h2>\n  <p>While interactive terminal utilities like <code>iftop</code> and <code>nload</code> are invaluable during live emergencies, proactive network monitoring prevents unexpected bandwidth overages before they impact your hosting budget. Administrators can configure automated email notifications or Slack alerts by parsing <code>vnstat --json</code> output in a daily cron job.</p>\n  <p>If recurring bandwidth abuse is traced back to a specific IP range or malicious bot network, you can immediately enforce rate limiting at the network layer using <code>iptables</code> or <code>nftables</code>, or drop the abusive connections directly via your software firewall. Combining real-time command-line inspection with automated traffic accounting ensures that your virtual private server maintains optimal latency and uninterrupted network throughput.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Server Management with LicenBase</h2>\n  <p>Monitoring bandwidth keeps your infrastructure responsive and protects your budget from unexpected cloud bandwidth overages. Whether you manage virtualization nodes with a <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor license</a> or web servers with <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel</a>, LicenBase provides the automated software licensing you need to scale your business efficiently.</p>\n</section>\n"
+}

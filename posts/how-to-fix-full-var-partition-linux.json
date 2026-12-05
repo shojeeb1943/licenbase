@@ -1,0 +1,57 @@
+{
+  "slug": "how-to-fix-full-var-partition-linux",
+  "title": "How to Fix a Full /var Partition on Linux: Safe Cleanup Tips",
+  "seo_title": "How to Fix Full /var on Linux VPS",
+  "description": "Resolve 100% full /var partition emergencies on Linux servers. Clean systemd journal logs, DNF caches, MySQL binlogs, and mail queues without crash.",
+  "excerpt": "Fix a full /var partition on Linux: vacuum systemd journal logs, clean package caches, purge MySQL binary logs, and cap disk usage safely.",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "Emergency cleanup flowchart for a 100% full /var filesystem partition on a Linux server",
+  "og": {
+    "headline": "Fix Full /var on Linux",
+    "icon": "database",
+    "subtitle": "Safe Log & Cache Cleanup Guide"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ],
+    [
+      "jetbackup-license",
+      "JetBackup License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why is a 100% full /var partition particularly dangerous on Linux?",
+      "On Linux servers, `/var` hosts variable data: system logs (`/var/log`), database tables (`/var/lib/mysql`), mail queues (`/var/spool/exim`), and package manager caches. When `/var` hits 100%, MySQL crashes, syslog stops recording, and mail delivery fails instantly."
+    ],
+    [
+      "How do I vacuum systemd journal logs on a full /var partition?",
+      "Run `journalctl --vacuum-size=200M` as root via SSH. This immediately purges old systemd journal archives while preserving the most recent 200 megabytes of diagnostic event history."
+    ],
+    [
+      "How do I safely purge MySQL binary logs without corrupting databases?",
+      "Log into MySQL as root and execute `PURGE BINARY LOGS BEFORE NOW() - INTERVAL 3 DAY;`. Never delete `mysql-bin.*` files directly with `rm`, or MySQL will fail to restart due to an invalid binary log index."
+    ],
+    [
+      "How do I clear frozen spam messages from the Exim mail queue?",
+      "Run `exim -bp | exiqgrep -i | xargs exim -Mrm` in the terminal. This wipes out all frozen bounce notifications and backscatter spam that frequently bloat `/var/spool/exim/input/`."
+    ],
+    [
+      "How does LicenBase ensure licenses remain active during disk emergencies?",
+      "LicenBase's lightweight automated IP licensing requires minimal disk footprint and validates automatically as soon as partition space is restored."
+    ],
+    [
+      "How do I configure logrotate so /var/log never overflows again?",
+      "Ensure log rotation is active by reviewing `/etc/logrotate.conf` and service-specific configurations in `/etc/logrotate.d/`. Configure `rotate 4`, `compress`, `weekly`, and `maxsize 100M`. You can test logrotate manually at any time by running `logrotate -f /etc/logrotate.conf`."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">On Linux servers with dedicated partition layouts, the <strong>/var</strong> filesystem is the hardest working directory. It stores constantly shifting operational data: system and access logs in <code>/var/log</code>, relational database tables in <code>/var/lib/mysql</code>, email queues in <code>/var/spool</code>, and package caches in <code>/var/cache</code>. When <code>/var</code> reaches 100% capacity, MariaDB/MySQL crashes instantly to protect InnoDB tables, email delivery freezes, and cron jobs terminate with <strong>\"No space left on device\"</strong>. In this emergency triage tutorial, we guide you through <strong>how to clean up a full /var partition safely without corrupting databases or system logs</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Diagnosing the /var Space Emergency</h2>\n  <p>Verify partition usage across your virtual machine:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>df -h /var</code></pre>\n  <p>Sample critical output:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Filesystem      Size  Used Avail Use% Mounted on\n/dev/vda3        30G   30G     0 100% /var</code></pre>\n  <p>To identify which specific directory inside <code>/var</code> is driving the storage spike:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>du -h --max-depth=1 /var 2>/dev/null | sort -hr</code></pre>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/how-to-fix-full-var-partition-linux-1.svg\" alt=\"Emergency cleanup flowchart for a 100% full /var filesystem partition on a Linux server\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Partition recovery pipeline: journalctl vacuuming, DNF cache clearing, MySQL binlog purges, and quota capping.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Trimming Systemd Journal Logs (Fastest Quick Win)</h2>\n  <p>On modern AlmaLinux, Rocky Linux, and Ubuntu distributions, the systemd journal located in <code>/var/log/journal/</code> frequently consumes 4 GB to 10 GB of space if left unconstrained. Reclaim this space immediately:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>journalctl --vacuum-size=200M</code></pre>\n  <p>Terminal output confirmation:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Deleted archived journal /var/log/journal/849204.../system@102930.journal (128.0M).\nVacuuming done, freed 3.8G of archived journals from disk.</code></pre>\n  <p>To permanently prevent future journal bloat, edit <code>/etc/systemd/journald.conf</code> and set <code>SystemMaxUse=300M</code>, then restart the service: <code>systemctl restart systemd-journald</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Cleaning Package Manager Caches (DNF / YUM / APT)</h2>\n  <p>Every time you update server packages, RPM and DEB archives accumulate in <code>/var/cache/</code>:</p>\n  <p><strong>On AlmaLinux / RHEL / CentOS:</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>dnf clean all\nrm -rf /var/cache/dnf/*</code></pre>\n  <p><strong>On Ubuntu / Debian:</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>apt clean\nrm -rf /var/cache/apt/archives/*</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Safely Purging MySQL Binary Logs in /var/lib/mysql</h2>\n  <p>If MariaDB or MySQL has binary replication logging enabled, <code>mysql-bin.00000X</code> files can grow to fill the partition. <strong>Never delete these files using <code>rm</code></strong>, as it corrupts the log index.</p>\n  <p>Instead, log into MySQL as root:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>mysql -u root -p</code></pre>\n  <p>Execute the official purge command:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>PURGE BINARY LOGS BEFORE NOW() - INTERVAL 3 DAY;</code></pre>\n  <p>This safely purges older binary logs while keeping the active replication state intact.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Purging Stale Email Queues in /var/spool/exim</h2>\n  <p>If a compromised user account generated an outbound spam flood, thousands of frozen failure notifications accumulate in <code>/var/spool/exim/</code>:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>exiqgrep -z -i | xargs exim -Mrm</code></pre>\n  <p>This command finds all frozen emails and removes them immediately from the spool directory.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Configuring Logrotate to Prevent Future Overflows</h2>\n  <p>To ensure logs never consume more than their allocated share of disk space, enforce automatic rotation across all core services:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Inspect <code>/etc/logrotate.conf</code> and ensure <code>compress</code> is enabled to reduce log size by up to 90%.</li>\n    <li>Set <code>rotate 4</code> and <code>weekly</code> for standard web logs.</li>\n    <li>Add <code>maxsize 200M</code> directives to busy Nginx or Apache virtual hosts so logs rotate as soon as they reach 200MB, regardless of the day of the week.</li>\n    <li>Force a test rotation via terminal: <code>logrotate -f /etc/logrotate.conf</code>.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">7. Protecting Server Stability with LicenBase</h2>\n  <p>Build an enterprise-grade hosting platform with authentic software licensing from LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Deploy authentic <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM licenses</a> starting at just $4.00/mo.</li>\n    <li>Isolate rogue scripts and cap tenant storage with <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux OS</a>.</li>\n    <li>Automate point-in-time off-server disaster recovery using <a href=\"/jetbackup-license\" class=\"text-blue-600 font-semibold hover:underline\">JetBackup 5</a>.</li>\n    <li>Accelerate dynamic database throughput with an official <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a>.</li>\n    <li>Explore complete server software stacks on our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages page</a>.</li>\n  </ul>\n  <p>Read about our company background on our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us page</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or contact our engineers on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

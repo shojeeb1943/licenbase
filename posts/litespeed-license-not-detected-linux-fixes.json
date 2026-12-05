@@ -1,0 +1,53 @@
+{
+  "slug": "litespeed-license-not-detected-linux-fixes",
+  "title": "LiteSpeed License Not Detected? Linux Troubleshooting Steps",
+  "seo_title": "Fix LiteSpeed License Not Detected on Linux",
+  "description": "Fix 'LiteSpeed license not detected' and serial key validation errors on Linux. Troubleshoot trial keys, firewall port 443 outbound blocks, and IP syncing.",
+  "excerpt": "Quick troubleshooting steps for undetected LiteSpeed licenses: checking serial key files, verifying outbound port 443, and updating license status.",
+  "category": "How-to",
+  "date": "2026-10-13",
+  "updated": "2026-10-13",
+  "image_alt": "LiteSpeed Web Server license verification and network troubleshooting decision tree",
+  "og": {
+    "headline": "LiteSpeed License Fix",
+    "icon": "zap",
+    "subtitle": "Resolve License Not Detected on Linux"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why does LiteSpeed report 'License check failed' in the error log?",
+      "LiteSpeed checks in periodically with the licensing server. If outbound HTTPS port 443 is blocked by a firewall, if DNS resolution fails for license.litespeedtech.com, or if a stale trial.key file is present in the configuration directory, validation fails."
+    ],
+    [
+      "How do I force LiteSpeed to re-verify its license over SSH?",
+      "Execute `/usr/local/lsws/bin/lshttpd -v` as root. It contacts the licensing gateway, downloads the updated license verification token, and prints the active edition status directly in your terminal."
+    ],
+    [
+      "Where are the LiteSpeed license key files stored on Linux?",
+      "All license files reside in `/usr/local/lsws/conf/`. Key files include `serial.no` and `license.key`. If a `trial.key` file exists alongside a paid license, it can cause licensing conflicts."
+    ],
+    [
+      "Will my websites go offline if LiteSpeed's license fails?",
+      "If a commercial license cannot be verified, LiteSpeed temporarily falls back to a limited mode or triggers Apache to resume traffic handling. Running the troubleshooting sequence restores normal operation in under 60 seconds."
+    ],
+    [
+      "How does LicenBase automate LiteSpeed license renewals?",
+      "LicenBase registers your server's public IPv4 address directly with the licensing network. Once purchased, renewal tokens sync automatically in the background without needing manual serial number re-entry."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Seeing the error notification <strong>\"LiteSpeed License Not Detected\"</strong> or <em>\"Your trial license has expired\"</em> in your WHM plugin dashboard or <code>/usr/local/lsws/logs/error.log</code> is a critical issue that requires swift attention. When LiteSpeed Web Server fails its periodic licensing validation check, it may throttle concurrency workers or fall back to standard Apache, causing immediate performance degradation for high-traffic WordPress sites. Fortunately, this error rarely means your license was canceled; in the vast majority of cases, it is caused by outbound firewall blocks, stale trial key files, or misconfigured server hostnames. Here are the step-by-step diagnostic and resolution actions to get your LiteSpeed server back online.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Check the Official LiteSpeed Error Log</h2>\n  <p>Before changing configuration settings, inspect the primary LiteSpeed error log to identify the exact rejection string:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># View the most recent 50 lines of LiteSpeed logs\ntail -n 50 /usr/local/lsws/logs/error.log | grep -i \"license\"</code></pre>\n  <p>Common log entries include:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><code>[ERROR] [LICENSE] License key is not valid</code>: Missing or locked key file.</li>\n    <li><code>[ERROR] [LICENSE] Failed to connect to license server</code>: Network / DNS timeout.</li>\n    <li><code>[NOTICE] [LICENSE] Trial license expired</code>: Stale trial key taking precedence over a paid license.</li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/litespeed-license-not-detected-linux-fixes-1.svg\" alt=\"LiteSpeed Web Server license verification and network troubleshooting decision tree\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">LiteSpeed license verification decision tree and recovery sequence.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Clear Stale Trial Keys and Lock Files</h2>\n  <p>If you recently upgraded from a 15-day LiteSpeed trial to a commercial license from LicenBase, LiteSpeed may still attempt to read the cached <code>trial.key</code> file inside its configuration directory:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># 1. Navigate to the LiteSpeed configuration directory\ncd /usr/local/lsws/conf/\n\n# 2. Check for leftover trial keys\nls -la *key*\n\n# 3. Remove obsolete trial keys safely\nrm -f trial.key trial.key.old</code></pre>\n  <p>Once the obsolete trial file is removed, LiteSpeed will default to your active commercial license.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Test Outbound HTTPS Connectivity to the Licensing Gateway</h2>\n  <p>LiteSpeed validates licenses by sending an encrypted HTTPS query to its licensing infrastructure over outbound TCP port 443. If a local firewall (such as CSF/LFD or iptables) blocks this outbound connection, validation times out:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Test connection to the official LiteSpeed licensing server\ncurl -Iv https://license.litespeedtech.com\n\n# If connection hangs or fails:\n# Verify that port 443 is present in TCP_OUT within /etc/csf/csf.conf\ncsf -r</code></pre>\n  <p>Also confirm that your server's <code>/etc/resolv.conf</code> contains working DNS nameservers (such as <code>8.8.8.8</code> and <code>1.1.1.1</code>).</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Force License Re-Verification and Restart the Web Server</h2>\n  <p>Once network connectivity is established, force LiteSpeed to download an updated validation certificate and restart its worker pool:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># 1. Query the licensing gateway for the active IP license\n/usr/local/lsws/bin/lshttpd -v\n\n# 2. Restart the LiteSpeed daemon\n/usr/local/lsws/bin/lswsctrl restart\n\n# 3. In cPanel/WHM, verify web server status\n/usr/local/cpanel/bin/whmapi1 lsws_status</code></pre>\n  <p>If the terminal prints <code>LiteSpeed/1.x.x Enterprise</code> alongside your license tier, your server is fully activated and operating with optimal concurrency.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Maintain 100% Uptime with LicenBase Automated IP Licensing</h2>\n  <p>LicenBase eliminates the headache of manual serial key renewals. Our automated IP licensing system links your genuine <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a> directly to your server's public IP address, ensuring uninterrupted updates and validation starting at just $5.00/month.</p>\n  <p>Pair LiteSpeed with our wholesale <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel licenses</a> and <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux licenses</a> to build an unbreakable hosting stack. Explore our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo discount deals</a> for additional savings.</p>\n</section>"
+}

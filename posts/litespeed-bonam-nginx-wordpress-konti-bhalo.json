@@ -1,0 +1,53 @@
+{
+  "slug": "litespeed-bonam-nginx-wordpress-konti-bhalo",
+  "title": "LiteSpeed বনাম Nginx: WordPress ওয়েবসাইটের জন্য কোনটি ভালো?",
+  "seo_title": "LiteSpeed বনাম Nginx: WordPress সেরা কোনটি?",
+  "description": "WordPress ওয়েবসাইটের জন্য LiteSpeed বনাম Nginx ওয়েব সার্ভারের তুলনামূলক বিশ্লেষণ। স্পিড টেস্ট, রিসোর্স খরচ, ক্যাশিং এবং লাইসেন্সিং গাইড।",
+  "excerpt": "WordPress সাইটের গতি বাড়াতে LiteSpeed নাকি Nginx ব্যবহার করবেন? লোড স্পিড, TTFB ও সার্ভার খরচের সম্পূর্ণ তুলনা।",
+  "category": "Comparison",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "WordPress ওয়েব সার্ভার তুলনা LiteSpeed বনাম Nginx স্পিড টেস্ট ও পারফরম্যান্স",
+  "og": {
+    "headline": "LiteSpeed বনাম Nginx",
+    "icon": "layout-grid",
+    "subtitle": "WordPress-এর জন্য কোনটি সেরা?"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "LiteSpeed Web Server"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux OS"
+    ],
+    [
+      "deals",
+      "Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "WordPress ওয়েবসাইটের জন্য LiteSpeed কি Nginx এর চেয়ে দ্রুত?",
+      "হ্যাঁ। স্ট্যান্ডার্ড Nginx এ FastCGI ক্যাশিং ব্যবহার করা হলেও LiteSpeed এর অফিসিয়াল LSCache প্লাগইন সার্ভার মেমরির সাথে সরাসরি ইন্টারঅ্যাক্ট করে। বিশেষ করে WooCommerce এবং ডায়নামিক পেজের ক্ষেত্রে LiteSpeed অনেক দ্রুত TTFB প্রদান করে।"
+    ],
+    [
+      ".htaccess ফাইল কি Nginx সাপোর্ট করে?",
+      "না। Nginx কোনো .htaccess ফাইল রিড করে না। সব রিরাইট রুল Nginx কনফিগারেশন ফাইলে ম্যানুয়ালি লিখতে হয় এবং সার্ভার রিলোড দিতে হয়। অন্যদিকে LiteSpeed ১০০% নেটিভ .htaccess সাপোর্ট করে কোনো রিস্টার্ট ছাড়াই।"
+    ],
+    [
+      "cPanel সার্ভারে LiteSpeed কিভাবে ইনস্টল করা যায়?",
+      "cPanel এ WHM প্লাগইনের মাধ্যমে মাত্র ৫ মিনিটে একটি ক্লিকে LiteSpeed Enterprise ইনস্টল করা যায়। এটি স্বয়ংক্রিয়ভাবে অ্যাপাচির সেটিংস গ্রহণ করে।"
+    ],
+    [
+      "LicenBase থেকে LiteSpeed লাইসেন্স কত টাকায় পাওয়া যায়?",
+      "LicenBase এ মাত্র ৪ ডলারে অরিজিনাল LiteSpeed Web Server লাইসেন্স পাওয়া যায় যা অফিসিয়াল রিটেইল মূল্যের চেয়ে প্রায় ৭৫% কম।"
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">ওয়ার্ডপ্রেস বর্তমান বিশ্বের সবচেয়ে জনপ্রিয় কনটেন্ট ম্যানেজমেন্ট সিস্টেম। তবে ওয়ার্ডপ্রেসের ভারী প্লাগইন, জটিল থিম এবং উকমার্স স্টোরের কারণে পেজ লোডিং স্পিড ধরে রাখা ডেভেলপারদের কাছে একটি বড় চ্যালেঞ্জ। দ্রুতগতির ওয়েবসাইট বানাতে ওয়েব সার্ভার নির্বাচন অত্যন্ত গুরুত্বপূর্ণ। এই ক্ষেত্রে দুটি নাম সবচেয়ে বেশি আলোচিত হয়: <strong>LiteSpeed Enterprise</strong> এবং <strong>Nginx</strong>। দুটোই আধুনিক ইভেন্ট-ড্রিভেন আর্কিটেকচারে তৈরি হলেও এদের ফিচার, .htaccess সাপোর্ট এবং ক্যাশিং কৌশলে বিশাল পার্থক্য রয়েছে। এই বিশদ তুলনামূলক গাইডে আমরা দেখব ওয়ার্ডপ্রেস সাইটের জন্য কোনটি সবচেয়ে সেরা পছন্দ এবং কীভাবে উভয় সার্ভারের পারফরম্যান্স ও লাইসেন্সিং খরচ কাজ করে।</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">স্পিড ও আর্কিটেকচার তুলনা: LiteSpeed বনাম Nginx</h2>\n  <div class=\"overflow-x-auto rounded-xl border border-gray-200\">\n    <table class=\"w-full text-left text-sm text-gray-600\">\n      <thead class=\"bg-gray-50 text-xs font-bold uppercase text-gray-700\">\n        <tr>\n          <th class=\"p-3\">বৈশিষ্ট্য</th>\n          <th class=\"p-3\">Nginx (ওপেন সোর্স)</th>\n          <th class=\"p-3\">LiteSpeed Enterprise</th>\n        </tr>\n      </thead>\n      <tbody class=\"divide-y divide-gray-100\">\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">.htaccess সাপোর্ট</td>\n          <td class=\"p-3 text-red-600 font-semibold\">সমর্থন করে না (ম্যানুয়াল কনফিগ)</td>\n          <td class=\"p-3 text-emerald-600 font-semibold\">১০০% নেটিভ সমর্থন</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">ওয়ার্ডপ্রেস ক্যাশিং প্লাগইন</td>\n          <td class=\"p-3 text-gray-600\">থার্ড পার্টি (FastCGI / Redis)</td>\n          <td class=\"p-3 text-emerald-600 font-semibold\">অফিসিয়াল LSCache প্লাগইন</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">উকমার্স ESI ক্যাশ</td>\n          <td class=\"p-3 text-red-600 font-semibold\">জটিল সেটআপ</td>\n          <td class=\"p-3 text-emerald-600 font-semibold\">ইন-বিল্ট সহজ ইন্টিগ্রেশন</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">cPanel / WHM ইন্টিগ্রেশন</td>\n          <td class=\"p-3 text-gray-600\">সীমিত</td>\n          <td class=\"p-3 text-emerald-600 font-semibold\">১-ক্লিক সম্পূর্ণ সমর্থন</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/litespeed-bonam-nginx-wordpress-konti-bhalo-1.svg\" alt=\"LiteSpeed বনাম Nginx ওয়ার্ডপ্রেস পারফরম্যান্স ও ফিচার তুলনা\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">ওয়ার্ডপ্রেস ওয়েবসাইটের জন্য LiteSpeed এবং Nginx এর গতি ও সুবিধার তুলনামূলক চার্ট।</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">কেন LiteSpeed ওয়ার্ডপ্রেসের জন্য বিজয়ী?</h2>\n  <p>প্রযুক্তিগত দিক বিবেচনা করলে ওয়ার্ডপ্রেস সাইটের ক্ষেত্রে LiteSpeed Enterprise এর সুবিধাগুলো তুলনাহীন:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>LSCache প্লাগইনের অবিশ্বাস্য গতি:</strong> লাইটস্পিড ক্যাশ প্লাগইন সরাসরি মেমরি থেকে স্ট্যাটিক ফাইল ডেলিভারি দেয়, ফলে ওয়ার্ডপ্রেসের পিএইচপি বা মাইএসকিউএল এক্সিকিউট হয় না।</li>\n    <li><strong>সহজ কন্ট্রোল প্যানেল সেটআপ:</strong> আপনার যদি একটি <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel সার্ভার</a> থাকে, তবে কোনো কনফিগারেশন পরিবর্তন না করেই অ্যাপাচি থেকে লাইটস্পিডে সুইচ করতে পারেন।</li>\n    <li><strong>ইমেজ অপ্টিমাইজেশন ও WebP কনভার্সন:</strong> কোনো পেইড প্লাগইন ছাড়াই LSCache স্বয়ংক্রিয়ভাবে ইমেজ কমপ্রেস করে।</li>\n    <li><strong>.htaccess ফাইল সাপোর্ট:</strong> প্লাগইন ইনস্টল করার পর রিরাইট রুল অটোমেটিক কার্যকর হয়, যেখানে Nginx এ রিলোড দিতে হয়।</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">উকমার্স (WooCommerce) সাইটের গতিতে বিশাল পার্থক্য</h2>\n  <p>সাধারণ ব্লগ বা স্ট্যাটিক ওয়েবসাইটে Nginx এর FastCGI ক্যাশ ভালো কাজ করতে পারে, কিন্তু যখনই একটি উকমার্স অনলাইন শপ চলে যেখানে কাস্টমার কার্ট, ব্যবহারকারীর প্রোফাইল এবং চেকআউট পেজ থাকে—সেখানে সাধারণ ক্যাশ কাজ করে না। LiteSpeed এর <em>ESI (Edge Side Includes)</em> প্রযুক্তির সাহায্যে পেজের পাবলিক অংশ মেমরি ক্যাশ থেকে সার্ভ হয় এবং শুধুমাত্র কার্ট আইকন ও ইউজারনেম ডায়নামিকালি লোড হয়। এর ফলে উকমার্স সাইটের টাইম-টু-ফার্স্ট-বাইট (TTFB) যেখানে Nginx এ ৪০০-৮০০ মিলিসেকেন্ড হয়, সেখানে LiteSpeed এ মাত্র ৫০ মিলিসেকেন্ডে নেমে আসে।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">কখন Nginx ব্যবহার করা যুক্তিযুক্ত?</h2>\n  <p>যদি আপনার সার্ভারে কাস্টম পাইথন অ্যাপ্লিকেশন, Node.js ব্যাকএন্ড বা রিভার্স প্রক্সি আর্কিটেকচার থাকে এবং কোনো ডাইনামিক ওয়ার্ডপ্রেস প্লাগইন নির্ভরতা না থাকে, তবে ওপেন সোর্স Nginx একটি চমৎকার অপশন। তবে যেখানে ক্লায়েন্টরা কাস্টম এসইও রিরাইট রুল ব্যবহার করেন এবং ওয়ার্ডপ্রেসের সর্বোচ্চ স্পিড চান, সেখানে লাইটস্পিড অপ্রতিদ্বন্দ্বী।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">HTTP/3 এবং QUIC প্রোটোকলের আধুনিক সুবিধা</h2>\n  <p>LiteSpeed ওয়েব সার্ভারের অন্যতম সেরা শক্তি হলো আধুনিক <strong>HTTP/3 (QUIC)</strong> প্রোটোকলের আউট-অব-দ্য-বক্স সমর্থন। যেখানে Nginx এ HTTP/3 সেটআপ করতে হলে সোর্স কোড থেকে জটিল কাস্টম মডিউল কম্পাইল করতে হয়, সেখানে LiteSpeed এ কোনো অতিরিক্ত ঝামেলা ছাড়াই এক ক্লিকে QUIC সক্রিয় করা যায়। এর ফলে মোবাইল ডেটা ও ওয়াইফাইয়ের দুর্বল নেটওয়ার্কেও ওয়ার্ডপ্রেস ওয়েবসাইটগুলো ইনস্ট্যান্ট লোড হয় এবং প্যাকেট লস কমে যায়। এছাড়া ডিডস (DDoS) আক্রমণের হাত থেকে রক্ষা পেতে লাইটস্পিডের ইন-বিল্ট অ্যান্টি-ডিডস প্রটেকশন সার্ভারের মেমরি ও সিপিইউ ওভারলোড রোধ করে।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">চূড়ান্ত সিদ্ধান্ত: কোনটি আপনার জন্য সেরা?</h2>\n  <p>সারসংক্ষেপে, আপনি যদি ওয়ার্ডপ্রেস হোস্টিং, উকমার্স অনলাইন শপ বা cPanel ম্যানেজড হোস্টিং পরিবেশ চালান—তবে <strong>LiteSpeed Enterprise</strong> নিশ্চিতভাবেই সেরা পছন্দ। এটি স্বয়ংক্রিয় .htaccess রিরাইট পরিচালনা করে এবং ক্লায়েন্টদের সাইটের গতি নাটকীয়ভাবে বৃদ্ধি করে। অন্যদিকে কাস্টম পাইথন এপিআই বা নোডজেএস অ্যাপ্লিকেশনের রিভার্স প্রক্সি হিসেবে Nginx চমৎকার।</p>\n  <p>এছাড়া সিকিউরিটি এবং ডোমেন ম্যানেজমেন্টের ক্ষেত্রে LiteSpeed Enterprise এর সাথে ModSecurity রুলস (যেমন OWASP বা Comodo WAF) কোনো প্রকার পারফরম্যান্স ল্যাগ ছাড়াই চালানো সম্ভব। এটি ট্রাফিকের প্রতিটি রিকোয়েস্ট অত্যন্ত সূক্ষ্মভাবে ফিল্টার করে এবং ম্যালওয়্যার স্ক্যানিং কার্যক্রমে সিস্টেমের গতি স্বাভাবিক রাখে।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">সাশ্রয়ী মূল্যে অরিজিনাল লাইসেন্স</h2>\n  <p>পূর্বে লাইটস্পিডের উচ্চ মূল্যের কারণে অনেকেই বাধ্য হয়ে Nginx ব্যবহার করতেন। কিন্তু এখন LicenBase এর মাধ্যমে পাইকারি রেটে মাত্র ৪ ডলারে একটি জেনুইন <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed লাইসেন্স</a> নেওয়া যায়। আপনার সার্ভারকে সর্বোচ্চ নিরাপদ ও দ্রুত করতে আমাদের <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux লাইসেন্স</a> এবং <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">ডিসকাউন্ট কম্বো ডিলগুলো</a> দেখতে পারেন।</p>\n</section>\n"
+}

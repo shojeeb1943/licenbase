@@ -1,0 +1,53 @@
+{
+  "slug": "cloudlinux-license-not-detected-cpanel-fixes",
+  "title": "CloudLinux License Not Detected? Step-by-Step Fixes for cPanel",
+  "seo_title": "CloudLinux License Not Detected? cPanel Fixes",
+  "description": "Fix CloudLinux License Not Detected or rhn_check failed errors on cPanel servers. Learn how to verify IP licensing, reset tokens, and restore LVE Manager.",
+  "excerpt": "Step-by-step sysadmin guide to fixing CloudLinux license detection errors on cPanel: repair rhn_check, reregister CLN tokens, and restore LVE Manager.",
+  "category": "How-to",
+  "date": "2026-10-17",
+  "updated": "2026-10-17",
+  "image_alt": "CloudLinux license verification workflow, rhn_check diagnostics and LVE Manager diagram",
+  "og": {
+    "headline": "CloudLinux License Fix",
+    "icon": "layers",
+    "subtitle": "Fix License Not Detected in cPanel"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why does cPanel WHM show \"CloudLinux license not found\" when my subscription is active?",
+      "This error typically happens when your server's outbound IP changed, DNS resolution to the licensing server timed out, the local /etc/sysconfig/rhn/systemid certificate expired, or the CloudLinux Network (CLN) client package is outdated."
+    ],
+    [
+      "What terminal command registers a CloudLinux IP-based license?",
+      "For IP-based licenses, execute: clnreg_ks --force. If using LicenBase wholesale licensing, run our 1-click activation command: curl -s -L https://licenbase.com/installer/cloudlinux.sh | bash."
+    ],
+    [
+      "How do I verify if my CloudLinux license is currently active?",
+      "Run rhn_check in the terminal. If it returns without error and prints nothing, your license is active. You can also run cldiag --check-license to view detailed diagnostic output."
+    ],
+    [
+      "Will websites go down if the CloudLinux license is not detected?",
+      "No. Websites will continue serving pages. However, you will lose access to WHM LVE Manager and CloudLinux PHP Selector, and the server will temporarily stop receiving kernel updates until the license is revalidated."
+    ],
+    [
+      "How do I fix \"SSL verification failed for CLN\" during license registration?",
+      "Update the system CA trust store and certificates: yum reinstall ca-certificates -y followed by update-ca-trust force-enable."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">You log into WHM to adjust resource quotas or review account statistics, only to be greeted by a prominent warning: <em>\"CloudLinux license not found\"</em> or <em>\"Your server is not registered with the CloudLinux Network (CLN).\"</em> When CloudLinux fails to detect a valid license, administrators lose the ability to manage LVE limits, tenant accounts cannot change PHP versions via PHP Selector, and critical kernel security patches through <code>yum</code> or <code>dnf</code> are halted. Fortunately, your live websites will continue running. In this practical troubleshooting tutorial, we demonstrate <strong>how to diagnose CloudLinux license detection failures on cPanel servers</strong> and restore full system registration in minutes.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Diagnosing the Root Cause: rhn_check and cldiag</h2>\n  <p>To pinpoint why CloudLinux is not recognizing your server license, run the official diagnostic utilities as root via SSH:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code># Check license status via the CloudLinux diagnostic suite\ncldiag --check-license\n\n# Test the CloudLinux Network client daemon\nrhn_check -vvv</code></pre>\n  <p>Analyze the terminal output against these common failure signatures:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong><code>ERROR: Server not registered</code>:</strong> The local machine token in <code>/etc/sysconfig/rhn/systemid</code> is missing, corrupted, or does not match the active licensing mirror database.</li>\n    <li><strong><code>Network connection error / Timeout</code>:</strong> Outbound firewall rules (such as CSF or firewalld) are blocking outgoing TCP connections to licensing verification ports on port 443 or port 80.</li>\n    <li><strong><code>IP mismatch</code>:</strong> The server's outbound NAT IP address does not match the public IPv4 registered under your LicenBase or vendor portal.</li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/cloudlinux-license-not-detected-cpanel-fixes-1.svg\" alt=\"CloudLinux license verification workflow, rhn_check diagnostics and LVE Manager diagram\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Troubleshooting sequence for resolving CloudLinux license detection errors on cPanel &amp; WHM.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Fixing System Certificates and Clock Skew</h2>\n  <p>A frequent hidden cause of SSL verification failures with licensing servers is system time drift or outdated certificate authorities. Check and correct your server time and CA certificates:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code># 1. Synchronize system clock with NTP pool\nchronyc makestep || ntpdate pool.ntp.org\n\n# 2. Reinstall and refresh CA trust stores\nyum reinstall ca-certificates -y\nupdate-ca-trust force-enable</code></pre>\n  <p>When the system clock drifts by more than five minutes, SSL handshake validation with secure licensing endpoints fails automatically. Synchronizing via NTP ensures immediate handshake success.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Step-by-Step Re-registration Commands</h2>\n  <p>Once clock synchronization and network connectivity are verified, re-register your server using the following terminal commands:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code># Remove corrupt local system ID files\nrm -f /etc/sysconfig/rhn/systemid\n\n# If using standard IP licensing:\nclnreg_ks --force\n\n# If using LicenBase automated wholesale licensing:\ncurl -s -L https://licenbase.com/installer/cloudlinux.sh | bash\n\n# Verify that the license is fully recognized\ncldiag --check-license</code></pre>\n  <p>After re-registration, log into WHM, navigate to <strong>Server Configuration &raquo; CloudLinux LVE Manager</strong>, and confirm that all tenant monitoring charts, CageFS sandboxes, and PHP Selector options have returned to operational green status.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Verifying LVE Manager and Kernel Module Health</h2>\n  <p>Once the licensing daemon confirms registration, verify that the underlying Linux kernel modules are active and enforcing resource limits across all user accounts:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code># Verify LVE kernel module is loaded\nlsmod | grep lve\n\n# Check CageFS operational status\ncagefsctl --check\ncagefsctl --update</code></pre>\n  <p>If <code>lsmod</code> returns empty, boot into the official CloudLinux kernel in GRUB to ensure full LVE and CageFS containment.</p>\n  <p>Secure genuine, reliable multi-tenant isolation with <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux OS licenses</a> for only <strong>$5.00/month</strong> on LicenBase, alongside official <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel licenses</a> and <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360</a> automated protection.</p>\n  <p>Discover our budget-friendly <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages</a>, read our company background <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or contact our support team on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

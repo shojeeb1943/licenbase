@@ -1,0 +1,57 @@
+{
+  "slug": "10-cpanel-security-settings-change-after-installation",
+  "title": "10 cPanel Security Settings to Change Immediately After Install",
+  "seo_title": "10 Essential cPanel Security Settings Guide",
+  "description": "Essential cPanel and WHM security checklist for 2026. Secure SSH ports, configure cPHulk brute force protection, ModSecurity, and disable compiler access.",
+  "excerpt": "A complete 10-step hardening checklist for fresh cPanel & WHM servers to block brute force, exploit attempts, and unauthorized access.",
+  "category": "Security & Licensing",
+  "date": "2026-10-07",
+  "updated": "2026-10-07",
+  "image_alt": "cPanel and WHM server security hardening checklist and protection layers",
+  "og": {
+    "headline": "10 cPanel Security Settings",
+    "icon": "shield-check",
+    "subtitle": "Immediate hardening checklist for fresh servers"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux license"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 license"
+    ]
+  ],
+  "faq": [
+    [
+      "What is the most important security setting on a fresh cPanel VPS?",
+      "Disabling SSH password authentication in favor of SSH key pairs and changing the default SSH port (22) to a non-standard port."
+    ],
+    [
+      "How does cPHulk protect cPanel servers?",
+      "cPHulk monitors login attempts across WHM, cPanel, Webmail, FTP, and SSH, automatically blocking malicious IP addresses that trigger repeated password failures."
+    ],
+    [
+      "Why should I disable compiler access in WHM?",
+      "Disabling compilers prevents unprivileged cPanel users and compromised PHP scripts from compiling local privilege escalation C/C++ exploits on your server."
+    ],
+    [
+      "What is ModSecurity in cPanel?",
+      "ModSecurity is an open-source Web Application Firewall (WAF) that inspects HTTP/HTTPS requests in real time to block SQL injection, cross-site scripting (XSS), and bad bots."
+    ],
+    [
+      "Does CloudLinux improve cPanel security?",
+      "Yes. A <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a> adds CageFS sandboxing, isolating each user so symlink attacks and cross-account data theft are completely prevented."
+    ],
+    [
+      "How do I automate malware scanning on cPanel?",
+      "Deploying an <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360 license</a> gives you automated real-time malware cleanup, proactive PHP defense, and reputation management."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">A freshly installed cPanel &amp; WHM server is configured for maximum compatibility rather than strict security. Without proper hardening, automated botnets and brute-force attacks will target your server within hours of going live. Follow this comprehensive 10-step hardening checklist to lock down your cPanel VPS immediately after installation in 2026.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/10-cpanel-security-settings-change-after-installation-1.svg\" alt=\"cPanel and WHM server security hardening checklist and protection layers\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Multi-layered cPanel security architecture covering network, authentication, and application layers.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Change Default SSH Port and Enforce Key Authentication</h2>\n  <p class=\"text-gray-600\">The standard SSH port 22 is constantly bombarded by automated brute-force dictionaries. Open <code>/etc/ssh/sshd_config</code>, change <code>Port 22</code> to a custom port between 2000 and 65000, and enforce key-based authentication by setting <code>PasswordAuthentication no</code> and <code>PermitRootLogin prohibit-password</code>.</p>\n  <p class=\"text-gray-600\">Always test SSH login in a separate terminal window before closing your active session to prevent accidental lockout from the VPS console.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Configure and Enable cPHulk Brute Force Protection</h2>\n  <p class=\"text-gray-600\">In <strong>WHM &gt; Security Center &gt; cPHulk Brute Force Protection</strong>, enable protection across all authentication daemons. Configure strict threshold parameters:</p>\n  <ul class=\"list-disc pl-5 text-gray-600 space-y-2\">\n    <li>Set <em>Maximum Failures per Account</em> to 5 attempts.</li>\n    <li>Set <em>Maximum Failures per IP</em> to 3 within a 15-minute window.</li>\n    <li>Enable <em>Block IP addresses at firewall level</em> (using ipset) for zero-overhead kernel packet dropping.</li>\n    <li>Enable notifications for brute-force lockouts to stay informed of coordinated botnet attacks.</li>\n  </ul>\n  <p class=\"text-gray-600\">Be sure to add your office and home static IP addresses to the cPHulk Whitelist tab to prevent accidental administrative bans.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Enable ModSecurity and OWASP Core Rule Set</h2>\n  <p class=\"text-gray-600\">Web applications like WordPress are prime targets for SQL injection and Cross-Site Scripting (XSS). In <strong>WHM &gt; Security Center &gt; ModSecurity Vendors</strong>, enable the OWASP ModSecurity Core Rule Set (CRS) or Comodo WAF rules.</p>\n  <p class=\"text-gray-600\">ModSecurity acts as an intelligent firewall layer filtering incoming web traffic before it reaches your PHP scripts, neutralizing zero-day exploits before patches are applied.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Disable Compiler Access for Unprivileged Users</h2>\n  <p class=\"text-gray-600\">Navigate to <strong>WHM &gt; Security Center &gt; Compiler Access</strong> and click <strong>Disable Compilers</strong>. Disabling GCC and C/C++ compilers prevents compromised customer accounts from compiling root privilege escalation exploits from the user space.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Enable Two-Factor Authentication (2FA) for WHM &amp; cPanel</h2>\n  <p class=\"text-gray-600\">Under <strong>WHM &gt; Security Center &gt; Two-Factor Authentication</strong>, enforce 2FA for root and all reseller accounts using Google Authenticator or 1Password. This renders stolen passwords completely useless to unauthorized intruders.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Install ConfigServer Security &amp; Firewall (CSF) &amp; LFD</h2>\n  <p class=\"text-gray-600\">CSF is the premier stateful firewall plugin for cPanel. It integrates directly with WHM, manages iptables rules, performs automated Login Failure Daemon (LFD) tracking, and alerts you to suspicious process executions or open listening ports.</p>\n  <p class=\"text-gray-600\">Combine CSF with a <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> and <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360</a> for automated multi-vector server defense.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">7. Harden PHP Configuration via MultiPHP INI Editor</h2>\n  <p class=\"text-gray-600\">In <strong>WHM &gt; Software &gt; MultiPHP INI Editor</strong>, disable hazardous PHP functions globally for all accounts. Add these to <code>disable_functions</code>:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>disable_functions = exec,passthru,shell_exec,system,proc_open,popen,curl_multi_exec,parse_ini_file,show_source</code></pre>\n  <p class=\"text-gray-600\">Additionally, ensure <code>allow_url_fopen</code> is disabled if remote file inclusion is not strictly required by your applications.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">8. Restrict Shell Access and Enable Jailed SSH</h2>\n  <p class=\"text-gray-600\">In <strong>WHM &gt; Account Functions &gt; Manage Shell Access</strong>, disable normal interactive Bash shell for end users. If SSH access is necessary for git deployments or WP-CLI commands, assign <strong>Jailed Shell (jailshell)</strong> only, preventing users from traversing system directories outside their home environment.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">9. Summary: Hardened for Enterprise Reliability</h2>\n  <p class=\"text-gray-600\">Implementing these essential settings takes less than 30 minutes and eliminates over 95% of common server attack vectors. For multi-tenant environments, adding <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux OS</a> provides containerized CageFS isolation to ensure complete tenant separation.</p>\n  <p class=\"text-gray-600\">Get your reliable cPanel and security licenses at wholesale rates on LicenBase today.</p>\n</section>"
+}

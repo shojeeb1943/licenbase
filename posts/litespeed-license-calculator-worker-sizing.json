@@ -1,0 +1,53 @@
+{
+  "slug": "litespeed-license-calculator-worker-sizing",
+  "title": "LiteSpeed License Calculator: How to Size Workers and RAM",
+  "seo_title": "LiteSpeed License Calculator: Worker Sizing",
+  "description": "Master LiteSpeed license capacity planning. Calculate worker threads, RAM compatibility, concurrency limits, and test our free LiteSpeed license calculator.",
+  "excerpt": "Size LiteSpeed Web Server plans for high-traffic servers: compare Site Owner, Web Host, and Enterprise tiers using our free LiteSpeed calculator tool.",
+  "category": "Guide",
+  "date": "2026-10-17",
+  "updated": "2026-10-17",
+  "image_alt": "LiteSpeed Web Server license tiers, worker threads and memory limits calculator diagram",
+  "og": {
+    "headline": "LiteSpeed Worker Sizing",
+    "icon": "zap",
+    "subtitle": "Size Workers & RAM for Peak Speed"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ]
+  ],
+  "faq": [
+    [
+      "What is a \"Worker Process\" in LiteSpeed Web Server licensing?",
+      "In LiteSpeed licensing, a worker process represents an independent event-driven OS process running the core HTTP server engine. A 1-worker license utilizes 1 CPU core for web request processing, while a 2-worker license distributes HTTP networking across 2 cores, and Enterprise licenses utilize 4 or more cores."
+    ],
+    [
+      "What happens if my server physical RAM exceeds the LiteSpeed plan limit?",
+      "If you install a LiteSpeed plan with an 8 GB RAM limit (such as Web Host Essential) on a server with 16 GB of physical RAM, LiteSpeed will fail to start or report a licensing restriction error. You must select a plan that matches or exceeds your server's physical RAM capacity."
+    ],
+    [
+      "How many concurrent visitors can a 2-worker LiteSpeed license handle?",
+      "With server-level LSCache enabled, a 2-worker LiteSpeed Web Server instance can easily process 10,000 to 15,000 concurrent HTTP requests per second while maintaining sub-50ms response times and low CPU utilization."
+    ],
+    [
+      "Where can I calculate my LiteSpeed plan requirements for free?",
+      "Use our free interactive <a href=\"/tools/litespeed-license-calculator/\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed License Calculator</a> to match your VPS core count, RAM limits, and traffic profile."
+    ],
+    [
+      "How does LicenBase provide LiteSpeed licenses for $5.00/month?",
+      "LicenBase provides automated IP-based wholesale licensing mirrors that verify your LiteSpeed server directly, unlocking full multi-worker enterprise capabilities at a flat wholesale rate."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Upgrading your web server infrastructure from Apache to LiteSpeed Web Server (LSWS) is the single most effective hardware-multiplier available for web hosting nodes, WooCommerce portals, and high-traffic WordPress websites. By replacing Apache's synchronous process-per-request architecture with LiteSpeed's lightweight, event-driven engine, servers handle up to 12x higher traffic volumes without adding costly CPU cores. However, choosing the wrong LiteSpeed license tier can result in service start failures due to <strong>RAM caps</strong> or choked concurrency due to <strong>worker thread bottlenecks</strong>. In this capacity planning tutorial, we demonstrate <strong>how to size LiteSpeed workers and memory limits, and how to utilize our free LiteSpeed calculator</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Understanding LiteSpeed Worker Scaling and RAM Caps</h2>\n  <p>LiteSpeed Web Server structures its commercial licensing around two hardware parameters:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>System RAM Ceiling:</strong> Entry-level plans (such as Site Owner and Web Host Essential) enforce an 8 GB total server RAM cap. If your VPS has 16 GB or 32 GB of RAM, you must choose a tier without memory restrictions (Web Host Professional or Enterprise).</li>\n    <li><strong>Worker Processes (Cores):</strong> Workers dictate how many dedicated CPU cores LSWS assigns to network I/O and HTTP request dispatching. While background PHP scripts execute independently via LSPHP, the worker processes handle all SSL handshakes, HTTP/2 multiplexing, HTTP/3 QUIC streams, and LSCache memory lookups.</li>\n  </ul>\n  <p>Determine your ideal plan in seconds using our free online <a href=\"/tools/litespeed-license-calculator/\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed License Calculator</a> and model compute needs with our <a href=\"/tools/vps-cpu-calculator/\" class=\"text-blue-600 font-semibold hover:underline\">VPS CPU Calculator</a>.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/litespeed-license-calculator-worker-sizing-1.svg\" alt=\"LiteSpeed Web Server license tiers, worker threads and memory limits calculator diagram\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Aligning CPU core allocation, RAM limits, and concurrency thresholds.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Concurrency Benchmarks: 1-Worker vs Multi-Worker Tiers</h2>\n  <p>How much real-world traffic can each LiteSpeed tier sustain under load?</p>\n  <div class=\"overflow-x-auto rounded-xl border border-gray-200\">\n    <table class=\"w-full text-left text-sm text-gray-600\">\n      <thead class=\"bg-gray-50 text-xs font-bold uppercase text-gray-700\">\n        <tr>\n          <th class=\"p-3\">Plan Tier</th>\n          <th class=\"p-3\">Workers</th>\n          <th class=\"p-3\">RAM Limit</th>\n          <th class=\"p-3\">Peak Concurrency</th>\n          <th class=\"p-3\">Ideal Use Case</th>\n        </tr>\n      </thead>\n      <tbody class=\"divide-y divide-gray-100\">\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">Web Host Essential</td>\n          <td class=\"p-3\">1 Worker</td>\n          <td class=\"p-3\">Up to 8 GB</td>\n          <td class=\"p-3\">~5,000 req/s</td>\n          <td class=\"p-3\">Standard VPS, Small Agencies</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">Web Host Professional</td>\n          <td class=\"p-3\">2 Workers</td>\n          <td class=\"p-3\">No Limit</td>\n          <td class=\"p-3\">~15,000 req/s</td>\n          <td class=\"p-3\">Heavy WooCommerce, 16GB+ Nodes</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">Web Host Enterprise</td>\n          <td class=\"p-3\">4+ Workers</td>\n          <td class=\"p-3\">No Limit</td>\n          <td class=\"p-3\">30,000+ req/s</td>\n          <td class=\"p-3\">Dedicated Multi-Core Shared Nodes</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <p>For high-concurrency environments, check your network transfer capacity with our <a href=\"/blog/vps-bandwidth-calculator-data-transfer-costs\" class=\"text-blue-600 font-semibold hover:underline\">VPS Bandwidth &amp; Data Transfer Guide</a>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Optimizing WordPress with LSCache Integration</h2>\n  <p>LiteSpeed's proprietary advantage is its deep server-level integration with the official <strong>LSCache plugin</strong>. Unlike PHP-based caching plugins (which must boot the PHP engine to serve a cached file), LSCache intercepts requests directly at the web server layer. Pages are served directly from RAM in microsecond bursts, allowing a modest 4-core VPS to outperform a 16-core Apache server.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Deploying LiteSpeed at Wholesale Prices via LicenBase</h2>\n  <p>Official retail LiteSpeed licenses range from $26 to $65/month. Through LicenBase, you get authentic, fully featured <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server licenses</a> for just <strong>$5.00/month flat</strong>.</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Combine LiteSpeed with an official <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> for seamless 1-click management.</li>\n    <li>Isolate tenant processes and prevent CPU starvation using <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux OS</a>.</li>\n    <li>Calculate software licensing savings in our <a href=\"/blog/cpanel-license-calculator-cost-analysis\" class=\"text-blue-600 font-semibold hover:underline\">cPanel Cost &amp; Tier Migration Guide</a>.</li>\n    <li>Plan memory allocations with our <a href=\"/blog/vps-ram-cpu-calculator-sizing-guide\" class=\"text-blue-600 font-semibold hover:underline\">VPS RAM &amp; CPU Sizing Guide</a>.</li>\n  </ul>\n  <p>Explore our discounted <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages</a>, read our company background <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or connect with our support specialists on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

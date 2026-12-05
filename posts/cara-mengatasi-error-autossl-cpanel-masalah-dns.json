@@ -1,0 +1,61 @@
+{
+  "slug": "cara-mengatasi-error-autossl-cpanel-masalah-dns",
+  "title": "Cara Mengatasi Error AutoSSL di cPanel Akibat Masalah DNS",
+  "seo_title": "Mengatasi Error AutoSSL DNS cPanel",
+  "description": "Cara mengatasi error AutoSSL di cPanel akibat masalah DNS. Panduan perbaikan validasi DCV, bypass rule .htaccess, dan integrasi provider Let's Encrypt.",
+  "excerpt": "Mengatasi error AutoSSL di cPanel akibat DNS: langkah verifikasi DCV, perbaikan rewrite rule .htaccess, dan setup Let's Encrypt di WHM.",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "Diagram alur mengatasi error AutoSSL di cPanel akibat validasi DCV dan DNS",
+  "og": {
+    "headline": "Fix Error AutoSSL cPanel",
+    "icon": "lock",
+    "subtitle": "Solusi Masalah DNS & Validasi DCV"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "Lisensi cPanel"
+    ],
+    [
+      "litespeed-license",
+      "Lisensi LiteSpeed"
+    ],
+    [
+      "cloudlinux-license",
+      "Lisensi CloudLinux"
+    ]
+  ],
+  "faq": [
+    [
+      "Mengapa AutoSSL cPanel gagal menerbitkan sertifikat SSL?",
+      "Kegagalan AutoSSL biasanya disebabkan oleh kegagalan Domain Control Validation (DCV). Hal ini terjadi karena record DNS A belum mengarah ke IP server, adanya aturan redirect HTTPS paksa di `.htaccess`, atau pembatasan limit Sectigo."
+    ],
+    [
+      "Bagaimana cara mengecek log error AutoSSL untuk akun tertentu?",
+      "Buka terminal SSH sebagai root dan jalankan `/usr/local/cpanel/bin/autossl_check --user=USERNAME`. Terminal akan menampilkan proses verifikasi DCV baris demi baris secara langsung."
+    ],
+    [
+      "Bagaimana aturan .htaccess agar tidak memblokir validasi DCV AutoSSL?",
+      "Tambahkan kondisi `RewriteCond %{REQUEST_URI} !^/\\.well-known/pki-validation/` tepat di atas baris redirect HTTPS agar bot verifikasi dapat membaca token validasi melalui protokol HTTP port 80."
+    ],
+    [
+      "Apakah saya bisa mengganti provider AutoSSL ke Let's Encrypt?",
+      "Bisa. Pasang plugin Let's Encrypt via SSH dengan perintah `/scripts/install_lets_encrypt_autossl_provider`, kemudian buka WHM > Manage AutoSSL dan pilih Let's Encrypt sebagai provider aktif."
+    ],
+    [
+      "Apakah lisensi cPanel LicenBase mendukung fitur AutoSSL gratis?",
+      "Ya, 100% mendukung. Lisensi cPanel resmi dari LicenBase terhubung ke sistem mirror resmi sehingga fitur AutoSSL dapat menerbitkan sertifikat SSL gratis tanpa batasan."
+    ],
+    [
+      "Bagaimana cara memeriksa record CAA di DNS domain?",
+      "Gunakan perintah `dig CAA domainanda.com +short` di terminal. Jika domain memiliki record CAA yang hanya mengizinkan otoritas tertentu (misal hanya Comodo), maka Let's Encrypt akan diblokir otomatis. Tambahkan record CAA untuk `letsencrypt.org` jika diperlukan."
+    ],
+    [
+      "Apakah CloudLinux mempengaruhi proses validasi AutoSSL?",
+      "Secara umum tidak, namun jika fitur CageFS membatasi akses direktori publik atau izin file salah dikonfigurasi, jalankan `/usr/sbin/cagefsctl --update` untuk memastikan permission folder sistem tetap sinkron."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Fitur <strong>AutoSSL</strong> pada cPanel &amp; WHM merupakan salah satu keunggulan terbesar untuk pengelola web hosting. Fitur ini secara otomatis menerbitkan dan memperbarui sertifikat SSL gratis untuk setiap domain yang dihosting. Namun, ketika proses validasi gagal dan muncul peringatan <strong>\"AutoSSL Certificate Validation Failed\"</strong> atau <strong>\"DCV error\"</strong>, website klien akan menampilkan peringatan keamanan \"Not Secure\" yang merusak reputasi bisnis. Dalam panduan ini, kita akan membahas <strong>cara memperbaiki error AutoSSL cPanel akibat masalah DNS, bypass redirect .htaccess, dan integrasi Let's Encrypt</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Memahami Cara Kerja Validasi DCV AutoSSL</h2>\n  <p>Sebelum otoritas sertifikat (Certificate Authority seperti Let's Encrypt atau Sectigo) menerbitkan SSL, sistem menjalankan verifikasi <strong>HTTP-01 DCV (Domain Control Validation)</strong>:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>cPanel meletakkan file token teks rahasia di folder <code>/public_html/.well-known/pki-validation/</code>.</li>\n    <li>Server CA mengakses file tersebut melalui link publik HTTP biasa (port 80).</li>\n    <li>Jika file token terbaca dengan status <code>200 OK</code>, sertifikat SSL langsung diterbitkan dan dipasang.</li>\n    <li>Jika file token diblokir oleh redirect loop, Cloudflare proxy, atau DNS yang salah, validasi akan gagal.</li>\n  </ol>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/cara-mengatasi-error-autossl-cpanel-masalah-dns-1.svg\" alt=\"Diagram alur mengatasi error AutoSSL di cPanel akibat validasi DCV dan DNS\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Alur validasi AutoSSL: inspeksi DNS, pengecualian .htaccess, dan eksekusi autossl_check.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Memperbaiki Masalah Redirect pada File .htaccess</h2>\n  <p>Penyebab paling sering kegagalan DCV adalah aturan redirect HTTPS paksa di file <code>.htaccess</code> website WordPress. Tambahkan pengecualian folder validasi di awal baris rewrite:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>RewriteEngine On\nRewriteCond %{REQUEST_URI} !^/\\.well-known/pki-validation/\nRewriteCond %{REQUEST_URI} !^/\\.well-known/acme-challenge/\nRewriteCond %{HTTPS} off\nRewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</code></pre>\n  <p>Aturan ini memastikan crawler validasi SSL dapat membaca token melalui HTTP tanpa diarahkan ke halaman HTTPS yang belum bersertifikat.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Pengecekan Record DNS dan Propagasi IP</h2>\n  <p>Jika domain menggunakan nameserver eksternal (seperti Cloudflare) atau DNS baru saja dipindah, periksa apakah A record sudah cocok dengan IP server VPS Anda:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>dig +short domainanda.com @8.8.8.8\ncurl -4 ifconfig.me</code></pre>\n  <p>Jika IP publik yang dihasilkan <code>dig</code> berbeda dengan IP server Anda, AutoSSL akan menolak penerbitan sertifikat karena domain belum mengarah ke server ini secara penuh.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Memeriksa Hak Akses dan Kepemilikan Folder (Permission)</h2>\n  <p>Pastikan direktori tempat penyimpanan token DCV memiliki izin akses yang tepat sehingga dapat dibaca oleh web server Apache atau LiteSpeed:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Folder <code>public_html</code> harus memiliki permission <code>750</code> atau <code>755</code> dengan kepemilikan user cPanel terkait.</li>\n    <li>Folder <code>.well-known</code> dan subfolder <code>pki-validation</code> harus memiliki permission <code>755</code>.</li>\n    <li>File token di dalamnya harus dapat diakses secara publik (permission <code>644</code>).</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Menjalankan Perintah Cek AutoSSL via SSH</h2>\n  <p>Daripada menunggu cron sistem berjalan di malam hari, jalankan pengecekan instan untuk akun pengguna tersebut:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/usr/local/cpanel/bin/autossl_check --user=USERNAME</code></pre>\n  <p>Hasil keluaran terminal yang sukses:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Checking “domainanda.com” ...\nDCV status: OK\nThe certificate has been installed for “domainanda.com”!</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Memasang Let's Encrypt Provider di WHM</h2>\n  <p>Jika provider bawaan cPanel mengalami rate limit, beralihlah ke Let's Encrypt yang mendukung wildcard domain:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Pasang paket resmi melalui SSH:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/install_lets_encrypt_autossl_provider</code></pre>\n    </li>\n    <li>Masuk ke WHM &gt; <strong>Manage AutoSSL</strong>.</li>\n    <li>Pilih opsi <strong>Let's Encrypt</strong> dan klik <strong>Save</strong>.</li>\n    <li>Klik tombol <strong>Run AutoSSL For All Users</strong>.</li>\n  </ol>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">7. Bangun Server Hosting Handal dengan LicenBase</h2>\n  <p>Dapatkan lisensi resmi server hosting dengan harga grosir hemat dari LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Gunakan <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">lisensi cPanel &amp; WHM</a> resmi mulai $4.00/bulan.</li>\n    <li>Tingkatkan kecepatan web dengan <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">lisensi LiteSpeed Web Server</a>.</li>\n    <li>Batasi konsumsi RAM dan CPU per akun dengan <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">lisensi CloudLinux OS</a>.</li>\n    <li>Hemat biaya infrastruktur dengan <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">paket kombo hosting</a> kami.</li>\n  </ul>\n  <p>Baca informasi lengkap di halaman <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">tentang kami</a>, pelajari <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">kebijakan lisensi</a>, atau hubungi tim bantuan kami di halaman <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">kontak</a>.</p>\n</section>"
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "vps-disk-space-full-cleanup-guide",
+  "title": "VPS Disk Space Full? 12 Ways to Find and Clean Unnecessary Files",
+  "seo_title": "VPS Disk Space Full: 12 Cleanup Fixes",
+  "description": "Reclaim gigabytes of storage on full Linux VPS servers: purge journal logs, clean package caches, remove abandoned backups, truncate MySQL logs, and find bloat.",
+  "excerpt": "Discover 12 practical methods to locate large hidden files, purge logs, clean package caches, and reclaim storage on a full Linux VPS.",
+  "category": "How-to",
+  "date": "2026-10-04",
+  "updated": "2026-10-04",
+  "image_alt": "12 practical methods to find, clean, and reclaim storage on a full Linux VPS server",
+  "og": {
+    "headline": "VPS Disk Space Full",
+    "icon": "database",
+    "subtitle": "12 ways to find and clean bloat"
+  },
+  "related": [
+    [
+      "jetbackup-license",
+      "JetBackup license"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux OS license"
+    ]
+  ],
+  "faq": [
+    [
+      "What happens to a VPS when disk storage reaches 100% capacity?",
+      "When disk space is 100% full, database engines (MySQL/MariaDB) crash and enter recovery mode, email delivery bounces, web sessions fail to write to disk, and SSH logins may fail due to inability to write to /tmp or auth logs."
+    ],
+    [
+      "How do I quickly find the largest directories on my Linux server?",
+      "Execute du -h --max-depth=1 / | sort -hr in the root directory. This command lists all top-level directories sorted by size from largest to smallest."
+    ],
+    [
+      "Why does df -h show 100% full even after deleting large log files?",
+      "If a deleted file is still held open by a running process (such as httpd or rsyslog), the filesystem will not release the disk blocks until that process is restarted. Check open deleted files with lsof | grep deleted."
+    ],
+    [
+      "How does JetBackup help prevent local disk space exhaustion?",
+      "JetBackup streams backups directly to remote cloud storage (such as AWS S3 or Wasabi) without storing bulky full backup archives on your local VPS filesystem."
+    ],
+    [
+      "Is it safe to delete all files in /var/tmp and /tmp?",
+      "Yes, files in /tmp and /var/tmp are temporary session and upload buffers. Deleting files older than 7 days using tmpwatch or find is standard server maintenance."
+    ]
+  ],
+  "body": "\n<p class=\"text-lg text-gray-600\">A full disk drive on a Linux Virtual Private Server is an urgent operational emergency. When storage reaches 100% utilization, databases lock up, email mailboxes stop receiving messages, cron jobs fail, and web applications crash due to session write errors. Locating and purging unneeded log archives, orphaned backup files, package caches, and temporary directories quickly restores healthy filesystem capacity. Follow these 12 proven methods to reclaim gigabytes of storage safely.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">12-Step VPS Disk Reclamation Hierarchy</h2>\n  <p>Safely freeing disk storage requires systematically inspecting system journal logs, package repositories, database binary logs, and user home directories.</p>\n  <figure class=\"my-2\"><img src=\"/assets/img/blog/vps-disk-space-full-cleanup-guide-1.svg\" alt=\"12 practical methods to find, clean, and reclaim storage on a full Linux VPS server\" width=\"960\" height=\"420\" loading=\"lazy\" decoding=\"async\" class=\"w-full rounded-2xl border border-gray-200\" /><figcaption class=\"mt-2 text-center text-xs text-gray-500\">Hierarchy of disk space cleanup actions for Linux virtual servers.</figcaption></figure>\n  <p>Working through this hierarchy ensures you clean disposable temporary caches first before touching user files or application databases.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">12 Ways to Find and Remove Storage Bloat</h2>\n  <ol class=\"list-disc space-y-2 pl-6\">\n    <li><strong>1. Vacuum Systemd Journal Logs:</strong> Limit systemd journal logs to a maximum of 200 MB:\n      <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code>journalctl --vacuum-size=200M</code></pre></div>\n    </li>\n    <li><strong>2. Clean Package Manager Caches:</strong> Remove downloaded RPM/DEB package cache files:\n      <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code># AlmaLinux / RHEL / Rocky Linux\ndnf clean all &amp;&amp; rm -rf /var/cache/dnf\n\n# Ubuntu / Debian\napt clean &amp;&amp; apt autoremove -y</code></pre></div>\n    </li>\n    <li><strong>3. Purge MySQL / MariaDB Binary Logs:</strong> If binary logging is enabled, purge expired logs older than 3 days inside MySQL:\n      <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code>PURGE BINARY LOGS BEFORE NOW() - INTERVAL 3 DAY;</code></pre></div>\n    </li>\n    <li><strong>4. Find and Remove Files Larger Than 100 MB:</strong> Search the filesystem for giant files:\n      <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code>find / -type f -size +100M -exec ls -lh {} \\; | awk '{ print $9 \": \" $5 }'</code></pre></div>\n    </li>\n    <li><strong>5. Clear Stale Temporary Files in /tmp and /var/tmp:</strong> Remove abandoned upload sessions:\n      <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code>rm -rf /tmp/* /var/tmp/*</code></pre></div>\n    </li>\n    <li><strong>6. Empty cPanel Trash Directories:</strong> Users often delete files via File Manager without realizing they sit in <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">.trash</code> folders:\n      <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code>rm -rf /home/*/.trash/*</code></pre></div>\n    </li>\n    <li><strong>7. Locate Orphaned cPanel Backup Archives:</strong> Search user directories for forgotten manual backups:\n      <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code>find /home -name \"backup-*.tar.gz\" -type f -delete</code></pre></div>\n    </li>\n    <li><strong>8. Release Deleted Files Held Open by Processes:</strong> Free disk space held by running processes:\n      <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code>lsof | grep deleted</code></pre></div>\n      <p>Restart the corresponding service to release the unlinked disk blocks.</p>\n    </li>\n    <li><strong>9. Truncate Overgrown Web Server Access Logs:</strong> Rotate or truncate huge logs in <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/var/log/httpd</code> or <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/var/log/nginx</code>.</li>\n    <li><strong>10. Remove Old Kernel Images:</strong> On Ubuntu/Debian, purge unused old kernels with <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">apt --purge autoremove</code>.</li>\n    <li><strong>11. Empty Spam and Mail Queues:</strong> Clear undeliverable exim/postfix mail queues if the server was subjected to email bounces.</li>\n    <li><strong>12. Switch to Offsite Cloud Backups:</strong> Replace heavy local backup routines with a <a href=\"/jetbackup-license\" class=\"font-semibold text-brand hover:underline\">JetBackup license</a> that streams snapshots directly to Wasabi or Amazon S3.</li>\n  </ol>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Summary Reclamation Impact</h2>\n  <div class=\"overflow-x-auto rounded-xl border border-gray-200\"><table class=\"w-full min-w-[34rem] text-sm\"><thead><tr><th class=\"border-b border-gray-200 bg-mist px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-600\">Target Area</th><th class=\"border-b border-gray-200 bg-mist px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-600\">Command or Strategy</th><th class=\"border-b border-gray-200 bg-mist px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-600\">Typical Space Reclaimed</th><th class=\"border-b border-gray-200 bg-mist px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-600\">Risk Level</th></tr></thead><tbody><tr><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Systemd Journal</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">journalctl --vacuum-size=200M</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">1 GB - 5 GB</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Zero Risk</td></tr><tr><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Package Cache</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">dnf clean all / apt clean</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">500 MB - 2 GB</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Zero Risk</td></tr><tr><td class=\"border-b border-gray-100 px-4 py-3 align-top\">MySQL Binary Logs</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">PURGE BINARY LOGS</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">2 GB - 20 GB</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Low Risk</td></tr><tr><td class=\"border-b border-gray-100 px-4 py-3 align-top\">User Trash Folders</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">rm -rf /home/*/.trash/*</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">5 GB - 50 GB</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Low Risk</td></tr><tr><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Offsite JetBackup</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Remote S3 Destinations</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">20 GB - 100 GB+</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Zero Risk</td></tr></tbody></table></div>\n  <p>To streamline server management and reduce licensing overhead, explore our <a href=\"/cpanel-license\" class=\"font-semibold text-brand hover:underline\">cPanel licenses</a>, <a href=\"/cloudlinux-license\" class=\"font-semibold text-brand hover:underline\">CloudLinux OS</a>, and <a href=\"/deals\" class=\"font-semibold text-brand hover:underline\">combo discount stacks</a> at LicenBase.</p>\n</section>\n"
+}

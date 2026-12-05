@@ -1,0 +1,49 @@
+{
+  "slug": "apache-htaccess-https-redirect-non-www-rules-guide",
+  "title": "Apache .htaccess HTTPS Redirect & Non-WWW Rules Generator Guide",
+  "seo_title": "Apache .htaccess HTTPS & Non-WWW Redirect Guide",
+  "description": "Master Apache .htaccess rules for forcing HTTPS and non-WWW apex canonical redirects. Step-by-step rewrite guide with code snippets and generator tool.",
+  "excerpt": "Configure Apache .htaccess rewrite rules to force HTTPS and non-WWW canonicals. Prevent duplicate content penalties and test regex flags.",
+  "category": "How-to",
+  "date": "2026-11-12",
+  "updated": "2026-11-12",
+  "image_alt": "URL canonicalization diagram showing HTTP and WWW variants rewriting to secure HTTPS non-WWW canonical destination",
+  "og": {
+    "headline": "Apache .htaccess HTTPS Guide",
+    "icon": "globe",
+    "subtitle": "Force SSL & non-WWW apex canonicals"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "LiteSpeed Web Server"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why is forcing HTTPS and non-WWW in .htaccess critical for SEO?",
+      "Without canonical redirection, search engines see four discrete versions of your website: 'http://example.com', 'http://www.example.com', 'https://example.com', and 'https://www.example.com'. This splits your backlink equity and triggers duplicate content penalties."
+    ],
+    [
+      "What is the difference between [R=301,L] and [R=302,L] in mod_rewrite?",
+      "[R=301] signals a 'Permanent Redirect', instructing search engines to transfer full ranking signals to the target destination. [R=302] signals a 'Temporary Redirect' and does not transfer SEO equity. The [L] flag stops processing further rewrite rules."
+    ],
+    [
+      "Why does my .htaccess HTTPS redirect cause a 'Too Many Redirects' loop behind Cloudflare?",
+      "This happens when Cloudflare SSL is set to 'Flexible'. Cloudflare contacts your origin over plain HTTP port 80, triggering your .htaccess rewrite to HTTPS, creating an infinite loop. Fix this by setting Cloudflare SSL to 'Full (Strict)' or checking the 'HTTP_X_FORWARDED_PROTO' header."
+    ],
+    [
+      "Does LiteSpeed Web Server support Apache .htaccess rewrite rules?",
+      "Yes! LiteSpeed Web Server was engineered as a 100% compatible drop-in replacement for Apache. It reads standard .htaccess rewrite rules natively and executes them up to 8x faster by caching them in memory."
+    ],
+    [
+      "How can I test my .htaccess 301 redirects using the Linux command line?",
+      "Use curl with the -IL flags: 'curl -IL http://example.com'. This command prints the full HTTP status header response chain, verifying that the server returns HTTP/1.1 301 Moved Permanently followed by HTTP/2 200 OK at the secure destination."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Every modern website must enforce sitewide HTTPS encryption and establish a single canonical domain format. When users type your domain into a browser, search engines evaluate four distinct URL variations. If you fail to redirect non-secure HTTP and <code>www</code> subdomains to your preferred apex canonical URL, your search ranking signals divide, and visitors encounter security warnings. This technical guide provides foolproof <code>mod_rewrite</code> rules alongside our interactive <a href=\"/tools/htaccess-generator/\" class=\"text-blue-600 font-semibold hover:underline\">.htaccess Rewrite Rule Generator</a>.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/apache-htaccess-https-redirect-non-www-rules-guide-1.svg\" alt=\"URL canonicalization diagram showing HTTP and WWW variants rewriting to secure HTTPS non-WWW canonical destination\" width=\"960\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Figure 1: Canonical redirect architecture consolidating four HTTP/WWW variants into a single secure destination.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. The Canonical Redirection Problem</h2>\n  <p>Search engines treat each protocol and subdomain combination as a separate website entity:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><code>http://example.com</code> (Unencrypted Apex)</li>\n    <li><code>http://www.example.com</code> (Unencrypted Subdomain)</li>\n    <li><code>https://www.example.com</code> (Encrypted Subdomain)</li>\n    <li><code>https://example.com</code> (<strong>Preferred Canonical Target</strong>)</li>\n  </ul>\n  <p>To eliminate duplicate content indexing and consolidate 100% of your inbound backlink authority into your primary address, configure a unified 301 Permanent Redirect inside your root <code>.htaccess</code> file.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. The Unified Single-Redirect Code Snippet (Best Practice)</h2>\n  <p>Many webmasters make the mistake of chaining two separate redirects: first redirecting HTTP to HTTPS, and then redirecting WWW to non-WWW. Chained redirects cause two round-trip network hops, inflating TTFB and degrading Core Web Vitals.</p>\n  <p>Use this unified Apache/LiteSpeed rewrite block that resolves both conditions in a single 301 redirect:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>&lt;IfModule mod_rewrite.c&gt;\nRewriteEngine On\nRewriteBase /\n\n# Force HTTPS and Non-WWW in a single request\nRewriteCond %{HTTPS} off [OR]\nRewriteCond %{HTTP_HOST} ^www\\.(.+) [NC]\nRewriteRule ^(.*)$ https://%1/$1 [R=301,L]\n&lt;/IfModule&gt;</code></pre>\n  <p>If you prefer using <code>www.example.com</code> as your canonical brand format, simply reverse the host check:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code># Alternative: Force HTTPS and WWW\nRewriteCond %{HTTPS} off [OR]\nRewriteCond %{HTTP_HOST} !^www\\. [NC]\nRewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [R=301,L]</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Cloudflare &amp; Reverse Proxy Flexible SSL Compatibility</h2>\n  <p>If your domain operates behind Cloudflare, an AWS Application Load Balancer, or an Nginx reverse proxy terminating SSL at the edge, the server variable <code>%{HTTPS}</code> may register as <code>off</code> even when the visitor is on HTTPS. Use the forwarded protocol header instead:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>RewriteCond %{HTTP:X-Forwarded-Proto} !https\nRewriteCond %{HTTPS} off\nRewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</code></pre>\n  <p>This prevents the dreaded <code>ERR_TOO_MANY_REDIRECTS</code> browser loop.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. HSTS: Hardening Browser Security at the Header Level</h2>\n  <p>After validating that your 301 redirects function cleanly, instruct browsers never to load your site over insecure HTTP again using HTTP Strict Transport Security (HSTS):</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>&lt;IfModule mod_headers.c&gt;\nHeader always set Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\"\n&lt;/IfModule&gt;</code></pre>\n  <p>HSTS stops man-in-the-middle SSL stripping attacks before the browser even transmits the initial HTTP request.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Command-Line Verification with cURL</h2>\n  <p>Before testing in desktop browsers that aggressively cache 301 redirects, test your server header response chain directly from the terminal:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>curl -IL http://example.com</code></pre>\n  <p>Examine the returned HTTP status codes to confirm a clean single hop:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><strong>Step 1:</strong> Initial request returns <code>HTTP/1.1 301 Moved Permanently</code> with <code>Location: https://example.com/</code>.</li>\n    <li><strong>Step 2:</strong> Follow-up request returns <code>HTTP/2 200 OK</code> or <code>HTTP/3 200 OK</code>.</li>\n  </ul>\n  <p>If you see intermediate hops (such as HTTP pointing to WWW-HTTP, which then points to WWW-HTTPS, and finally apex HTTPS), your rewrite conditions are conflicting with CMS plugins. Consolidate them using the single unified block above.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. High-Speed Execution with LiteSpeed Web Server</h2>\n  <p>While Apache must read <code>.htaccess</code> files from physical disk on every incoming web hit, deploying an accelerated <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a> on your server loads these rewrite rules into RAM cache. This delivers up to 8x faster redirect execution and minimal CPU load.</p>\n  <p>Pair LiteSpeed with an automated <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> on our <a href=\"/managed-vps\" class=\"text-blue-600 font-semibold hover:underline\">managed VPS</a> systems to achieve maximum site speed and flawless technical SEO.</p>\n</section>"
+}

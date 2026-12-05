@@ -1,0 +1,53 @@
+{
+  "slug": "how-to-fix-dns-zone-errors-whm",
+  "title": "How to Fix DNS Zone Errors in WHM: Records, Serials, Reloads",
+  "seo_title": "How to Fix DNS Zone Errors in WHM",
+  "description": "Troubleshoot and fix DNS zone errors in WHM and BIND named. Learn commands to validate zone files, repair serial numbers, and sync DNS clusters.",
+  "excerpt": "Fix DNS zone errors in WHM and BIND named: checkzone syntax validation, serial number repairs, and automated DNS cluster synchronization.",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "WHM DNS zone error repair and BIND named syntax validation terminal flowchart",
+  "og": {
+    "headline": "Fix WHM DNS Zone Errors",
+    "icon": "globe",
+    "subtitle": "BIND Named & Serial Repair Guide"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "virtualizor-license",
+      "Virtualizor License"
+    ],
+    [
+      "deals",
+      "Combo Licensing Packages"
+    ]
+  ],
+  "faq": [
+    [
+      "How do I test a specific DNS zone file for syntax errors?",
+      "Run `named-checkzone example.com /var/named/example.com.db` as root via SSH. The command will output exact line numbers for missing dots, invalid TTLs, or malformed TXT records."
+    ],
+    [
+      "What does 'Zone loading failed: out of range' mean in BIND?",
+      "This error occurs when the SOA serial number is formatted improperly or was decremented below its previous value. BIND requires SOA serial numbers to strictly increment (commonly formatted as YYYYMMDDNN)."
+    ],
+    [
+      "What command rebuilds all DNS configuration files on a cPanel server?",
+      "Execute `/scripts/rebuilddnsconfig` followed by `/scripts/fixndc`. This validates `/etc/named.conf` against active zones in `/var/named` and restarts the named daemon safely."
+    ],
+    [
+      "How do I sync repaired DNS zones across a cPanel DNS cluster?",
+      "Run `/scripts/dnscluster syncall` in the terminal. This commands your primary WHM master node to push all local zone changes out to all connected cPanel DNS-Only secondary servers."
+    ],
+    [
+      "Can DNS zone corruption prevent cPanel license verification?",
+      "Yes. If local DNS resolvers cannot resolve external hostnames because named is stopped, cPanel will fail its daily outbound license validation check. LicenBase licenses require functional outbound DNS."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">The Domain Name System (DNS) is the critical backbone of web hosting infrastructure. In cPanel &amp; WHM, the underlying <strong>BIND (named)</strong> or PowerDNS daemon translates incoming client queries into IP addresses. However, when a zone file suffers a syntax typo, a broken serial number, or an orphaned record, the named service can fail to reload, causing widespread website downtime, email delivery failures, and AutoSSL rejections across the entire server. In this tutorial, we explain <strong>how to find syntax errors in zone files, fix serial number clashes, and rebuild your WHM DNS infrastructure</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Diagnosing BIND Named Failures and Symptoms</h2>\n  <p>When DNS zone corruption occurs, WHM surfaces symptoms in multiple locations:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>WHM Alert:</strong> <code>The named service could not be reloaded because the zone file is invalid.</code></li>\n    <li><strong>Mail Delivery Failure:</strong> Remote mail servers reject inbound deliveries with <code>DNS temporary failure</code>.</li>\n    <li><strong>AutoSSL Failure:</strong> DCV checks fail across hosted accounts because local nameservers fail to resolve local SOA records.</li>\n  </ul>\n  <p>To inspect system logs for specific named daemon complaints:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>journalctl -u named -n 50 --no-pager</code></pre>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/how-to-fix-dns-zone-errors-whm-1.svg\" alt=\"WHM DNS zone error repair and BIND named syntax validation terminal flowchart\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">DNS repair architecture: named-checkzone syntax auditing, serial restoration, and cluster synchronization.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Validating Zone Files with named-checkzone</h2>\n  <p>Instead of guessing which domain zone has a typo, use BIND's native syntax validation tool:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>named-checkzone example.com /var/named/example.com.db</code></pre>\n  <p>Common validation errors and their fixes:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>\"has no address records (A or AAAA)\":</strong> The apex domain or NS record points to a hostname without an A record. Add <code>example.com. IN A 203.0.113.10</code>.</li>\n    <li><strong>\"missing trailing dot\":</strong> If a CNAME or MX record is written as <code>mail.example.com</code> instead of <code>mail.example.com.</code>, BIND appends the zone origin, creating <code>mail.example.com.example.com.</code>. Always include the trailing period.</li>\n    <li><strong>\"unknown RR type\":</strong> Indicates an improperly formatted DKIM TXT record with unescaped semicolons or quotes.</li>\n  </ul>\n  <p>When syntax is valid, named-checkzone outputs: <code>OK (serial 2026101901)</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Fixing Broken Serial Numbers in SOA Records</h2>\n  <p>In BIND, every zone includes a Start of Authority (SOA) serial number formatted as <code>YYYYMMDDNN</code> (e.g., <code>2026101901</code>). If an administrator or script accidentally decrements this number or enters an out-of-range integer, secondary nameservers refuse zone transfers:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Zone loading failed: out of range</code></pre>\n  <p>To repair this, edit <code>/var/named/example.com.db</code> and increment the serial number to today's date plus <code>01</code>:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>@   IN  SOA  ns1.example.com. admin.example.com. (\n              2026101901 ; Serial\n              3600       ; Refresh\n              1800       ; Retry\n              1209600    ; Expire\n              86400 )    ; Minimum</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Rebuilding the Complete Server DNS Configuration</h2>\n  <p>If multiple zones are out of sync or <code>/etc/named.conf</code> has missing zone entries, execute cPanel's native repair pipeline:</p>\n  <p><strong>Step 1: Fix named control daemon (RNDC) connection keys</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/fixndc</code></pre>\n  <p><strong>Step 2: Rebuild /etc/named.conf from scratch</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/rebuilddnsconfig</code></pre>\n  <p><strong>Step 3: Restart the named service</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/restartsrv_named</code></pre>\n  <p>Verify that named is actively running: <code>systemctl status named</code></p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Synchronizing DNS Clusters &amp; Remote Slave Nodes</h2>\n  <p>If you run a distributed DNS cluster using <strong>cPanel DNS-Only</strong> nodes, local repairs must be pushed to slave servers:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/dnscluster syncall</code></pre>\n  <p>Terminal output will iterate through all remote cluster nodes and confirm: <code>Successfully synchronized all zones to ns1.example.com and ns2.example.com.</code></p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Deploying High-Reliability Server Licensing</h2>\n  <p>Keep your web hosting infrastructure reliable and cost-effective with genuine software licensing from LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Deploy authentic <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM licenses</a> starting at just $4.00/mo.</li>\n    <li>Accelerate DNS query responses and web serving with an official <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server license</a>.</li>\n    <li>Manage high-density multi-tenant VPS hypervisors with a <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor license</a>.</li>\n    <li>Save on multi-software stacks with our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages page</a>.</li>\n  </ul>\n  <p>Read about our company background on our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us page</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or connect with our support team on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

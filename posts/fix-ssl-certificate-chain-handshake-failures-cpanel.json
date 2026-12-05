@@ -1,0 +1,49 @@
+{
+  "slug": "fix-ssl-certificate-chain-handshake-failures-cpanel",
+  "title": "How to Fix SSL Certificate Chain & Handshake Failures on cPanel",
+  "seo_title": "Fix SSL Certificate Chain Errors on cPanel VPS",
+  "description": "Fix SSL certificate chain incomplete and TLS handshake failures on cPanel & WHM. Learn CA bundle installation, AutoSSL troubleshooting, and OpenSSL testing.",
+  "excerpt": "Troubleshoot SSL certificate chain and TLS handshake errors on cPanel. Resolve missing intermediate CA bundles, fix AutoSSL stall-outs, and test with OpenSSL.",
+  "category": "How-to",
+  "date": "2026-11-15",
+  "updated": "2026-11-15",
+  "image_alt": "SSL certificate chain diagram illustrating leaf certificate, intermediate CA bundle, and root trust store",
+  "og": {
+    "headline": "Fix SSL Chain Errors",
+    "icon": "shield-check",
+    "subtitle": "Resolve cPanel TLS handshake failures"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed Web Server"
+    ]
+  ],
+  "faq": [
+    [
+      "What does an 'SSL Certificate Chain Incomplete' warning mean?",
+      "An incomplete chain error means the web server served the primary domain (leaf) SSL certificate but failed to serve the intermediate Certificate Authority (CA) bundle. While desktop browsers may cache known intermediate certs, mobile browsers, cURL scripts, and payment gateways will reject the connection with security warnings."
+    ],
+    [
+      "How do I test my SSL certificate chain using the Linux command line?",
+      "Execute 'openssl s_client -connect example.com:443 -servername example.com'. Inspect the 'Certificate chain' output. If you only see depth 0 (your domain) without depth 1 (the issuing intermediate CA), your server configuration is missing the CA bundle."
+    ],
+    [
+      "How do I force cPanel AutoSSL to reissue and install missing intermediate certificates?",
+      "Run '/usr/local/cpanel/bin/autossl_check --all' via SSH as root, or navigate to 'WHM > Manage AutoSSL', select the user account, and click 'Check User'. AutoSSL will fetch the complete certificate chain from Let's Encrypt or Sectigo and rebuild the Apache SSL vhost."
+    ],
+    [
+      "Why does cURL fail with 'SSL: no alternative certificate subject name matches target host name'?",
+      "This error occurs when Server Name Indication (SNI) is misconfigured or when the request connects to an IP address serving the default fallback SSL certificate instead of the specific domain's virtual host certificate."
+    ],
+    [
+      "Does LiteSpeed Web Server require separate SSL certificate configuration on cPanel?",
+      "No. When running LiteSpeed on cPanel, LiteSpeed automatically reads Apache's httpd.conf and SSL certificate paths dynamically. Rebuilding certificates in cPanel synchronizes with LiteSpeed instantly with zero downtime."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Seeing an SSL security warning or browser alert stating <em>'Your connection is not private (NET::ERR_CERT_AUTHORITY_INVALID)'</em> on a website with an active SSL certificate is frustrating for webmasters and damaging to user trust. In most instances, the leaf certificate is valid—the issue is an <strong>incomplete certificate chain</strong> where Apache or LiteSpeed failed to deliver the intermediate Certificate Authority (CA) bundle during the TLS handshake. This troubleshooting guide walks you through diagnosing broken SSL chains, repairing cPanel AutoSSL, and validating TLS handshakes using OpenSSL.</p>\n\n<figure class=\"my-8\">\n  <img src=\"/assets/img/blog/fix-ssl-certificate-chain-handshake-failures-cpanel-1.svg\" alt=\"SSL certificate chain verification diagram illustrating leaf certificate, intermediate CA bundle, and root trust store validation\" width=\"960\" height=\"420\" class=\"w-full rounded-lg border border-gray-200 shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"mt-2 text-center text-sm text-gray-500\">Figure 1: Complete SSL/TLS certificate chain of trust from domain leaf to trusted root authority.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">1. Understanding the SSL Chain of Trust</h2>\n  <p>To establish a secure, verified TLS connection, a client browser must validate a continuous cryptographic trust chain:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><strong>Server (Leaf) Certificate:</strong> Issued specifically to your domain name (e.g., <code>example.com</code>).</li>\n    <li><strong>Intermediate CA Certificate:</strong> Issued by the Root CA to cross-sign leaf certificates (e.g., Let's Encrypt R10/R11). If this certificate is omitted by your web server, the chain is broken.</li>\n    <li><strong>Root CA Certificate:</strong> Pre-installed inside the client operating system or browser trust store (e.g., ISRG Root X1).</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">2. Diagnosing SSL Chain Breaks with OpenSSL CLI</h2>\n  <p>Never rely solely on your local desktop browser to test SSL health, as desktop browsers aggressively cache intermediate certificates locally. Test the raw server TLS handshake via SSH:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Test raw certificate chain presentation\nopenssl s_client -connect example.com:443 -servername example.com</code></pre>\n  <p>Inspect the <strong>Certificate chain</strong> section of the response:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Healthy Complete Chain Output:\nCertificate chain\n 0 s:CN = example.com\n   i:C = US, O = Let's Encrypt, CN = R10\n 1 s:C = US, O = Let's Encrypt, CN = R10\n   i:C = US, O = Internet Security Research Group, CN = ISRG Root X1</code></pre>\n  <p>If the output only displays <code>0 s:CN = example.com</code> without item <code>1</code>, your web server is failing to transmit the intermediate bundle.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">3. Resolving Incomplete Chains via cPanel AutoSSL</h2>\n  <p>If you use cPanel's automated certificate provider, force a comprehensive check and re-installation of the full certificate bundle:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Run AutoSSL check for all accounts on the server\n/usr/local/cpanel/bin/autossl_check --all\n\n# Or check a specific domain's user account\n/usr/local/cpanel/bin/autossl_check --user=username</code></pre>\n  <p>AutoSSL queries the certificate provider API, writes the full chain (leaf certificate plus CA bundle) into <code>/var/cpanel/ssl/installed/</code>, and triggers a graceful web server reload.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">4. Manually Rebuilding Apache SSL Virtual Hosts</h2>\n  <p>If AutoSSL reports success but browsers still report chain errors, Apache's internal SSL configuration cache may be corrupted. Rebuild and restart the web server:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Verify Apache configuration syntax\n/usr/local/cpanel/bin/apachectl configtest\n\n# Rebuild the Apache vhost configuration files\n/scripts/rebuildhttpdconf\n\n# Restart the web server cleanly\n/scripts/restartsrv_httpd</code></pre>\n  <p>For servers running a high-performance <a href=\"/litespeed-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">LiteSpeed license</a>, run <code>/scripts/restartsrv_lsws</code> to re-read the updated virtual host certificates into memory.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">5. Ensure Flawless SSL &amp; High Availability</h2>\n  <p>Broken SSL certificates destroy customer conversions and penalize search engine rankings. By combining an automated wholesale <a href=\"/cpanel-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">cPanel license</a> with a high-speed <a href=\"/litespeed-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">LiteSpeed Web Server license</a> on our <a href=\"/managed-vps\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">managed VPS</a> systems, your websites enjoy automated certificate renewals, HTTP/3 protocol acceleration, and 24/7 technical monitoring.</p>\n</section>"
+}

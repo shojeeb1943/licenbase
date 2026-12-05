@@ -1,0 +1,61 @@
+{
+  "slug": "cpanel-lisans-fiyatlari-vps-sunucu-secimi",
+  "title": "cPanel Lisans Fiyatları: VPS Sunucunuz İçin Uygun Lisans Seçimi",
+  "seo_title": "cPanel Lisans Fiyatları: VPS Seçim Rehberi",
+  "description": "2026 cPanel lisans fiyatları ve VPS sunucular için uygun lisans seçimi rehberi. Solo, Admin ve Pro paketlerini karşılaştırın, maliyetleri en aza indirin.",
+  "excerpt": "cPanel lisans fiyatları, paket farkları ve VPS sunucunuz için en ekonomik lisansı seçme rehberi. Maliyetlerinizi %80'e kadar azaltın.",
+  "category": "Guide",
+  "date": "2026-10-18",
+  "updated": "2026-10-18",
+  "image_alt": "cPanel lisans fiyatları ve VPS sunucu donanım gereksinimleri karşılaştırma tablosu",
+  "og": {
+    "headline": "cPanel Lisans Fiyatı",
+    "icon": "credit-card",
+    "subtitle": "VPS Lisans Seçimi ve Tasarruf"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM Lisansı"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed Lisansı"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux Lisansı"
+    ]
+  ],
+  "faq": [
+    [
+      "cPanel lisans fiyatları neden bu kadar yükseldi?",
+      "cPanel, 2019 yılında sunucu başına sabit lisans modelinden hesap başına katmanlı fiyatlandırma modeline geçti. Döviz kurları ile birleştiğinde Türkiye'deki barındırma şirketleri için perakende fiyatlar oldukça yükseldi."
+    ],
+    [
+      "VPS için en ucuz cPanel lisansı nasıl alınır?",
+      "LicenBase gibi otomatik IP lisanslama sağlayıcıları sayesinde orijinal cPanel dosyalarını hiçbir kısıtlama olmadan aylık sabit $4.00 gibi toptan fiyatlarla kullanabilirsiniz."
+    ],
+    [
+      "cPanel lisansını başka bir VPS sunucusuna taşıyabilir miyim?",
+      "Evet. LicenBase müşteri paneliniz üzerinden sunucu IP adresinizi dilediğiniz zaman ücretsiz olarak güncelleyebilir ve yeni sunucunuza saniyeler içinde taşıyabilirsiniz."
+    ],
+    [
+      "cPanel Solo ve Admin paketleri arasındaki fark nedir?",
+      "Solo paketi yalnızca 1 cPanel hesabı barındırabilir. Admin paketi ise en fazla 5 hesaba izin verir. Daha fazla müşteri için Pro veya toptan sınırsız paketler tercih edilmelidir."
+    ],
+    [
+      "LicenBase lisansları resmi cPanel güncellemelerini alır mı?",
+      "Evet. LicenBase lisansları doğrudan resmi cPanel güncelleme sunucularıyla senkronize çalışır. Tüm güvenlik yamalarını ve sürüm yükseltmelerini eksiksiz alırsınız."
+    ],
+    [
+      "LicenBase cPanel lisansı resmi güncellemeleri destekler mi?",
+      "Evet. LicenBase üzerinden temin edilen lisanslar cPanel'in orijinal RPM paketlerini ve EasyApache 4 güncellemelerini doğrudan cPanel resmi sunucularından çeker. Sistem dosyalarında herhangi bir değişiklik veya güvenlik riski oluşturulmaz."
+    ],
+    [
+      "VPS sunucumun IP adresini değiştirirsem lisansım iptal olur mu?",
+      "Hayır. LicenBase müşteri panelinizden eski sunucu IP adresinizi dilediğiniz zaman ücretsiz olarak yeni VPS sunucu IP adresinizle güncelleyebilirsiniz. Değişikliğin ardından terminalde tek bir komut çalıştırmanız yeterlidir."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Web barındırma (hosting) sektöründe, dijital ajanslarda ve e-ticaret altyapılarında <strong>cPanel &amp; WHM</strong> vazgeçilmez bir yönetim standardıdır. Kullanıcı dostu arayüzü, otomatik DNS ve e-posta yönetimi ile müşterilerin kendi sitelerini kolayca idare etmesini sağlar. Ancak son yıllarda hesap başına katmanlı fiyatlandırma modeline geçilmesi ve döviz kuru dalgalanmaları, Türkiye'deki sunucu yöneticileri için lisans maliyetlerini ciddi bir gidere dönüştürdü. Bu rehberimizde, <strong>2026 cPanel lisans fiyatlarını, VPS sunucunuz için uygun lisans seçimini ve sunucu kurulum adımlarını</strong> ayrıntılı olarak ele alıyoruz.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. cPanel Perakende Lisans Paketleri ve Limitler</h2>\n  <p>cPanel lisansları barındırılan hesap sayısına göre dört temel kategoriye ayrılır:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>cPanel Solo (1 Hesap):</strong> Yalnızca 1 adet cPanel hesabı barındırabilir. Perakende fiyatı aylık yaklaşık $17.49 seviyesindedir. Tek bir kurumsal site veya büyük e-ticaret mağazası için uygundur.</li>\n    <li><strong>cPanel Admin (5 Hesap):</strong> En fazla 5 hesaba izin verir. Perakende fiyatı aylık yaklaşık $29.99 civarındadır. Küçük ölçekli dijital ajanslar için tasarlanmıştır.</li>\n    <li><strong>cPanel Pro (30 Hesap):</strong> 30 hesaba kadar destekler. Perakende satış bedeli aylık $42.99 civarındadır. Butik web tasarım stüdyoları tarafından tercih edilir.</li>\n    <li><strong>cPanel Premier (100+ Hesap):</strong> 100 hesaba kadar taban fiyat aylık $60.00'ın üzerindedir ve ilave her hesap için ekstra per-account lisans ücreti talep edilir.</li>\n  </ul>\n  <p>Bu yüksek maliyetler yerine, <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">LicenBase cPanel lisansı</a> ile aylık sabit $4.00 toptan fiyatla bütçenizi koruyabilir ve sınırsız büyüme fırsatı yakalayabilirsiniz.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/cpanel-lisans-fiyatlari-vps-sunucu-secimi-1.svg\" alt=\"cPanel lisans fiyatları ve VPS sunucu donanım gereksinimleri karşılaştırma tablosu\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">cPanel lisans paketleri karşılaştırması ve VPS donanım gereksinimleri mimarisi.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. VPS Sunucu Donanım Gereksinimleri</h2>\n  <p>cPanel kurulumunun sağlıklı ve hızlı çalışması için sanal sunucunuzun (VPS/VDS) şu temel donanım özelliklerine sahip olması önerilir:</p>\n  <div class=\"overflow-x-auto rounded-xl border border-gray-200\"><table class=\"w-full min-w-[34rem] text-sm\"><thead><tr><th class=\"border-b border-gray-200 bg-mist px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-600\">Bileşen</th><th class=\"border-b border-gray-200 bg-mist px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-600\">Minimum Gereksinim</th><th class=\"border-b border-gray-200 bg-mist px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-600\">Önerilen Üretim Seviyesi</th></tr></thead><tbody><tr><td class=\"border-b border-gray-100 px-4 py-3 align-top\">RAM (Bellek)</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">1 GB</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">2 GB - 4 GB (Optimum performans için)</td></tr><tr><td class=\"border-b border-gray-100 px-4 py-3 align-top\">İşlemci (vCPU)</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">1 Çekirdek (1.1 GHz+)</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">2 - 4 Çekirdek</td></tr><tr><td class=\"border-b border-gray-100 px-4 py-3 align-top\">Disk Alanı</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">20 GB</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">40+ GB NVMe SSD</td></tr><tr><td class=\"border-b border-gray-100 px-4 py-3 align-top\">İşletim Sistemi</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">AlmaLinux 8</td><td class=\"border-b border-gray-100 px-4 py-3 align-top\">AlmaLinux 9 veya CloudLinux OS</td></tr></tbody></table></div>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. VPS Sunucuda cPanel Kurulumu ve İpuçları</h2>\n  <p>Temiz bir AlmaLinux 9 işletim sistemi üzerine cPanel kurmak oldukça basittir:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Sunucunuza SSH üzerinden root kullanıcısı olarak bağlanın: <code>ssh root@SUNUCU_IP_ADRESI</code>.</li>\n    <li>Sunucunun tam alan adını (FQDN Hostname) belirleyin: <code>hostnamectl set-hostname sunucu.domaininiz.com</code>.</li>\n    <li>Sistem paketlerini güncelleyin ve kurulum betiğini indirin:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>dnf update -y\ncd /home &amp;&amp; curl -o latest -L https://securedownloads.cpanel.net/latest &amp;&amp; sh latest</code></pre>\n    </li>\n    <li>Kurulum yaklaşık 15–20 dakika sürecektir. Kurulum bittiğinde ekranda WHM yönetim linki belirecektir.</li>\n    <li>Lisans aktivasyonunu tamamlamak için LicenBase üzerinden sunucu IP adresinizi tanımlayın ve terminalde <code>/usr/local/cpanel/cpkeyclt</code> komutunu çalıştırın.</li>\n  </ol>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. WHM İlk Yapılandırma ve Nameserver Ayarları</h2>\n  <p>Kurulum sonrasında <code>https://SUNUCU_IP:2087</code> adresinden WebHost Manager'a giriş yaparak şu temel yapılandırmaları gerçekleştirin:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Nameserver Tanımlamaları:</strong> Alan adı kayıt firmanızdan oluşturduğunuz <code>ns1.domain.com</code> ve <code>ns2.domain.com</code> kayıtlarını WHM &gt; Basic WebHost Manager Setup alanına girin.</li>\n    <li><strong>EasyApache 4 Modülleri:</strong> PHP 8.1, 8.2 ve 8.3 sürümlerini kurun; opcache, imagick, curl, mbstring ve zip eklentilerini aktif hale getirin.</li>\n    <li><strong>Otomatik SSL (AutoSSL):</strong> WHM &gt; Manage AutoSSL sekmesinden Let's Encrypt sağlayıcısını seçerek barındırılan tüm web sitelerine ücretsiz ve otomatik SSL sertifikası atanmasını sağlayın.</li>\n    <li><strong>E-posta Güvenliği:</strong> Müşteri maillerinin spam klasörüne düşmesini engellemek için SPF, DKIM ve DMARC kayıtlarını otomatik olarak oluşturun.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Sunucu Güvenliği ve cPHulk Koruması</h2>\n  <p>Hosting sunucularında güvenliği en üst düzeye çıkarmak için cPanel içinde yerleşik güvenlik modüllerini yapılandırın:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>cPHulk Brute Force Koruması:</strong> SSH, FTP ve cPanel giriş denemelerinde yanlış parola kullanan saldırgan IP adreslerini otomatik olarak engelleyin.</li>\n    <li><strong>ModSecurity Web Uygulama Güvenlik Duvarı:</strong> OWASP kural setlerini aktif ederek SQL Injection ve XSS saldırılarına karşı sitelerinizi koruma altına alın.</li>\n    <li><strong>Otomatik Yedekleme Yapılandırması:</strong> WHM Yedekleme Yöneticisi üzerinden uzak Amazon S3 veya Google Drive depolama alanlarına günlük otomatik yedek alın.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Sunucunuzda Lisans Maliyetlerini Düşürmenin Yolları</h2>\n  <p>Hosting maliyetlerinizi optimize etmek için şu stratejileri uygulayabilirsiniz:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Web Sunucusunu LiteSpeed ile Güçlendirin:</strong> Apache yerine bir <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed lisansı</a> kullanarak aynı sunucuda 3 kat daha fazla site barındırabilir ve donanım yükseltme masrafından kurtulabilirsiniz.</li>\n    <li><strong>CloudLinux ile Kaynak Tüketimini Sınırlandırın:</strong> Sunucudaki sitelerin birbirinin RAM ve CPU'sunu sömürmesini engellemek için <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux lisansı</a> kurarak sunucu kararlılığını garanti altına alın.</li>\n    <li><strong>Toptan Paket Avantajlarından Yararlanın:</strong> cPanel, LiteSpeed ve güvenlik yazılımlarını bir arada içeren <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">kampanyalı kombo paketlerimize</a> göz atın.</li>\n  </ul>\n  <p>LicenBase, barındırma şirketleri ve ajanslar için ekonomik ve otomatik IP lisanslama altyapısı sunar. Şeffaf ve güvenilir <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">lisans politikamızı</a> inceleyebilir, <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">hakkımızda</a> sayfasını ziyaret edebilir veya <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">iletişim sayfamızdan</a> ekibimize ulaşabilirsiniz.</p>\n</section>"
+}

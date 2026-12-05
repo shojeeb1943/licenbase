@@ -1,0 +1,57 @@
+{
+  "slug": "install-directadmin-almalinux-9",
+  "title": "How to Install DirectAdmin on AlmaLinux 9 Step by Step",
+  "seo_title": "Install DirectAdmin on AlmaLinux 9 Guide",
+  "description": "Learn how to install DirectAdmin on AlmaLinux 9. Complete step-by-step tutorial covering system prerequisites, firewall setup, and CustomBuild 2.0.",
+  "excerpt": "Step-by-step tutorial on deploying DirectAdmin on AlmaLinux 9 with clean hostname setup, firewall rules, and CustomBuild web stack setup.",
+  "category": "How-to",
+  "date": "2026-10-01",
+  "updated": "2026-10-01",
+  "image_alt": "DirectAdmin installation workflow on AlmaLinux 9 terminal",
+  "og": {
+    "headline": "Install DirectAdmin",
+    "icon": "cpu",
+    "subtitle": "Step-by-Step Guide on AlmaLinux 9"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux OS license"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed license"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ]
+  ],
+  "faq": [
+    [
+      "Can I install DirectAdmin on an existing server with Apache already running?",
+      "No. DirectAdmin requires a clean, minimal installation of AlmaLinux 9. Installing over an existing LAMP or web server environment will cause port conflicts and compilation failures."
+    ],
+    [
+      "What is CustomBuild in DirectAdmin?",
+      "CustomBuild is DirectAdmin's integrated source compilation tool. It handles downloading, configuring, and updating web servers (Apache, Nginx, LiteSpeed), PHP versions, databases (MariaDB), and mail services from one centralized CLI or GUI menu."
+    ],
+    [
+      "How do I access the DirectAdmin dashboard after installation?",
+      "DirectAdmin listens on port 2222 by default. You can access your panel by opening https://your-server-ip:2222 in your web browser and logging in with the admin credentials displayed at the end of the installation."
+    ],
+    [
+      "Is LiteSpeed Web Server compatible with DirectAdmin on AlmaLinux 9?",
+      "Yes. You can configure CustomBuild to install LiteSpeed Enterprise or OpenLiteSpeed as your primary web server engine with full LSCache acceleration."
+    ],
+    [
+      "How do I update the DirectAdmin license key after changing server IPs?",
+      "You can update your license directly via terminal using the command: /usr/local/directadmin/scripts/getLicense.sh auto."
+    ],
+    [
+      "Does DirectAdmin support automated daily offsite backups?",
+      "Yes. DirectAdmin features built-in Admin and Reseller backup systems that export scheduled user archives via FTP, SFTP, or local storage destinations."
+    ]
+  ],
+  "body": "\n<p class=\"text-lg text-gray-600\">AlmaLinux 9 is the premier enterprise Linux distribution for web hosting infrastructure following the CentOS shift. Pairing AlmaLinux 9 with DirectAdmin delivers an ultra-fast, resource-efficient control panel environment capable of hosting high-density shared workloads on minimal hardware. This step-by-step technical tutorial walks you through preparing your server, configuring firewall policies, running the automated installer, tuning CustomBuild 2.0, configuring SSL encryption, and optimizing database performance.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Prerequisites and System Preparation</h2>\n  <p>DirectAdmin requires a fresh, minimal installation of AlmaLinux 9 with a static public IPv4 address and root SSH privileges. Avoid installing any third-party control panels or web servers prior to installation:</p>\n  <figure class=\"my-2\"><img src=\"/assets/img/blog/install-directadmin-almalinux-9-1.svg\" alt=\"DirectAdmin installation pipeline on AlmaLinux 9\" width=\"960\" height=\"420\" loading=\"lazy\" decoding=\"async\" class=\"w-full rounded-2xl border border-gray-200\" /><figcaption class=\"mt-2 text-center text-xs text-gray-500\">DirectAdmin installation stages: OS prep, networking, setup script, and CustomBuild.</figcaption></figure>\n  <p>Connect to your server via SSH as <code>root</code> and update all core system packages:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>dnf update -y &amp;&amp; dnf install -y epel-release wget curl tar perl bzip2 make gcc</code></pre>\n  <p>Set a valid Fully Qualified Domain Name (FQDN) for your server hostname (e.g. <code>server1.yourdomain.com</code>):</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>hostnamectl set-hostname server1.yourdomain.com</code></pre>\n  <p>Verify that your hostname resolves correctly in <code>/etc/hosts</code> to your server public IPv4 address and has a matching DNS A record pointing to your server.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Configuring Firewall Ports for DirectAdmin</h2>\n  <p>DirectAdmin operates on port 2222 for dashboard access, alongside standard web (80/443), email (25/465/587/993), and DNS (53) ports. Open these required ports in firewalld:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>firewall-cmd --permanent --zone=public --add-port=2222/tcp\nfirewall-cmd --permanent --zone=public --add-service=http --add-service=https --add-service=dns\nfirewall-cmd --reload</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Downloading and Running the DirectAdmin Installer</h2>\n  <p>DirectAdmin provides an automated setup script that detects your operating system, compiles dependencies, and binds your server IP to your license:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>wget -O setup.sh https://www.directadmin.com/setup.sh\nchmod 755 setup.sh\n./setup.sh auto</code></pre>\n  <p>The automated installer will compile the necessary packages and output your administrator URL, username, and randomly generated password upon completion. Make note of these credentials.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Configuring CustomBuild 2.0 Web Stack</h2>\n  <p>DirectAdmin utilizes <strong>CustomBuild 2.0</strong> to manage web servers, PHP interpreters, and database engines. Navigate to the CustomBuild directory to configure your preferred high-performance web stack:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>cd /usr/local/directadmin/custombuild\n./build set webserver litespeed\n./build set php1_mode lsapi\n./build set php1_release 8.3\n./build set php2_release 8.2\n./build set mariadb 10.11\n./build update\n./build all d</code></pre>\n  <p>Deploying <a href=\"/litespeed-license\" class=\"font-semibold text-brand hover:underline\">LiteSpeed Web Server</a> through CustomBuild provides dynamic caching that accelerates WordPress and dynamic PHP performance up to 10x compared to stock Apache.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Automating Let's Encrypt SSL for the DirectAdmin GUI</h2>\n  <p>To eliminate browser certificate warnings when accessing port 2222, request a free Let's Encrypt SSL certificate for your hostname using the integrated DirectAdmin SSL tool:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>/usr/local/directadmin/scripts/letsencrypt.sh request server1.yourdomain.com 4096</code></pre>\n  <p>DirectAdmin will install the certificate and restart the <code>directadmin</code> daemon, enabling trusted HTTPS encryption across your management panel.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Optimizing MariaDB Database Engine</h2>\n  <p>Database queries represent the primary bottleneck on dynamic CMS platforms like WordPress. Open <code>/etc/my.cnf.d/server.cnf</code> and tune InnoDB settings based on your available RAM:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>[mysqld]\ninnodb_buffer_pool_size = 1G\ninnodb_log_file_size = 256M\ninnodb_flush_log_at_trx_commit = 2\nmax_connections = 250</code></pre>\n  <p>Restart MariaDB to apply the changes: <code>systemctl restart mariadb</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Hardening and Multi-Tenant Isolation</h2>\n  <p>To secure your new DirectAdmin installation for commercial shared hosting, convert the underlying operating system to <a href=\"/cloudlinux-license\" class=\"font-semibold text-brand hover:underline\">CloudLinux OS</a>. CloudLinux integrates natively with DirectAdmin, enabling CageFS tenant file system isolation and MySQL Governor to prevent any single tenant from destabilizing server RAM or CPU.</p>\n  <p>Explore our wholesale <a href=\"/deals\" class=\"font-semibold text-brand hover:underline\">combo discount stacks</a> or contact our technical team via the <a href=\"/contact\" class=\"font-semibold text-brand hover:underline\">contact page</a> for free deployment guidance.</p>\n</section>\n"
+}

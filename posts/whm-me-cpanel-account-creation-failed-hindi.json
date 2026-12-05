@@ -1,0 +1,53 @@
+{
+  "slug": "whm-me-cpanel-account-creation-failed-hindi",
+  "title": "WHM में cPanel अकाउंट बनाने में समस्या? कारण और समाधान",
+  "seo_title": "WHM में cPanel अकाउंट एरर समाधान",
+  "description": "WHM में cPanel अकाउंट बनाने में आ रही समस्या के मुख्य कारण और समाधान। DNS जोन डुप्लीकेशन, यूजरनेम कॉन्फ्लिक्ट और लाइसेंस कोटा एरर को ठीक करें।",
+  "excerpt": "WHM में cPanel अकाउंट क्रिएशन एरर ठीक करें: डुप्लीकेट DNS जोन डिलीट करना, कोटा लिमिट्स जांचना और टर्मिनल कमांड्स की पूरी जानकारी।",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "WHM cPanel अकाउंट क्रिएशन एरर और DNS जोन फिक्स टर्मिनल वर्कफ़्लो",
+  "og": {
+    "headline": "WHM अकाउंट क्रिएशन गाइड",
+    "icon": "server",
+    "subtitle": "cPanel एरर्स के आसान समाधान"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel लाइसेंस"
+    ],
+    [
+      "whmcs-license",
+      "WHMCS लाइसेंस"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux लाइसेंस"
+    ]
+  ],
+  "faq": [
+    [
+      "WHM में 'A DNS entry already exists' एरर क्यों आता है?",
+      "यह एरर तब आता है जब डोमेन पहले से सर्वर पर होस्ट था और उसका DNS जोन `/var/named` या `/etc/userdomains` फाइल में अधूरा रह गया था। इसे `/scripts/killdns` से हटाया जा सकता है।"
+    ],
+    [
+      "क्या cPanel लाइसेंस की अकाउंट लिमिट खत्म होने पर नया अकाउंट बन सकता है?",
+      "नहीं। यदि आपके cPanel लाइसेंस टियर (जैसे Admin 5 अकाउंट या Pro 30 अकाउंट) का कोटा पूरा हो गया है, तो WHM नया अकाउंट बनाने से रोक देगा जब तक कि लाइसेंस टियर अपग्रेड न किया जाए।"
+    ],
+    [
+      "अधूरे DNS जोन को पूरी तरह से डिलीट करने की कमांड क्या है?",
+      "रूट यूजर के रूप में SSH टर्मिनल में जाएं और `/scripts/killdns DOMAIN.COM` रन करें। यह कमांड DNS जोन को हटाकर सिस्टम फाइलों को स्वतः अपडेट कर देती है।"
+    ],
+    [
+      "क्या लिनक्स में पहले से मौजूद यूजरनेम पर cPanel अकाउंट बन सकता है?",
+      "नहीं। cPanel अकाउंट लिनक्स सिस्टम यूजर बनाता है। यदि कोई यूजरनेम `/etc/passwd` में पहले से मौजूद है, तो WHM अकाउंट क्रिएशन फेल हो जाएगा।"
+    ],
+    [
+      "LicenBase से किफायती cPanel लाइसेंस कैसे प्राप्त करें?",
+      "LicenBase मात्र $4.00/माह में ओरिजिनल ऑटोमेटेड IP cPanel लाइसेंस प्रदान करता है, जिससे आप बिना किसी परेशानी के तुरंत नया अकाउंट बना सकते हैं।"
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">वेब होस्टिंग बिजनेस या एजेंसी चलाते समय WebHost Manager (WHM) में नया cPanel अकाउंट बनाना एक दैनिक कार्य है। लेकिन कई बार नया अकाउंट बनाते समय स्क्रीन पर <strong>\"Account Creation Failed\"</strong> का एरर आ जाता है। चाहे वह पुराना DNS जोन रिकॉर्ड हो, यूजरनेम का टकराव हो, या cPanel लाइसेंस की अकाउंट कोटा लिमिट समाप्त हो गई हो, इस समस्या को जल्दी ठीक करना बेहद जरूरी होता है। इस विस्तृत गाइड में हम <strong>WHM में cPanel अकाउंट न बनने के मुख्य कारणों और उनके आसान टर्मिनल समाधानों</strong> को समझेंगे।</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. अकाउंट न बनने के मुख्य कारण</h2>\n  <p>WHM में अकाउंट क्रिएशन कई लिनक्स सब-सिस्टम से जुड़ा होता है। विफलता के मुख्य कारण निम्नलिखित हैं:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>ऑर्फ़न DNS जोन:</strong> यदि डोमेन पहले इस सर्वर पर टेस्ट किया गया था और पूरी तरह से डिलीट नहीं हुआ था।</li>\n    <li><strong>लाइसेंस टियर लिमिट:</strong> यदि आपका cPanel लाइसेंस टियर (जैसे Admin टियर 5 अकाउंट्स) फुल हो गया है।</li>\n    <li><strong>यूजरनेम टकराव (Collision):</strong> यदि चुना गया यूजरनेम लिनक्स सिस्टम में पहले से मौजूद है।</li>\n    <li><strong>डिस्क स्पेस की कमी:</strong> यदि <code>/home</code> या <code>/var</code> पार्टीशन 100% फुल हो चुका है।</li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/whm-me-cpanel-account-creation-failed-hindi-1.svg\" alt=\"WHM cPanel अकाउंट क्रिएशन एरर और DNS जोन फिक्स टर्मिनल वर्कफ़्लो\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">अकाउंट क्रिएशन ट्रबलशूटिंग: DNS रिकॉर्ड डिलीट करना, लाइसेंस कोटा चेक करना और डिस्क स्पेस जांच।</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. \"A DNS Entry Already Exists\" एरर को कैसे ठीक करें</h2>\n  <p>सबसे सामान्य एरर यही देखने को मिलता है:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Account Creation Failed: A DNS entry for “domain.com” already exists.</code></pre>\n  <p>इसे ठीक करने के लिए निम्नलिखित 3 स्टेप्स अपनाएं:</p>\n  <p><strong>स्टेप 1: टर्मिनल में डोमेन की एंट्री चेक करें</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>grep domain.com /etc/userdomains</code></pre>\n  <p><strong>स्टेप 2: पुराना DNS जोन डिलीट करें</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/killdns domain.com</code></pre>\n  <p><strong>स्टेप 3: सिस्टम कॉन्फ़िगरेशन को रीबिल्ड करें</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/updateuserdomains\n/scripts/rebuilddnsconfig</code></pre>\n  <p>इसके बाद WHM में दोबारा अकाउंट बनाएं, यह तुरंत बन जाएगा।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. cPanel लाइसेंस अकाउंट कोटा की जांच</h2>\n  <p>यदि लाइसेंस कोटा भर जाता है, तो स्क्रीन पर यह संदेश आता है:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Account Creation Failed: The server has reached its account limit for the active license.</code></pre>\n  <p>अपने सक्रिय अकाउंट्स की संख्या जांचें:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>whmapi1 get_license_info</code></pre>\n  <p>यदि कोटा पूरा हो गया है, तो बेकार पड़े टेस्ट अकाउंट्स को टर्मिनेट करें या LicenBase से मात्र $4.00 में <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel लाइसेंस</a> अपग्रेड कराएं और <code>/usr/local/cpanel/cpkeyclt</code> रन करें।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. यूजरनेम और ग्रुप टकराव को सुलझाना</h2>\n  <p>यदि यूजरनेम पहले से रिज़र्व है, तो टर्मिनल में चेक करें:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>id USERNAME</code></pre>\n  <p>यदि यह लिनक्स सिस्टम में मौजूद है, तो अकाउंट बनाते समय 8 अक्षरों का कोई नया और यूनिक यूजरनेम चुनें।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. डिस्क स्पेस और इनोड्स की जांच</h2>\n  <p>यदि हार्ड डिस्क 100% भर चुकी है, तो सिस्टम नए फोल्डर नहीं बना पाएगा:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>df -h /home\ndf -i /home</code></pre>\n  <p>पुराने बैकअप आर्काइव्स (<code>/home/cpmove-*.tar.gz</code>) डिलीट करके डिस्क स्पेस खाली करें।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. LicenBase के साथ किफायती सर्वर मैनेजमेंट</h2>\n  <p>अपने होस्टिंग सर्वर को मजबूत और किफायती बनाने के लिए LicenBase से लाइसेंस लें:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>सस्ता और ओरिजिनल <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM लाइसेंस</a> मात्र $4.00/माह में।</li>\n    <li>बिलिंग और क्लाइंट आटोमेशन के लिए <a href=\"/whmcs-license\" class=\"text-blue-600 font-semibold hover:underline\">WHMCS लाइसेंस</a>।</li>\n    <li>सर्वर स्पीड को 10 गुना बढ़ाने के लिए <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed लाइसेंस</a> जोड़ें।</li>\n    <li>रिसोर्स लिमिट और सुरक्षा के लिए <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux लाइसेंस</a> अपनाएं।</li>\n    <li>विशेष छूट के लिए हमारे <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">कॉम्बो पैकेज पेज</a> पर जाएं।</li>\n  </ul>\n  <p>कंपनी विवरण के लिए <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">हमारे बारे में</a> पढ़ें, <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">लाइसेंस नीति</a> देखें या सहायता के लिए हमारे <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">संपर्क पेज</a> पर संदेश भेजें।</p>\n</section>"
+}

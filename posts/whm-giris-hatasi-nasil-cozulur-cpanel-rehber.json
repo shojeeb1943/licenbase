@@ -1,0 +1,61 @@
+{
+  "slug": "whm-giris-hatasi-nasil-cozulur-cpanel-rehber",
+  "title": "WHM Giriş Hatası Nasıl Çözülür? cPanel Yönetim Rehberi",
+  "seo_title": "WHM Giriş Hatası Nasıl Çözülür?",
+  "description": "WHM giriş hatası nasıl çözülür? cPHulk IP engeli kaldırma, root şifresi sıfırlama, güvenlik duvarı kuralları ve acil durum oturum linki rehberi.",
+  "excerpt": "WHM giriş hatası çözümü: cPHulk engellerini temizleme, SSH ile root parolası sıfırlama ve tek kullanımlık oturum linki oluşturma adımları.",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "WHM giriş hatası ve cPHulk blokaj çözümü terminal komutları şeması",
+  "og": {
+    "headline": "WHM Giriş Hatası Çözümü",
+    "icon": "lock",
+    "subtitle": "cPHulk & Root Giriş Rehberi"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel Lisansı"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed Lisansı"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux Lisansı"
+    ]
+  ],
+  "faq": [
+    [
+      "WHM 'Login Failed' hatası ne anlama gelir?",
+      "WHM üzerinde bu hata genellikle yanlış parola girildiğinde, cPHulk kaba kuvvet (brute-force) koruması IP adresinizi engellediğinde veya sunucunun PAM kimlik doğrulama dosyaları bozulduğunda meydana gelir."
+    ],
+    [
+      "cPHulk tarafından engellenen IP adresimi terminalden nasıl açarım?",
+      "SSH üzerinden root olarak bağlanıp `whmapi1 flush_cphulk_logs` ve ardından `whmapi1 cphulk_whitelist_user_ip ip=IP_ADRESINIZ` komutlarını çalıştırarak IP engelinizi anında kaldırabilirsiniz."
+    ],
+    [
+      "Şifre girmeden WHM paneline acil durum girişi yapabilir miyim?",
+      "Evet. SSH terminalinde `whmapi1 create_user_session user=root service=whostmgrd` komutunu çalıştırdığınızda tek kullanımlık güvenli bir oturum linki üretilir ve tarayıcıda doğrudan oturum açmanızı sağlar."
+    ],
+    [
+      "CSF güvenlik duvarı WHM 2087 portunu engeller mi?",
+      "Evet, yanlış yapılandırılmış bir CSF güvenlik duvarı kuralı 2087 portunu kapatabilir. `csf -a IP_ADRESINIZ` komutuyla IP'nizi beyaz listeye alabilir veya `csf -x` ile güvenlik duvarını geçici olarak devre dışı bırakabilirsiniz."
+    ],
+    [
+      "LicenBase cPanel lisansı WHM güncellemelerini destekler mi?",
+      "Evet. LicenBase resmi cPanel güncellemelerini doğrudan üretici sunucularından çeker ve sistem güvenliğini en üst seviyede tutmanızı sağlar."
+    ],
+    [
+      "cPHulk sisteminde başarısız giriş süreleri nasıl ayarlanır?",
+      "WHM paneli üzerinden Security Center > cPHulk Brute Force Protection bölümüne gidin. IP bazlı koruma ayarlarında maksimum başarısız deneme sayısını 5, blok süresini ise en az 360 dakika olarak belirleyebilirsiniz."
+    ],
+    [
+      "Root kullanıcısı için Google Authenticator (2FA) nasıl etkinleştirilir?",
+      "WHM arayüzünde Security Center > Two-Factor Authentication sekmesine girerek root kullanıcısı için 2FA özelliğini açabilir ve mobil uygulamanızla karekodu taratarak ekstra güvenlik katmanı sağlayabilirsiniz."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Web hosting yöneticileri ve sunucu sahipleri için WebHost Manager (WHM) paneline erişememek en kritik acil durumlardan biridir. Tarayıcınızda <code>https://SUNUCU_IP:2087</code> adresine girdiğinizde karşınıza çıkan <strong>\"Login Failed\"</strong> veya <strong>\"Giriş Başarısız\"</strong> uyarısı, müşteri hesaplarının yönetimini ve acil teknik müdahaleleri tamamen durdurur. Bu teknik rehberimizde, <strong>WHM giriş hatalarının nedenlerini, SSH terminali üzerinden cPHulk engellerini kaldırmayı ve acil oturum bağlantısı oluşturmayı</strong> adım adım inceliyoruz.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. WHM Giriş Hatasının Yaygın Nedenleri</h2>\n  <p>WHM oturum açma reddinin arkasında genellikle şu üç temel etken yatar:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>cPHulk Brute-Force Koruması:</strong> Yanlış şifre denemeleri (veya arka plandaki eski şifreli bir e-posta istemcisi) nedeniyle cPHulk IP adresinizi kötü niyetli saldırgan olarak işaretler.</li>\n    <li><strong>Root Parolasının Değişmesi veya Süresinin Dolması:</strong> Linux PAM sisteminde root şifresinin süresi dolmuş veya shadow dosyası kilitlenmiş olabilir.</li>\n    <li><strong>cpsrvd Servis Hataları veya Port Blokajı:</strong> 2087 SSL portunun CSF/iptables tarafından engellenmesi veya cPanel iç servisinin çökmesi.</li>\n  </ul>\n  <p>Hatanın kaynağını görmek için terminalden cPanel giriş kayıtlarını canlı izleyin:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>tail -f /var/log/cpanel/login_log</code></pre>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/whm-giris-hatasi-nasil-cozulur-cpanel-rehber-1.svg\" alt=\"WHM giriş hatası ve cPHulk blokaj çözümü terminal komutları şeması\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">WHM giriş sorunu çözümü: cPHulk loglarını temizleme, root parolası sıfırlama ve oturum kurtarma.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. cPHulk Engellerini Terminalden Temizleme</h2>\n  <p>IP adresiniz cPHulk tarafından kilitlendiyse, SSH üzerinden root olarak bağlanın ve şu komutları sırasıyla çalıştırın:</p>\n  <p><strong>Adım 1: cPHulk engelleme kayıtlarını sıfırlayın</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>whmapi1 flush_cphulk_logs</code></pre>\n  <p><strong>Adım 2: Mevcut IP adresinizi kalıcı beyaz listeye (whitelist) ekleyin</strong></p>\n  <p>Öncelikle <code>curl -4 ifconfig.me</code> komutuyla internet çıkış IP'nizi öğrenin, ardından ekleyin:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>whmapi1 cphulk_whitelist_user_ip ip=IP_ADRESINIZ</code></pre>\n  <p>Komutun ardından <code>The system added the IP address to the whitelist</code> yanıtı belirecektir.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Acil Durum Tek Kullanımlık WHM Oturum Linki Üretme</h2>\n  <p>Eğer şifrenizi unuttuysanız veya iki adımlı doğrulama (2FA) kodunuz çalışmıyorsa, terminalden tek bir komutla şifresiz giriş bağlantısı oluşturabilirsiniz:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>whmapi1 create_user_session user=root service=whostmgrd app=whostmgr</code></pre>\n  <p>Terminal ekranında size özel üretilen bağlantı belirecektir:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>url: https://sunucu.domaininiz.com:2087/cpsessXXXXXXXX/login/?session=root%3aTOKEN</code></pre>\n  <p>Bu linki tarayıcınıza yapıştırdığınız anda doğrudan yetkili root kullanıcısı olarak WHM arayüzüne giriş yapabilirsiniz.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Root Parolası ve Güvenlik Duvarı Kontrolleri</h2>\n  <p>Linux root parolasını SSH üzerinden güncellemek için:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>passwd root</code></pre>\n  <p>Ardından cPanel yönetim servisini yeniden başlatarak oturum önbelleğini temizleyin:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/restartsrv_cpsrvd</code></pre>\n  <p>Eğer bağlantı zaman aşımına uğruyorsa, CSF güvenlik duvarında IP'nizi izinli listeye alın:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>csf -a IP_ADRESINIZ\ncsf -r</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Güvenlik Duvarı Port İzinleri ve CSF Ayarları</h2>\n  <p>Sunucunuzda ConfigServer Security &amp; Firewall (CSF) kurulu ise, <code>/etc/csf/csf.conf</code> dosyasında gerekli yönetim portlarının açık olduğundan emin olun:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>TCP_IN ve TCP_OUT Portları:</strong> 2082, 2083, 2086, 2087 portlarının listede yer aldığını doğrulayın.</li>\n    <li><strong>Geçici IP Blokajlarını Kaldırma:</strong> Şüpheli denemeler nedeniyle engellenen IP adresini kaldırmak için <code>csf -tr IP_ADRESINIZ</code> komutunu kullanın.</li>\n    <li><strong>Sistem Saati Senkronizasyonu:</strong> Sunucu sistem saati (NTP) hatalıysa SSL el sıkışmaları başarısız olabilir; <code>chronyc tracking</code> komutuyla zamanı doğrulayın.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Gelecekteki Giriş Hatalarını Önleme İpuçları</h2>\n  <p>Sunucunuzda kesintisiz yönetim sağlamak için bu güvenlik önlemlerini alın:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>WHM &gt; Security Center &gt; cPHulk ayarlarında ofisinizin statik IP adresini kalıcı beyaz listeye kaydedin.</li>\n    <li>Root kullanıcısı için Google Authenticator tabanlı 2FA aktif edin.</li>\n    <li>Standart SSH 22 portunu değiştirerek kaba kuvvet saldırılarının sunucu kaynaklarını tüketmesini engelleyin.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">7. LicenBase ile Güvenli ve Ekonomik Sunucu Yönetimi</h2>\n  <p>Sunucu altyapınızı LicenBase'in toptan yazılım lisansları ile güçlendirin:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Orijinal ve otomatik güncellenen <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM lisansına</a> aylık sadece $4.00'a sahip olun.</li>\n    <li>Sitelerinizin hızını artırmak ve CPU yükünü hafifletmek için <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed lisansı</a> ekleyin.</li>\n    <li>Sunucuda kullanıcı izolasyonu sağlamak için <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux lisansını</a> tercih edin.</li>\n    <li>En popüler yazılımları bir arada sunan <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">kombo paketlerimizi</a> inceleyin.</li>\n  </ul>\n  <p>Şirket profilimiz için <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">hakkımızda</a> sayfasını inceleyebilir, <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">lisans politikamıza</a> göz atabilir veya destek için <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">iletişim sayfamızdan</a> bize ulaşabilirsiniz.</p>\n</section>"
+}

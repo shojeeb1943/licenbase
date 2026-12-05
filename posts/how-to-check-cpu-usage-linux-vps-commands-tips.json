@@ -1,0 +1,57 @@
+{
+  "slug": "how-to-check-cpu-usage-linux-vps-commands-tips",
+  "title": "How to Check CPU Usage on Linux VPS: Top Commands & Tips",
+  "seo_title": "Check Linux VPS CPU Usage: Commands & Tips",
+  "description": "Learn how to check CPU usage on a Linux VPS using top, htop, vmstat, mpstat, and pidstat. Identify CPU-heavy processes, runaway scripts, and load bottlenecks.",
+  "excerpt": "Master essential Linux commands (top, htop, mpstat, pidstat) to identify CPU bottlenecks and troubleshoot high server load on your VPS.",
+  "category": "How-to",
+  "date": "2026-10-07",
+  "updated": "2026-10-07",
+  "image_alt": "Linux command terminal displaying CPU monitoring metrics and load averages",
+  "og": {
+    "headline": "Check CPU on Linux VPS",
+    "icon": "cpu",
+    "subtitle": "Commands and troubleshooting tips for high load"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "LiteSpeed license"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux license"
+    ]
+  ],
+  "faq": [
+    [
+      "What does a load average mean on a Linux VPS?",
+      "Load average represents the average number of processes waiting for CPU compute or uninterruptible disk I/O over 1, 5, and 15 minute intervals. On a 4-core VPS, a load below 4.0 indicates healthy capacity."
+    ],
+    [
+      "How do I install htop on AlmaLinux or Ubuntu?",
+      "On AlmaLinux/Rocky Linux: <code>dnf install epel-release && dnf install htop</code>. On Ubuntu/Debian: <code>apt update && apt install htop</code>."
+    ],
+    [
+      "What is the difference between user CPU (us) and system CPU (sy)?",
+      "User CPU (%us) is time spent running user application code (PHP, MySQL, Node.js). System CPU (%sy) is kernel time handling interrupts, system calls, and I/O scheduling."
+    ],
+    [
+      "How can I find which specific cPanel user is spiking CPU?",
+      "Run <code>top -c</code> or use CloudLinux LVE Manager inside WHM (<code>lveinfo</code>) to view per-user CPU and memory consumption in real time."
+    ],
+    [
+      "Can LiteSpeed reduce high CPU usage on cPanel?",
+      "Yes. Replacing Apache with a <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server license</a> cuts CPU overhead by up to 70% due to its event-driven architecture and server-level caching."
+    ],
+    [
+      "How does pidstat help diagnose CPU spikes?",
+      "<code>pidstat 1</code> samples active processes every second, showing exact thread CPU utilization, user context, and command parameters."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">High CPU utilization on a Linux VPS leads to sluggish page loads, database timeouts, and HTTP 502/504 errors. Knowing which command-line diagnostic tools to deploy allows system administrators to pinpoint runaway processes, abusive web traffic, or unindexed database queries in seconds in 2026.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/how-to-check-cpu-usage-linux-vps-commands-tips-1.svg\" alt=\"Linux command terminal displaying CPU monitoring metrics and load averages\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Diagnostic flowchart for troubleshooting high CPU usage on a Linux server.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Understanding Load Averages: 1, 5, and 15 Minute Metrics</h2>\n  <p class=\"text-gray-600\">When running <code>uptime</code> or viewing the top line of <code>top</code>, you will see three load average values. These indicate the queue length of runnable and disk-wait tasks over time.</p>\n  <p class=\"text-gray-600\">To interpret them accurately, compare the load average against your total CPU core count (check with <code>nproc</code>):</p>\n  <ul class=\"list-disc pl-5 text-gray-600 space-y-2\">\n    <li><strong>Load &lt; CPU Cores:</strong> The server has spare processing capacity and responds instantaneously to incoming requests.</li>\n    <li><strong>Load = CPU Cores:</strong> The server is operating at 100% capacity without task queuing.</li>\n    <li><strong>Load &gt; CPU Cores:</strong> Processes are actively queuing in the run queue, causing latency spikes and slow responses across all hosted websites.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Essential Linux Terminal Commands for CPU Analysis</h2>\n  <h3 class=\"text-xl font-bold text-gray-800 mt-6 mb-2\">A. Interactive Process Inspection: htop &amp; top</h3>\n  <p class=\"text-gray-600\">Launch <code>htop</code> for an intuitive color-coded overview of per-core utilization, memory usage, and running process trees. Press <strong>P</strong> to sort instantly by CPU usage, or <strong>M</strong> to sort by memory.</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code># View command details with top\ntop -c -b -n 1 | head -n 25</code></pre>\n\n  <h3 class=\"text-xl font-bold text-gray-800 mt-6 mb-2\">B. Granular Process Breakdown: pidstat</h3>\n  <p class=\"text-gray-600\">The <code>sysstat</code> package provides <code>pidstat</code>, which reports per-task CPU utilization at specified intervals without interactive GUI overhead:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code># Sample process CPU usage every 2 seconds, 5 times\npidstat -u 2 5</code></pre>\n\n  <h3 class=\"text-xl font-bold text-gray-800 mt-6 mb-2\">C. CPU Core and System Bottlenecks: mpstat &amp; vmstat</h3>\n  <p class=\"text-gray-600\">Run <code>mpstat -P ALL 1 3</code> to identify if CPU consumption is evenly distributed across all virtual cores or if a single thread is saturating Core 0. Use <code>vmstat 1 5</code> to check if high load is caused by CPU compute (<code>us</code>) or I/O wait (<code>wa</code>).</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Identifying Culprits: PHP, MySQL, and Web Server Overload</h2>\n  <p class=\"text-gray-600\">On web hosting servers running <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM</a>, high CPU is typically driven by one of three subsystems:</p>\n  <ol class=\"list-decimal pl-5 text-gray-600 space-y-2\">\n    <li><strong>PHP-FPM Workers:</strong> Rogue WordPress plugins, un-cached AJAX polls, or bot scrape floods executing un-cached dynamic PHP code repeatedly.</li>\n    <li><strong>MySQL / MariaDB:</strong> Unindexed SQL queries scanning millions of rows without indexes (check with <code>mysqladmin proc stat</code> or enable the slow query log).</li>\n    <li><strong>Apache Worker Threads:</strong> Connection exhaustion during concurrent traffic surges due to synchronous process models.</li>\n  </ol>\n  <p class=\"text-gray-600\">Upgrading your web stack to a <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a> drastically reduces CPU overhead by serving cached HTML pages directly from kernel memory without touching PHP.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Multi-Tenant CPU Throttling with CloudLinux</h2>\n  <p class=\"text-gray-600\">In shared hosting environments, a single abusive tenant can consume 100% of all available VPS CPU cores. Installing <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux OS</a> enables LVE (Lightweight Virtual Environment) CPU throttling, enforcing strict per-user quotas (e.g. 100% of 1 core max per cPanel account).</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Summary &amp; Long-Term Performance Management</h2>\n  <p class=\"text-gray-600\">By mastering <code>htop</code>, <code>pidstat</code>, and <code>vmstat</code>, you can resolve CPU bottlenecks within minutes. Combine these tools with CloudLinux OS to enforce strict per-tenant CPU caps, ensuring no single user can overload your VPS.</p>\n  <p class=\"text-gray-600\">Explore LicenBase for high-performance server licenses and discount stacks.</p>\n</section>"
+}

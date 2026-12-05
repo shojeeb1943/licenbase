@@ -1,0 +1,49 @@
+{
+  "slug": "install-imunify360-plesk-cpanel-setup-guide",
+  "title": "How to Install Imunify360 on Plesk & cPanel: Complete Guide",
+  "seo_title": "Install Imunify360 on Plesk & cPanel Guide",
+  "description": "Learn how to install Imunify360 on Plesk and cPanel servers. Step-by-step setup commands, firewall rule configuration, and licensing tier comparisons.",
+  "excerpt": "Complete step-by-step guide to install Imunify360 on cPanel and Plesk. CLI installation commands, firewall rules, and license options.",
+  "category": "How-to",
+  "date": "2026-11-17",
+  "updated": "2026-11-17",
+  "image_alt": "Architecture diagram showing how to install Imunify360 on cPanel and Plesk with automated firewall and WAF rules.",
+  "og": {
+    "headline": "Install Imunify360",
+    "subtitle": "cPanel & Plesk security deployment",
+    "icon": "shield-check"
+  },
+  "related": [
+    [
+      "imunify360-license",
+      "Imunify360 Security"
+    ],
+    [
+      "plesk-license",
+      "Plesk License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ]
+  ],
+  "faq": [
+    [
+      "How long does it take to install Imunify360 on cPanel or Plesk?",
+      "The automated installation script takes approximately 5 to 10 minutes depending on your server network speed and CPU performance. The installer automatically resolves dependencies, configures ModSecurity rules, and initializes the security daemon."
+    ],
+    [
+      "Do I need to uninstall CSF or other firewalls before installing Imunify360?",
+      "Imunify360 includes its own advanced multi-layer firewall powered by ipset/nftables. While it can run alongside ConfigServer Security & Firewall (CSF) in compatibility mode, disabling or removing CSF is recommended to prevent rule conflicts and optimize network performance."
+    ],
+    [
+      "What is the difference between IP-based licensing and key-based activation?",
+      "With key-based licensing, you pass an alphanumeric activation key during script execution. With IP-based licensing (the standard at LicenBase), the license is bound directly to your server primary public IP address, allowing the installation script to authenticate instantly with zero manual key entry."
+    ],
+    [
+      "Does Imunify360 protect against zero-day WordPress vulnerabilities?",
+      "Yes. Imunify360 includes Proactive Defense, which analyzes PHP script execution in real-time memory rather than relying solely on static signature files. It blocks obfuscated code, PHP backdoors, and zero-day exploits before malicious payloads execute."
+    ]
+  ],
+  "body": "\n<p class=\"text-lg text-gray-600\">Securing modern Linux hosting environments against brute-force attacks, WordPress malware injections, and zero-day web exploits requires more than traditional IP blocking. Imunify360 is widely regarded as the gold standard for automated multi-layered server defense. Whether you run a fleet of cPanel &amp; WHM servers or deploy on Plesk Obsidian, this step-by-step tutorial walks you through prerequisites, terminal installation commands, firewall rules, and licensing verification.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Prerequisites Before You Install Imunify360</h2>\n  <p>Before launching the installation script, verify that your server meets the following operational criteria:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><strong>Operating System:</strong> AlmaLinux 8/9, Rocky Linux 8/9, CloudLinux 7/8/9, CentOS 7, or Ubuntu 20.04/22.04 LTS.</li>\n    <li><strong>Control Panel:</strong> cPanel &amp; WHM v86+ or <a href=\"/plesk-license\" class=\"text-blue-600 font-semibold hover:underline\">Plesk Obsidian</a> v18.0+.</li>\n    <li><strong>Hardware Resources:</strong> Minimum 1 GB of free RAM and at least 20 GB of available disk space in <code>/var</code>.</li>\n    <li><strong>Active License:</strong> Ensure your server IP has an active <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360 license</a> assigned, or have an activation key ready.</li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/install-imunify360-plesk-cpanel-setup-guide-1.svg\" alt=\"Architecture diagram showing how to install Imunify360 on cPanel and Plesk with automated firewall and WAF rules.\" width=\"960\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Figure 1: Imunify360 deployment stages from IP licensing to WHM/Plesk UI integration.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step-by-Step Installation on cPanel &amp; WHM</h2>\n  <p>Deploying Imunify360 on cPanel takes only a few terminal commands as the root user via SSH:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto\"><code># 1. Download the official deployment script\nwget https://repo.imunify360.cloudlinux.com/defence360/i360deploy.sh -O i360deploy.sh\n\n# 2. Run the installer (If using IP-based licensing from LicenBase)\nbash i360deploy.sh\n\n# Alternatively, if you are using an activation key:\nbash i360deploy.sh --key YOUR_ACTIVATION_KEY</code></pre>\n  <p>The installer automatically registers the CloudLinux/Imunify yum repository, downloads the core daemons, configures ModSecurity rules, and adds the <strong>Imunify360</strong> plugin icon inside the WHM administrative dashboard under <em>Plugins</em>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step-by-Step Installation on Plesk Obsidian</h2>\n  <p>Installing on Plesk can be accomplished either through the Plesk command-line interface or directly via the Plesk Extensions catalog:</p>\n  <h3 class=\"text-xl font-bold text-gray-800 mt-6 mb-2\">Option A: Command-Line Installation (Fastest)</h3>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto\"><code># Download and execute the deployment script\nwget https://repo.imunify360.cloudlinux.com/defence360/i360deploy.sh\nbash i360deploy.sh\n\n# Verify the systemd service status\nsystemctl status imunify360.service</code></pre>\n  <h3 class=\"text-xl font-bold text-gray-800 mt-6 mb-2\">Option B: Plesk GUI Extension</h3>\n  <p>Log in to Plesk Obsidian as administrator, navigate to <strong>Extensions &gt; Extension Catalog</strong>, search for <em>Imunify360</em>, and click <strong>Get It Free / Install</strong>. Once installed, activate the extension using your server IP or activation license.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Firewall Rules &amp; Port Configuration</h2>\n  <p>Imunify360 manages inbound and outbound network traffic using kernel-level packet inspection. To prevent administrative lockouts and ensure security sensors communicate with CloudLinux central threat intelligence, open the following TCP ports in your hosting firewall:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><strong>Port 443 (Outbound):</strong> Required for reputation list updates, WAF ruleset downloads, and license synchronization.</li>\n    <li><strong>Port 52223 (Inbound/Outbound):</strong> Used by the Imunify Captcha and Graylist challenge web server.</li>\n    <li><strong>Port 80 &amp; 443 (Inbound):</strong> Standard HTTP/S traffic evaluated by ModSecurity and WebShield.</li>\n  </ul>\n  <p>You can add your office or home static IP to the trusted whitelist immediately via CLI:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto\"><code># Whitelist an administrative IP address\nimunify360-agent whitelist ip add 203.0.113.50 --comment \"Office Static IP\"</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Verifying License Status &amp; Pricing Tiers</h2>\n  <p>Once installation finishes, test your license authentication using the agent utility:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto\"><code># Check license status\nimunify360-agent check-license\n\n# Output should return:\n# OK: license is valid</code></pre>\n  <p>Official Imunify360 pricing scales heavily by user accounts (Single User, 30 Users, or Unlimited Users). If you run multiple virtual servers or high-density hosting nodes, check our <a href=\"/tools/imunify360-license-calculator/\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360 license calculator</a> to evaluate wholesale pricing tiers. If you encounter any verification issues, our engineers are always available via our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">support desk</a>.</p>\n</section>\n"
+}

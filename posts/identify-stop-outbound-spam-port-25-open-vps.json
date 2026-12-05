@@ -1,0 +1,49 @@
+{
+  "slug": "identify-stop-outbound-spam-port-25-open-vps",
+  "title": "How to Identify & Stop Outbound Spam on Port 25 Open VPS",
+  "seo_title": "Identify & Stop Outbound Spam on Linux VPS",
+  "description": "Stop outbound email spam on Linux VPS with open Port 25. Learn how to inspect Exim mail queues, trace compromised PHP scripts, and block spam outbreaks.",
+  "excerpt": "Identify and stop outbound email spam on Port 25. Discover Exim queue inspection commands, locate hacked PHP mail scripts, and protect IP reputation.",
+  "category": "Security & Licensing",
+  "date": "2026-11-12",
+  "updated": "2026-11-12",
+  "image_alt": "Outbound email spam mitigation workflow showing Exim queue inspection, script tracing, and firewall port 25 blocking",
+  "og": {
+    "headline": "Stop Outbound Spam on VPS",
+    "icon": "shield-check",
+    "subtitle": "Inspect Exim mail queue & fix Port 25"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 Security License"
+    ]
+  ],
+  "faq": [
+    [
+      "How do I know if my VPS is sending outbound spam on Port 25?",
+      "Common symptoms include receiving IP abuse notices from your hosting provider, server IP address blacklisting on Spamhaus/Barracuda, sudden spikes in CPU/network usage, and thousands of frozen outgoing emails in the Exim mail queue."
+    ],
+    [
+      "What command checks the current mail queue size in Exim?",
+      "Run 'exim -bpc'. This returns the total count of emails waiting in the spool. A normal queue holds 0 to 50 messages; an active spam compromise typically numbers in the thousands."
+    ],
+    [
+      "How do I find which compromised PHP script is sending spam?",
+      "Inspect the message headers of a queued spam email with 'exim -Mvh [MESSAGE_ID]'. Look for the 'X-PHP-Script' or 'X-PHP-Originating-Script' header, which reveals the exact file path and user account running the exploit."
+    ],
+    [
+      "How do I completely purge frozen or junk emails from the Exim queue?",
+      "Delete all frozen spam messages instantly with 'exiqgrep -z -i | xargs exim -Mrm'. To purge all queued emails regardless of status, use 'exim -bp | awk '{{print $3}}' | xargs exim -Mrm'."
+    ],
+    [
+      "How can I prevent PHP scripts from sending unauthorized mail via sendmail?",
+      "In WHM, navigate to 'Tweak Settings' and enable 'Prevent \"nobody\" from sending mail'. Additionally, configure CSF firewall's 'SMTP_BLOCK = 1' to redirect all outbound port 25 traffic strictly through authenticated Exim processes."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Finding your VPS IP address suddenly blacklisted on Spamhaus, SpamCop, or Microsoft SNDS is an emergency for any web host or business. When a compromised WordPress plugin, weak email password, or rogue cron job floods outbound Port 25 with hundreds of thousands of spam messages, legitimate customer emails fail and hosting providers threaten immediate VPS termination. This guide walks you through rapid diagnostic commands to pinpoint the spam source, purge the mail queue, and permanently secure Port 25.</p>\n\n<figure class=\"my-8\">\n  <img src=\"/assets/img/blog/identify-stop-outbound-spam-port-25-open-vps-1.svg\" alt=\"Outbound email spam mitigation workflow showing Exim queue inspection, script tracing, and firewall port 25 blocking\" width=\"960\" height=\"420\" class=\"w-full rounded-lg border border-gray-200 shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"mt-2 text-center text-sm text-gray-500\">Figure 1: Incident response workflow for tracking, killing, and preventing outbound spam on Linux mail servers.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">1. Step 1: Check Exim Mail Queue Size and Activity</h2>\n  <p>Connect to your server via SSH as root and immediately evaluate the size of the outbound Exim mail spool:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>exim -bpc</code></pre>\n  <p>If the count exceeds hundreds or thousands of messages, an active spam incident is in progress. View the first 25 messages in the queue to examine the senders, recipient domains, and message age:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>exim -bp | head -n 30</code></pre>\n  <p>Take note of repetitive sender email addresses or random generated mailbox usernames.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">2. Step 2: Trace Compromised PHP Scripts via Message Headers</h2>\n  <p>Most outbound spam on Linux VPS servers does not originate from authenticated SMTP logins, but rather from malicious PHP web shells or vulnerable WordPress contact forms using the PHP <code>mail()</code> function.</p>\n  <p>Grab a specific message ID from the queue and inspect its full raw RFC822 headers:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>exim -Mvh [MESSAGE_ID]</code></pre>\n  <p>Inspect the returned headers closely for these diagnostic identifiers:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><code>X-PHP-Originating-Script:</code> Directly reveals the numeric UID and specific file path (e.g., <code>/home/client/public_html/wp-content/uploads/cache.php</code>).</li>\n    <li><code>X-PHP-Script:</code> Shows the executing PHP script and client IP that submitted the POST payload.</li>\n    <li><code>User-Agent:</code> Identifies automated spam bots mimicking legitimate email clients.</li>\n  </ul>\n  <p>Once identified, immediately quarantine or chmod 000 the infected file:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>chmod 000 /home/username/public_html/path/to/bad_script.php</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">3. Step 3: Purge and Flush the Spam Queue</h2>\n  <p>Leaving spam messages in the queue will burn your server's IP reputation as Exim attempts retries. Remove all frozen messages immediately:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>exiqgrep -z -i | xargs exim -Mrm</code></pre>\n  <p>If the entire queue consists purely of spam, clear all pending spool files completely:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>exiqgrep -i | xargs exim -Mrm</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">4. Step 4: Harden Server Mail Policies and CSF Firewall</h2>\n  <p>To ensure no future rogue PHP script can transmit unauthorized email through Port 25, implement these permanent safeguards:</p>\n  <ol class=\"list-decimal pl-6 space-y-2 text-gray-700\">\n    <li><strong>Enable SMTP Restrictions in WHM:</strong> Go to <em>WHM &gt; Security Center &gt; SMTP Restrictions</em> and enable it. This blocks any daemon or script running under user accounts from connecting directly to external mail servers on Port 25.</li>\n    <li><strong>Configure CSF SMTP_BLOCK:</strong> If using ConfigServer Security &amp; Firewall, set:\n      <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>SMTP_BLOCK = \"1\"\nSMTP_ALLOWLOCAL = \"1\"</code></pre>\n      Reload CSF with <code>csf -r</code>.</li>\n    <li><strong>Imunify360 Real-Time Malware Scanning:</strong> Deploying an automated <a href=\"/imunify360-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">Imunify360 license</a> proactively detects and quarantines malicious PHP mailer scripts before they can execute a single spam payload.</li>\n  </ol>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">5. Protect Your Brand with High-Reputation Server Licensing</h2>\n  <p>Maintaining pristine IP deliverability is vital for e-commerce and agency hosting operations. Safeguard your hosting fleet by combining an enterprise <a href=\"/cpanel-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">cPanel license</a> with automated server protection, or migrate your mission-critical applications to our <a href=\"/managed-vps\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">managed VPS</a> instances with built-in outbound spam filtering and proactive reputation monitoring.</p>\n</section>"
+}

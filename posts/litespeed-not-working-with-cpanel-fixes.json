@@ -1,0 +1,53 @@
+{
+  "slug": "litespeed-not-working-with-cpanel-fixes",
+  "title": "LiteSpeed Not Working With cPanel? Common Fixes & Setup Guide",
+  "seo_title": "LiteSpeed Not Working With cPanel? Fixes Guide",
+  "description": "Troubleshoot LiteSpeed Web Server not working with cPanel & WHM. Fix port 80/443 conflicts, Apache binary symlink errors, and license activation drops.",
+  "excerpt": "Solve common LiteSpeed cPanel issues: port binding conflicts, missing mod_rewrite rules, EA4 build mismatches, and license verification failures.",
+  "category": "How-to",
+  "date": "2026-10-17",
+  "updated": "2026-10-17",
+  "image_alt": "LiteSpeed and cPanel architecture, Apache port binding and diagnostic fixes diagram",
+  "og": {
+    "headline": "LiteSpeed cPanel Fixes",
+    "icon": "zap",
+    "subtitle": "Troubleshoot & Fix Web Server Errors"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why does LiteSpeed fail to start with a \"Port 80/443 already in use\" error?",
+      "This happens when the standard Apache HTTPD service remains running or failed to stop during the LiteSpeed switchover. In WHM LiteSpeed Web Server Plugin, select \"Stop Apache\" then \"Start LiteSpeed\", or kill lingering httpd processes via terminal: killall -9 httpd followed by /usr/local/lsws/bin/lswsctrl start."
+    ],
+    [
+      "How do I fix EasyApache 4 (EA4) PHP module mismatches in LiteSpeed?",
+      "Inside WHM, go to Plugins &raquo; LiteSpeed Web Server &raquo; EasyApache 4 Build and click \"Run Build\". This compiles the necessary LSAPI modules for all installed EA4 PHP versions, ensuring full compatibility with your cPanel PHP configurations."
+    ],
+    [
+      "Where are LiteSpeed error logs stored on a cPanel server?",
+      "LiteSpeed main server error logs are located at /usr/local/lsws/logs/error.log, and access logs are at /usr/local/lsws/logs/access.log. Inspect them using tail -f /usr/local/lsws/logs/error.log."
+    ],
+    [
+      "Why are WordPress websites returning 503 Service Unavailable under LiteSpeed?",
+      "A 503 error usually indicates that LiteSpeed PHP external applications (LSPHP) are hitting memory limits or crashing. Increase the Memory Soft Limit (bytes) and Memory Hard Limit (bytes) under LiteSpeed WebAdmin Console &raquo; Server &raquo; External App &raquo; lsphp."
+    ],
+    [
+      "How do I reactivate a LiteSpeed license that dropped on cPanel?",
+      "Run /usr/local/lsws/bin/lsctl update or execute the LicenBase activation command in your root terminal: curl -s -L https://licenbase.com/installer/litespeed.sh | bash to refresh your license mirror token."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Switching from default Apache to LiteSpeed Web Server (LSWS) on a cPanel &amp; WHM production server is one of the most effective upgrades you can perform to boost website loading speeds, lower server load, and handle traffic surges. However, when the transition encounters unexpected hiccups—such as websites returning 503 Service Unavailable, SSL certificates failing to bind to port 443, or the LiteSpeed daemon refusing to launch after a cPanel system update—immediate troubleshooting is required. In this sysadmin technical guide, we examine <strong>why LiteSpeed fails to work with cPanel and provide actionable fixes</strong> for port conflicts, EasyApache 4 integration errors, and licensing drops.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Resolving Port 80 and 443 Binding Conflicts</h2>\n  <p>The single most frequent issue encountered when switching between Apache and LiteSpeed is socket collision on HTTP port 80 and HTTPS port 443:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>[ERROR] [HttpListener] Failed to start listener on *:80: Address already in use\n[ERROR] [HttpListener] Failed to start listener on *:443: Address already in use</code></pre>\n  <p>This occurs when an Apache <code>httpd</code> worker process or an unmanaged Nginx proxy is holding onto the network sockets. To cleanly resolve this and transfer socket ownership to LiteSpeed:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Stop the default Apache service completely:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/restartsrv_httpd --stop\nkillall -9 httpd 2>/dev/null</code></pre>\n    </li>\n    <li>Start the LiteSpeed service via its control utility:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/usr/local/lsws/bin/lswsctrl start</code></pre>\n    </li>\n    <li>Inside WHM, navigate to <strong>Plugins &raquo; LiteSpeed Web Server</strong> and click <strong>Switch to LiteSpeed</strong>. This updates cPanel's internal service manager so it monitors LiteSpeed instead of Apache.</li>\n  </ol>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/litespeed-not-working-with-cpanel-fixes-1.svg\" alt=\"LiteSpeed and cPanel architecture, Apache port binding and diagnostic fixes diagram\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Diagnostic path for resolving port binding, LSPHP builds, and WHM plugin errors in LiteSpeed.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Fixing EasyApache 4 and LSPHP Binary Mismatches</h2>\n  <p>cPanel uses EasyApache 4 (EA4) to manage PHP packages, whereas LiteSpeed utilizes the LiteSpeed Server Application Programming Interface (LSAPI / LSPHP). When cPanel updates PHP versions or adds extensions like <code>opcache</code> or <code>imagick</code>, LiteSpeed must match those packages.</p>\n  <p>If client websites begin throwing <strong>503 Service Unavailable: The server is temporarily busy</strong>, LiteSpeed is failing to spawn the required PHP external application:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Verify LSPHP Packages:</strong> Ensure EA4 LSAPI modules are installed:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>yum install ea-apache24-mod_security2 ea-php*-php-litespeed</code></pre>\n    </li>\n    <li><strong>Rebuild EA4 Integration:</strong> Inside WHM &raquo; LiteSpeed Web Server, click <strong>Build Matching PHP</strong> or run <code>/usr/local/lsws/add-ons/webcachemgr/bin/webcachemgr -k</code> to refresh configurations.</li>\n    <li><strong>Adjust Process Memory Caps:</strong> Log into LiteSpeed WebAdmin (accessible at port 7080: <code>https://your-server-ip:7080</code>), navigate to <strong>Server &raquo; External App &raquo; lsphp</strong>, and raise <em>Memory Soft Limit</em> to <code>2047M</code> and <em>Memory Hard Limit</em> to <code>2047M</code>.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Troubleshooting License Activation and Mirror Drops</h2>\n  <p>If LiteSpeed suddenly reverts to Apache or prints <code>Trial license expired</code> or <code>License key validation failed</code> in <code>/usr/local/lsws/logs/error.log</code>, verify your licensing configuration:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Ensure your server's primary IPv4 address matches your active license registration.</li>\n    <li>Test outbound connectivity to licensing verification nodes:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>curl -I https://licenbase.com</code></pre>\n    </li>\n    <li>Run our 1-click license repair utility in SSH:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>curl -s -L https://licenbase.com/installer/litespeed.sh | bash</code></pre>\n    </li>\n    <li>Restart LiteSpeed with <code>/usr/local/lsws/bin/lswsctrl restart</code> and confirm that <code>lsctl status</code> reports an active, verified commercial license.</li>\n  </ol>\n  <p>Save up to 85% on your monthly stack by deploying genuine <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server licenses</a> through LicenBase for just <strong>$5.00/month</strong>, backed by an authentic <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> and <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux OS</a>.</p>\n  <p>Browse our discounted <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo software packages</a>, read our company background <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or submit a technical inquiry on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "vps-under-attack-detect-traffic-ip-abuse",
+  "title": "VPS Server Under Attack? Detect Suspicious Traffic & Abuse",
+  "seo_title": "VPS Under Attack? Detect Traffic & Abuse",
+  "description": "Is your Linux VPS under DDoS attack or sending outbound spam? Learn how to inspect network sockets, analyze access logs, block rogue IPs, and stop abuse.",
+  "excerpt": "Practical guide to triage VPS traffic attacks, inspect open sockets, detect outbound spam scripts, and configure CSF and Imunify360 defenses.",
+  "category": "Security & Licensing",
+  "date": "2026-10-15",
+  "updated": "2026-10-15",
+  "image_alt": "VPS server under attack detection and network traffic incident response workflow",
+  "og": {
+    "headline": "VPS Under Attack",
+    "icon": "shield-check",
+    "subtitle": "Detect Suspicious Traffic and Stop Abuse"
+  },
+  "related": [
+    [
+      "imunify360-license",
+      "Imunify360 License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ]
+  ],
+  "faq": [
+    [
+      "What is the first command to run if my VPS network is saturated?",
+      "Run ss -tulpn or netstat -ntu | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -n to see a sorted breakdown of active connections by remote IP address."
+    ],
+    [
+      "Why did my datacenter send an IP Abuse complaint for port 25?",
+      "Datacenters send port 25 abuse alerts when compromised PHP scripts, infected WordPress plugins, or insecure webmail accounts send thousands of spam emails. Check your Exim mail queue with exim -bpc and examine outbound mail headers in /var/log/exim_mainlog."
+    ],
+    [
+      "How do I block an offending IP address permanently via SSH?",
+      "Using CSF firewall, execute csf -d IP_ADDRESS \"Reason for ban\". If using raw iptables, execute iptables -A INPUT -s IP_ADDRESS -j DROP."
+    ],
+    [
+      "How does Imunify360 prevent outbound abuse automatically?",
+      "Imunify360 features real-time Proactive Defense and malware scanning that intercepts malicious PHP scripts before execution, automatically blocking outbound spam and botnet communication."
+    ],
+    [
+      "How do I identify which website is receiving the most HTTP requests in real time?",
+      "Run tail -f /usr/local/apache/logs/access_log or awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -nr | head -n 20 to view real-time visitor IP distribution."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Receiving an urgent \"Abuse Complaint\" notification from your datacenter or noticing that your Linux virtual private server has suddenly slowed to a crawl with 100% bandwidth saturation is every system administrator's worst nightmare. Unprotected VPS instances are constant targets for automated botnets executing HTTP floods, SYN flood DDoS attacks, brute-force SSH credential stuffing, and compromised PHP scripts sending outbound spam. Left unaddressed, datacenters like Hetzner, OVH, or DigitalOcean will null-route your IP address or terminate your instance permanently. In this emergency incident response guide, we explain how to <strong>triage suspicious traffic, isolate rogue processes, and stop IP abuse</strong> on your Linux VPS.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 1: Identify Inbound vs Outbound Attack Vectors</h2>\n  <p>The first critical step in incident response is determining whether your server is being attacked (inbound flood) or whether your server has been compromised to attack external victims (outbound abuse).</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Inbound HTTP / SYN Flood:</strong> CPU load spikes, Apache or Nginx worker pools are exhausted, and legitimate visitors receive \"502 Bad Gateway\" or connection timeout errors.</li>\n    <li><strong>Outbound Spam / Port Scanning:</strong> Network bandwidth is saturated, outgoing mail queues contain thousands of frozen messages, and your datacenter receives automated abuse reports regarding Port 25 spam or Port 53 DNS amplification.</li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/vps-under-attack-detect-traffic-ip-abuse-1.svg\" alt=\"VPS server under attack detection and network traffic incident response workflow\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Three-phase incident response pipeline to detect, isolate, and mitigate malicious VPS traffic.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 2: Inspecting Open Network Sockets and Top Remote IPs</h2>\n  <p>Connect to your server via SSH as <code>root</code> and run the following command to count open connections per remote IP:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>netstat -ntu | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -n | tail -n 20</code></pre>\n  <p>If you observe a single remote IP address holding hundreds or thousands of simultaneous connections, it is actively flooding your server. Block the IP immediately:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code># If using CSF Firewall\ncsf -d 192.0.2.1 \"SYN flood attack\"\n\n# If using iptables directly\niptables -I INPUT -s 192.0.2.1 -j DROP</code></pre>\n  <p>For high-volume UDP amplification floods, instruct your host provider to apply hardware-level filtering at the edge routing layer to avoid overwhelming your virtual network interface card (vNIC).</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 3: Tracking Down Outbound Spam and Hijacked Scripts</h2>\n  <p>If your datacenter flagged your server for outbound spam, inspect the mail transfer agent (MTA) immediately. On cPanel servers using Exim:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Check the total number of queued outgoing messages:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>exim -bpc</code></pre>\n    </li>\n    <li>Identify the user or script originating the mail:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>exim -bp | exiqsumm</code></pre>\n    </li>\n    <li>Inspect the headers of a queued email to pinpoint the offending script directory:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>exim -Mvh MESSAGE_ID | grep -i 'X-PHP-Originating-Script'</code></pre>\n    </li>\n  </ol>\n  <p>Once identified, chmod the compromised PHP file to <code>000</code> and remove the rogue cron job executing it to halt malicious mail queues instantly.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 4: Deploying Enterprise Automated Defense</h2>\n  <p>Manually playing \"whack-a-mole\" with attacker IP addresses is unsustainable. Modern VPS administrators protect their servers using dedicated security software:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Automated Malware &amp; Exploit Defense:</strong> Deploy an authentic <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360 license</a>. Imunify360 provides AI-powered Web Application Firewall (WAF) rules, proactive PHP execution sandboxing, and automated malware cleanup.</li>\n    <li><strong>Account Isolation:</strong> Combine Imunify360 with a <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a> to ensure that a compromise in one website cannot read files or execute scripts in neighboring client accounts.</li>\n    <li><strong>Panel Administration:</strong> Manage your entire server ecosystem through <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM</a> for granular bandwidth throttling and automated cPHulk brute force protection.</li>\n  </ul>\n  <p>Check our discounted <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">security license bundles</a>, read more on our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about page</a>, review our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">terms</a>, or contact our team via <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">support</a> for emergency assistance.</p>\n</section>"
+}

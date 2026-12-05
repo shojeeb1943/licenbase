@@ -1,0 +1,49 @@
+{
+  "slug": "vps-security-checklist-after-deployment",
+  "title": "VPS Server Security Checklist: 15 Configurations After Deployment",
+  "seo_title": "VPS Server Security Checklist: 15 Steps",
+  "description": "Follow this 15-step post-deployment Linux VPS security checklist to harden SSH, configure firewalls, install anti-malware, and isolate server tenants.",
+  "excerpt": "A comprehensive 15-point checklist to secure and harden a newly deployed Linux virtual private server before hosting websites.",
+  "category": "Security & Licensing",
+  "date": "2026-10-04",
+  "updated": "2026-10-04",
+  "image_alt": "15-point post-deployment security hardening checklist for Linux VPS instances",
+  "og": {
+    "headline": "VPS Security Checklist",
+    "icon": "shield-check",
+    "subtitle": "15 essential steps after deployment"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux OS license"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 license"
+    ]
+  ],
+  "faq": [
+    [
+      "Why should I change the default SSH port 22 on my VPS?",
+      "Automated bots constantly scan public IPv4 addresses on port 22 looking for weak passwords. Moving SSH to a non-standard port (e.g. port 2222 or 52222) reduces automated brute-force connection noise in your auth logs by over 95%."
+    ],
+    [
+      "Is a software firewall like UFW or CSF enough to protect a web hosting server?",
+      "A firewall controls incoming network ports, but it cannot inspect application-level web traffic for SQL injections or WordPress vulnerabilities. You need a dedicated Web Application Firewall (WAF) such as Imunify360 or ModSecurity to inspect HTTP payloads."
+    ],
+    [
+      "What is the advantage of using SSH keys over complex root passwords?",
+      "SSH cryptographic keys (such as ED25519 or RSA 4096-bit) are virtually impossible to brute-force, eliminate password dictionary attacks, and prevent credential interception via network sniffing."
+    ],
+    [
+      "How does CloudLinux CageFS improve VPS security for multi-tenant servers?",
+      "CageFS encapsulates each user account inside a private virtualized file system. Users cannot see other tenants' files, processes, database credentials, or system configuration details, completely stopping cross-account symlink attacks."
+    ]
+  ],
+  "body": "\n<p class=\"text-lg text-gray-600\">Within minutes of provisioning a fresh Linux Virtual Private Server (VPS), automated bots and malicious scanners begin probing its public IP address for open ports, default passwords, and outdated software packages. Leaving a new VPS unhardened puts your client data, server reputation, and hosting uptime at severe risk. Follow this comprehensive 15-point security checklist immediately after OS deployment to build an impenetrable server perimeter.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Three Pillars of VPS Server Hardening</h2>\n  <p>Securing a Linux server requires a defense-in-depth approach spanning SSH access control, network firewall policies, and application runtime isolation.</p>\n  <figure class=\"my-2\"><img src=\"/assets/img/blog/vps-security-checklist-after-deployment-1.svg\" alt=\"15-point post-deployment security hardening checklist for Linux VPS instances\" width=\"960\" height=\"420\" loading=\"lazy\" decoding=\"async\" class=\"w-full rounded-2xl border border-gray-200\" /><figcaption class=\"mt-2 text-center text-xs text-gray-500\">Multi-stage security checklist for newly provisioned Linux VPS nodes.</figcaption></figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Pillar 1: System and SSH Access Hardening (Steps 1 to 5)</h2>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>1. Apply Immediate OS Kernel and Security Updates:</strong> Run <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">dnf update -y</code> (RHEL/AlmaLinux) or <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">apt update &amp;&amp; apt upgrade -y</code> (Ubuntu/Debian) to patch known CVE vulnerabilities.</li>\n    <li><strong>2. Create a Dedicated Non-Root User with Sudo Privileges:</strong> Avoid logging in as root directly. Create an administrative user and grant password-protected sudo access.</li>\n    <li><strong>3. Enforce SSH Key Authentication (ED25519):</strong> Generate an ED25519 key pair on your local machine and copy the public key to <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">~/.ssh/authorized_keys</code>.</li>\n    <li><strong>4. Disable Root Login and Password Authentication:</strong> Edit <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/etc/ssh/sshd_config</code> and set <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">PermitRootLogin no</code> and <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">PasswordAuthentication no</code>.</li>\n    <li><strong>5. Change the Default SSH Port:</strong> Relocate the listening port from 22 to a high non-standard port (such as 2244) to eliminate automated scanning bots.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Pillar 2: Network Perimeter and Firewall Defense (Steps 6 to 10)</h2>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>6. Deploy a Restrictive State Firewall:</strong> Install ConfigServer Security &amp; Firewall (CSF) or UFW. Block all incoming ports except 80 (HTTP), 443 (HTTPS), DNS, mail, and your custom SSH port.</li>\n    <li><strong>7. Configure Fail2ban / Login Monitoring:</strong> Implement intrusion prevention software that automatically bans IP addresses exhibiting repetitive failed login attempts.</li>\n    <li><strong>8. Disable Unused Network Services and Daemons:</strong> Audit listening ports with <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">ss -tulpn</code> and disable unneeded services like Telnet, RPC, or outdated FTP daemons.</li>\n    <li><strong>9. Enable SYN Flood and Port Scan Protection:</strong> Configure kernel sysctl parameters in <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/etc/sysctl.conf</code> to enable TCP SYN cookies (<code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">net.ipv4.tcp_syncookies = 1</code>) and ignore ICMP ping broadcasts.</li>\n    <li><strong>10. Deploy Real-Time Anti-Malware Defense:</strong> Install an <a href=\"/imunify360-license\" class=\"font-semibold text-brand hover:underline\">Imunify360 license</a> or ClamAV daemon to actively scan uploaded files, quarantine malicious web shells, and block zero-day exploits.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Pillar 3: Application, Tenant Isolation &amp; Backups (Steps 11 to 15)</h2>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>11. Enforce Multi-Tenant Account Isolation:</strong> If running a hosting control panel like <a href=\"/cpanel-license\" class=\"font-semibold text-brand hover:underline\">cPanel &amp; WHM</a>, pair it with a <a href=\"/cloudlinux-license\" class=\"font-semibold text-brand hover:underline\">CloudLinux OS license</a> to isolate tenants into virtualized CageFS sandboxes.</li>\n    <li><strong>12. Secure Shared Memory (/dev/shm):</strong> Mount the shared memory partition with <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">noexec,nosuid,nodev</code> options in <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/etc/fstab</code> to prevent execution of unauthorized binary payloads.</li>\n    <li><strong>13. Configure Automated Security Patching:</strong> Enable automatic minor security updates via <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">dnf-automatic</code> or <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">unattended-upgrades</code> to patch zero-day kernel and library flaws.</li>\n    <li><strong>14. Enforce PHP Execution Restrictions:</strong> Disable dangerous PHP functions such as <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">exec, shell_exec, system, passthru, proc_open</code> across user php.ini templates.</li>\n    <li><strong>15. Establish Automated Encrypted Offsite Backups:</strong> Configure an automated backup utility like <a href=\"/jetbackup-license\" class=\"font-semibold text-brand hover:underline\">JetBackup</a> to push daily encrypted incremental snapshots to remote cloud storage.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Post-Hardening Verification and Audit</h2>\n  <p>Once you have configured these 15 settings, test your server perimeter from an external client machine. Confirm that root password logins are rejected, unauthorized ports drop incoming packets, and web applications operate within restricted user privileges.</p>\n  <p>To acquire genuine automated security and OS licenses at wholesale rates, visit our <a href=\"/deals\" class=\"font-semibold text-brand hover:underline\">license bundle catalogue</a> or review our <a href=\"/license-policy\" class=\"font-semibold text-brand hover:underline\">licensing policies</a>.</p>\n</section>\n"
+}

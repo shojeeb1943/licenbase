@@ -1,0 +1,49 @@
+{
+  "slug": "jetbackup-5-license-remote-backup-configuration-cpanel-vps",
+  "title": "JetBackup 5 License: Remote Backup Setup for cPanel VPS",
+  "seo_title": "JetBackup 5 License: Remote Setup on cPanel VPS",
+  "description": "Configure JetBackup 5 on cPanel VPS. Learn S3 remote destination setup, block-level incremental snapshots, client self-restore, and wholesale pricing.",
+  "excerpt": "Deploy JetBackup 5 on cPanel VPS. Configure remote S3 destinations, multi-threaded incremental backups, and customer self-service restores.",
+  "category": "Guide",
+  "date": "2026-11-14",
+  "updated": "2026-11-14",
+  "image_alt": "JetBackup 5 backup architecture showing block-level change tracking, offsite S3 destination, and cPanel self-restore",
+  "og": {
+    "headline": "JetBackup 5 Setup Guide",
+    "icon": "database",
+    "subtitle": "Remote S3 backup configuration for cPanel"
+  },
+  "related": [
+    [
+      "jetbackup-license",
+      "JetBackup License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why is JetBackup 5 superior to native cPanel backup routines?",
+      "Native cPanel backups generate massive monolithic .tar.gz archives that spike server I/O and CPU, locking MySQL tables during execution. JetBackup 5 utilizes multi-threaded block-level incremental change tracking, taking seconds per account with near-zero server load."
+    ],
+    [
+      "Which remote cloud storage destinations does JetBackup 5 support?",
+      "JetBackup 5 natively integrates with Amazon S3, Wasabi, Backblaze B2, Google Cloud Storage, Microsoft Azure Blob, SFTP / SSH storage boxes, and local NFS/SMB network mounts."
+    ],
+    [
+      "Can cPanel endusers restore their own files and databases with JetBackup 5?",
+      "Yes! JetBackup 5 embeds an intuitive enduser interface directly into the cPanel client dashboard, allowing customers to self-restore single files, specific MySQL databases, email accounts, or entire DNS zones without opening support tickets."
+    ],
+    [
+      "How much does a JetBackup 5 license cost compared to retail?",
+      "Direct retail JetBackup licensing costs $5.95 to $9.95 monthly per server. Through LicenBase wholesale automated licensing, hosts can secure genuine IP-based JetBackup 5 licenses starting at just $3.50/mo."
+    ],
+    [
+      "Does JetBackup 5 support point-in-time snapshot retention schedules?",
+      "Yes. You can configure granular grandfather-father-son retention rules: 7 daily snapshots, 4 weekly snapshots, and 12 monthly snapshots, with automated pruning of expired data chunks on remote object storage."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">A web hosting business is only as resilient as its disaster recovery infrastructure. Storing backups on the same physical drive as production websites invites catastrophic data loss in the event of hardware failure, ransomware infection, or file system corruption. JetBackup 5 is the industry-standard backup solution for cPanel &amp; WHM servers, engineered to deliver ultra-fast block-level incremental snapshots directly to remote cloud object storage. This technical guide covers JetBackup 5 licensing advantages, S3 storage integration, and production configuration.</p>\n\n<figure class=\"my-8\">\n  <img src=\"/assets/img/blog/jetbackup-5-license-remote-backup-configuration-cpanel-vps-1.svg\" alt=\"JetBackup 5 backup architecture showing block-level change tracking, offsite S3 destination, and cPanel self-restore\" width=\"960\" height=\"420\" class=\"w-full rounded-lg border border-gray-200 shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"mt-2 text-center text-sm text-gray-500\">Figure 1: JetBackup 5 remote disaster recovery architecture and customer self-restore workflow.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">1. Why Traditional cPanel Backups Fail at Scale</h2>\n  <p>Standard cPanel backup scripts package user home directories into compressed tarballs using raw gzip CPU cycles:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><strong>Disk I/O Chokepoints:</strong> Compressing 200 GB of user files every night saturates disk bandwidth, causing visitor page loads to slow down and generating 504 gateway timeouts.</li>\n    <li><strong>MySQL Table Locks:</strong> Traditional <code>mysqldump</code> queries lock active tables, dropping checkout transactions on busy WooCommerce sites.</li>\n    <li><strong>Storage Waste:</strong> Monolithic backups duplicate unchanged static assets nightly, quadrupling remote storage bills.</li>\n  </ul>\n  <p>JetBackup 5 resolves this through point-in-time block-level tracking: after the initial seed snapshot, only modified data blocks are transmitted offsite.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">2. Installing JetBackup 5 on cPanel &amp; WHM</h2>\n  <p>Connect to your server via SSH as the root user and execute the official JetBackup repository installer:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Add the official JetApps repository\nbash &lt;(curl -Ls get.jetapps.com/latest)\n\n# Install JetBackup 5 for cPanel\njetapps --install jetbackup5-cpanel stable</code></pre>\n  <p>Once installation finishes, log into WHM, search for <strong>JetBackup 5</strong> in the sidebar, and accept the license terms. If you obtained an automated wholesale <a href=\"/jetbackup-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">JetBackup license</a> from LicenBase, the daemon will automatically validate your server IP address instantly.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">3. Configuring a Remote Amazon S3 or Wasabi Destination</h2>\n  <p>Offsite isolation ensures ransomware or server hardware crashes cannot destroy your backup archives:</p>\n  <ol class=\"list-decimal pl-6 space-y-2 text-gray-700\">\n    <li>In WHM, navigate to <em>JetBackup 5 &gt; Destinations &gt; Add New Destination</em>.</li>\n    <li>Select <strong>S3 Compatible</strong> (compatible with AWS S3, Wasabi, or Backblaze B2).</li>\n    <li>Enter your S3 API Access Key, Secret Key, Bucket Name, and target storage Region.</li>\n    <li>Set <strong>Concurrency Limits</strong> to <code>4</code> workers to balance backup transfer speed against outbound network bandwidth.</li>\n    <li>Click <strong>Test Connection</strong> to verify encrypted SSL authentication to your cloud bucket.</li>\n  </ol>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">4. Designing a High-Efficiency Backup Job &amp; Retention Policy</h2>\n  <p>Create a comprehensive backup schedule under <em>JetBackup 5 &gt; Backup Jobs &gt; Create New Job</em>:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>Job Name: Production-Daily-Cloud\nBackup Structure: Accounts (Directories, Databases, Emails, Cron Jobs, DNS)\nDestination: Wasabi-Offsite-S3\nSchedules:\n  - Daily: Run at 02:00 AM | Keep 7 Snapshots\n  - Weekly: Run Sunday at 03:00 AM | Keep 4 Snapshots\n  - Monthly: Run 1st of month | Keep 3 Snapshots</code></pre>\n  <p>JetBackup automatically prunes expired incremental chunks from your cloud bucket without transferring full archive files.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">5. Slashing Support Tickets with Client Self-Restore</h2>\n  <p>One of JetBackup 5's most profitable operational benefits is customer empowerment. In the cPanel client portal, hosting users can independently click <strong>'Restore MySQL Database'</strong> or <strong>'Restore File'</strong> to roll back an accidental plugin breakage within minutes—eliminating emergency tier-1 support tickets.</p>\n  <p>Pair JetBackup 5 with an automated wholesale <a href=\"/cpanel-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">cPanel license</a> on our <a href=\"/managed-vps\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">managed VPS</a> systems to deliver enterprise data protection with 24/7 sysadmin oversight.</p>\n</section>"
+}

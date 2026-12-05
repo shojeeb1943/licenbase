@@ -1,0 +1,53 @@
+{
+  "slug": "cpanel-license-kaj-korche-na-somadhan",
+  "title": "cPanel License কাজ করছে না? সাধারণ সমস্যা ও সমাধান",
+  "seo_title": "cPanel License কাজ করছে না? সমাধান গাইড",
+  "description": "cPanel লাইসেন্স এরর এবং অ্যাক্টিভেশন সমস্যা সমাধানের কার্যকর উপায়। cpkeyclt কমান্ড, সার্ভার আইপি ভেরিফিকেশন এবং ফায়ারওয়াল ফিক্সিং গাইড।",
+  "excerpt": "cPanel লাইসেন্স এক্সপায়ার্ড দেখাচ্ছে? জানুন কিভাবে cpkeyclt কমান্ড এবং আইপি চেক করে মুহূর্তেই লাইসেন্স সচল করবেন।",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "cPanel লাইসেন্স এরর ফিক্স এবং টার্মিনাল কমান্ড সমাধান গাইড",
+  "og": {
+    "headline": "cPanel License সমস্যা",
+    "icon": "zap",
+    "subtitle": "সহজ ও কার্যকরী সমাধান গাইড"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ],
+    [
+      "deals",
+      "Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "cPanel লাইসেন্স রিফ্রেশ করার কমান্ড কোনটি?",
+      "SSH টার্মিনালে রুট ইউজার হিসেবে `/usr/local/cpanel/cpkeyclt` কমান্ডটি রান করুন। লাইসেন্স সক্রিয় থাকলে 'Update succeeded' মেসেজ আসবে।"
+    ],
+    [
+      "cpkeyclt রান করার পর টাইমআউট দেখায় কেন?",
+      "সার্ভারের ফায়ারওয়াল (CSF বা firewalld) যদি আউটবাউন্ড TCP পোর্ট ৮৭৩ (rSync) বা পোর্ট ৪৪৩ ব্লক করে রাখে, তবে cPanel লাইসেন্সিং সার্ভারের সাথে যোগাযোগ করতে পারে না এবং টাইমআউট হয়।"
+    ],
+    [
+      "WHM এ 'Cannot Determine License Status' কেন আসে?",
+      "সার্ভারের পাবলিক আইপি লাইসেন্সকৃত আইপির সাথে না মিললে অথবা সার্ভার টাইমে ১০ মিনিটের বেশি ব্যবধান থাকলে এই সমস্যা দেখা দেয়।"
+    ],
+    [
+      "সার্ভারের আইপি পরিবর্তন হলে লাইসেন্স কীভাবে আপডেট করব?",
+      "LicenBase ড্যাশবোর্ডে নতুন আইপি আপডেট করে সার্ভারে ইনস্টলেশন স্ক্রিপ্টটি পুনরায় রান করুন, লাইসেন্স সাথে সাথে চালু হয়ে যাবে।"
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">ওয়েবহোস্ট ম্যানেজার (WHM) লগইন করার সময় হঠাৎ যদি স্ক্রিনে ভেসে ওঠে <em>\"Cannot Verify License\"</em> অথবা <em>\"Your cPanel &amp; WHM license has expired\"</em>, তখন যেকোনো সিস্টেম অ্যাডমিনিস্ট্রেটর দুশ্চিন্তায় পড়েন। লাইসেন্স ভ্যালিডেশন ব্যর্থ হলে WHM এর রুট ফাংশনালিটি লক হয়ে যায় এবং নতুন অ্যাকাউন্ট তৈরি করা বন্ধ হয়ে যায়। তবে ভালো খবর হলো—অধিকাংশ ক্ষেত্রেই লাইসেন্স বাতিল হয় না, বরং ফায়ারওয়াল পোর্ট ব্লক, আইপি অমিল কিংবা সার্ভার টাইমের ভুলের কারণে এই ত্রুটি দেখা দেয়। এই আর্টিকেলে আমরা cPanel লাইসেন্স সম্পর্কিত সাধারণ সমস্যাগুলো দ্রুত সমাধানের উপায় বিস্তারিতভাবে তুলে ধরেছি যাতে আপনি কোনো ডাউনটাইম ছাড়াই সার্ভার চালু রাখতে পারেন।</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">১. প্রধান সমাধান কমান্ড: cpkeyclt</h2>\n  <p>যেকোনো লাইসেন্স সংক্রান্ত জটিলতায় প্রথমেই SSH এর মাধ্যমে সার্ভারে রুট হিসেবে কানেক্ট করুন এবং এই অফিসিয়াল কমান্ডটি রান করুন:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code>/usr/local/cpanel/cpkeyclt</code></pre>\n  <p>টার্মিনালের রেজাল্ট পর্যবেক্ষণ করুন:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>সফল হলে:</strong> <code>Updating cPanel license...Done. Update succeeded.</code> &mdash; ব্রাউজারে WHM রিলোড দিলেই অ্যাক্সেস চালু হয়ে যাবে।</li>\n    <li><strong>মেয়াদোত্তীর্ণ দেখালে:</strong> আপনার <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel লাইসেন্সটি</a> সক্রিয় আছে কিনা তা ড্যাশবোর্ডে যাচাই করুন।</li>\n    <li><strong>কানেকশন টাইমআউট হলে:</strong> সার্ভারের নেটওয়ার্ক ফায়ারওয়ালে কোনো পোর্ট ব্লক রয়েছে।</li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/cpanel-license-kaj-korche-na-somadhan-1.svg\" alt=\"cPanel লাইসেন্স এরর সমাধান ও ট্রাবলশুটিং ডায়াগ্রাম\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">সার্ভারে cPanel লাইসেন্স যাচাই ও সমস্যা সমাধানের ধারাবাহিক ধাপসমূহ।</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">২. ফায়ারওয়ালে TCP পোর্ট ৮৭৩ চেক করুন</h2>\n  <p>cPanel লাইসেন্স সার্ভারের সাথে যোগাযোগ করতে rSync প্রোটোকল ব্যবহার করে যার পোর্ট ৮৭৩। সার্ভারে CSF ফায়ারওয়াল থাকলে আউটবাউন্ড পোর্ট ব্লক থাকতে পারে:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># পোর্ট টেস্ট করার কমান্ড:\ntelnet auth.cpanel.net 873\n\n# CSF ফায়ারওয়ালে পোর্ট যোগ করুন:\n# /etc/csf/csf.conf ফাইলে TCP_OUT এবং UDP_OUT এ 873 যুক্ত করে রিস্টার্ট দিন:\ncsf -r</code></pre>\n  <p>পোর্ট ৮৭৩ ওপেন করার পর পুনরায় কমান্ডটি চালিয়ে দেখুন লাইসেন্স সার্ভারের সাথে যোগাযোগ স্থাপিত হয়েছে কিনা।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৩. সার্ভারের পাবলিক আইপি ভেরিফিকেশন</h2>\n  <p>cPanel লাইসেন্স আপনার সার্ভারের প্রাথমিক IPv4 ঠিকানার সাথে যুক্ত থাকে। যদি সার্ভারের আউটগোয়িং ট্রাফিক অন্য কোনো সেকেন্ডারি আইপি দিয়ে বের হয়, তবে লাইসেন্স মিসম্যাচ দেখাবে:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code>curl -4 ifconfig.me</code></pre>\n  <p>টার্মিনালের প্রদর্শিত আইপি আপনার LicenBase অ্যাকাউন্টের লাইসেন্সকৃত আইপির সাথে হুবহু মিলতে হবে। অমিল থাকলে ক্লায়েন্ট প্যানেল থেকে আইপি আপডেট করে নিন।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৪. সার্ভারের সিস্টেম টাইম (NTP) ঠিক করুন</h2>\n  <p>সার্ভারের ঘড়ি যদি আন্তর্জাতিক সময়ের সাথে বেশি অমিল থাকে, তবে সিকিউরিটি টোকেন ভেরিফিকেশন ব্যর্থ হয়:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># সিস্টেম সময় সিঙ্ক করুন:\ntimedatectl set-ntp true\nchronyc makestep</code></pre>\n  <p>সময় ঠিক করার পর পুনরায় <code>/usr/local/cpanel/cpkeyclt</code> কমান্ডটি চালান।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৫. লক ফাইল ক্লিয়ার ও ডিএনএস রিসলভ চেক</h2>\n  <p>অনেক সময় পূর্ববর্তী কোনো অসমাপ্ত প্রসেসের কারণে সিস্টেমের লক ফাইল থেকে যেতে পারে। এটি ক্লিন করতে রান করুন:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code>rm -f /usr/local/cpanel/cpanel.lck\n/usr/local/cpanel/cpkeyclt</code></pre>\n  <p>এছাড়া <code>/etc/resolv.conf</code> ফাইলে <code>nameserver 8.8.8.8</code> এবং <code>nameserver 1.1.1.1</code> সেট করা আছে কিনা তা নিশ্চিত করুন যাতে ডোমেন নেম রেজোলিউশন দ্রুত কাজ করে।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৬. ক্লাউড সিকিউরিটি গ্রুপ ও ক্লাউড প্রোভাইডার সেটিংস</h2>\n  <p>আপনি যদি AWS EC2, DigitalOcean Droplet, Linode বা Hetzner ক্লাউড ব্যবহার করেন, তবে খেয়াল রাখবেন যে অপারেটিং সিস্টেমের অভ্যন্তরীণ ফায়ারওয়াল ছাড়াও প্রোভাইডারের নিজস্ব ক্লাউড সিকিউরিটি গ্রুপ (Security Group) থাকে। ক্লাউড কনসোলে গিয়ে নিশ্চিত করুন যে আউটবাউন্ড (Outbound/Egress) ট্রাফিকের ক্ষেত্রে কোনো পোর্ট ব্লক করা নেই। যদি আউটবাউন্ড ট্রাফিক Restricted থাকে, তবে পোর্ট ৮৭৩ এবং পোর্ট ৪৪৩ এর জন্য এলাউ রুল (Allow Rule) যুক্ত করুন।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৭. লাইসেন্স ভেরিফিকেশন লগ ফাইল বিশ্লেষণ</h2>\n  <p>যদি ওপরের কোনো পদক্ষেপেই লাইসেন্স আপডেট না হয়, তবে cPanel এর নিজস্ব লাইসেন্সিং লগ ফাইল পরীক্ষা করা অত্যন্ত কার্যকর:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># লাইসেন্সিং এরর লগ চেক করার কমান্ড:\ncat /usr/local/cpanel/logs/license_log | tail -n 25</code></pre>\n  <p>এই লগ ফাইলে স্পষ্ট দেখতে পাবেন কোন নির্দিষ্ট আইপি বা ডোমেনে কানেকশন ড্রপ করছে, যার মাধ্যমে নির্ভুলভাবে নেটওয়ার্ক অ্যাডমিনিস্ট্রেটর সমস্যার সমাধান করতে পারবেন।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৮. অটোমেটিক লাইসেন্স রিনিউয়াল স্ক্রিপ্ট ও ক্রনজব মনিটরিং</h2>\n  <p>ভবিষ্যতে লাইসেন্স সংক্রান্ত ডাউনটাইম এড়াতে লিনাক্স সার্ভারে একটি অটোমেটিক ক্রনজব (Cron job) সেট করে রাখা বুদ্ধিমানের কাজ। এর ফলে সার্ভার নিজে থেকেই প্রতি সপ্তাহে cPanel লাইসেন্স কি রিফ্রেশ করে রাখবে এবং কোনো ফেইল হলে অ্যাডমিনকে সতর্ক করবে:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># ক্রনট্যাব এডিট করুন:\ncrontab -e\n\n# প্রতি রবিবার ভোর ৪টায় লাইসেন্স অটো-রিফ্রেশ করার লাইন যুক্ত করুন:\n0 4 * * 0 /usr/local/cpanel/cpkeyclt >/dev/null 2>&1</code></pre>\n  <p>এই সাধারণ অটোমেশন সেটআপটি নিশ্চিত করে যে লাইসেন্স কি মেয়াদোত্তীর্ণ হওয়ার আগেই নতুন কী ক্যাশে সংরক্ষিত থাকবে এবং ক্লায়েন্টরা কোনো প্রকার নিরবচ্ছিন্ন সার্ভিস বিভ্রাটের মুখোমুখি হবে না।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">LicenBase এর মাধ্যমে ঝামেলামুক্ত লাইসেন্সিং</h2>\n  <p>আপনার বিদ্যমান লাইসেন্স প্রোভাইডারের সমস্যা থাকলে কিংবা খরচ কমাতে চাইলে LicenBase এ সুইচ করুন। মাত্র ৪ ডলারে অরিজিনাল <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel লাইসেন্স</a>, সুপারফাস্ট <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed লাইসেন্স</a> এবং <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">ডিসকাউন্ট বান্ডেল</a> নিয়ে নিশ্চিন্তে সার্ভার পরিচালনা করুন। আমাদের অটোমেটেড সিস্টেম লাইসেন্স সক্রিয়করণ প্রক্রিয়াকে সহজ ও নির্ভরযোগ্য করে তোলে।</p>\n</section>\n"
+}

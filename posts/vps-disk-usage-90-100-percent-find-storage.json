@@ -1,0 +1,53 @@
+{
+  "slug": "vps-disk-usage-90-100-percent-find-storage",
+  "title": "VPS Disk Usage at 90% or 100%? How to Find Consumed Storage",
+  "seo_title": "VPS Disk at 90-100%: Find What Consumes Space",
+  "description": "Find out what is eating your VPS disk space when usage reaches 90% or 100%. Master du, ncdu, journalctl, and find commands to locate and remove hidden files.",
+  "excerpt": "Quickly pinpoint and clean up storage hogs on a full Linux VPS using du, ncdu, logrotate, and package cache cleanup commands.",
+  "category": "How-to",
+  "date": "2026-10-05",
+  "updated": "2026-10-05",
+  "image_alt": "Linux VPS disk space analysis workflow showing du, ncdu, and cleanup targets",
+  "og": {
+    "headline": "VPS Disk at 90% or 100%?",
+    "icon": "database",
+    "subtitle": "Find and purge hidden storage hogs quickly"
+  },
+  "related": [
+    [
+      "jetbackup-license",
+      "JetBackup license"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "virtualizor-license",
+      "Virtualizor license"
+    ]
+  ],
+  "faq": [
+    [
+      "What is the fastest command to find the largest files on a Linux VPS?",
+      "Run find / -xdev -type f -size +100M -exec ls -lh {{}} + | sort -k 5 -rh | head -n 20 to immediately list the top 20 files larger than 100MB across your root partition."
+    ],
+    [
+      "Why does my VPS disk usage remain full after deleting large files?",
+      "Running processes holding open file handles on deleted files prevent Linux from releasing the underlying storage blocks. Run lsof +L1 to identify the holding daemon and reload it to reclaim space."
+    ],
+    [
+      "How do I safely clean Docker disk space on a Linux VPS?",
+      "Run docker system prune -a --volumes to remove all stopped containers, dangling images, unused networks, and unreferenced build cache volumes."
+    ],
+    [
+      "Can database binary logs cause unexpected 100 percent disk usage?",
+      "Yes. If MySQL binary logging (binlogs) is enabled without a retention expiration limit, MySQL writes every database transaction to disk continuously, eventually consuming hundreds of gigabytes."
+    ],
+    [
+      "Why is offloading backups essential for VPS disk management?",
+      "Storing full cPanel or CMS backup archives locally consumes 30 to 50 percent of total disk capacity and creates disk-full crash risks during backup generation. Offloading backups to remote cloud storage with JetBackup prevents local disk exhaustion."
+    ]
+  ],
+  "body": "\n<p class=\"text-lg text-gray-600\">When your Linux VPS disk usage crosses 90% or hits 100%, server operations degrade rapidly. MySQL shuts down automatically to prevent table corruption, email servers reject incoming messages, cron jobs fail, and web applications display blank 500 error pages. Finding what is consuming storage requires swift, structured command-line investigation. In this guide, we walk through proven commands to identify massive files, purge accumulated logs and caches, and permanently prevent storage emergencies.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">1. Rapid Storage Triage: Identifying the Full Partition</h2>\n  <p>Begin by verifying which specific mount point has reached critical capacity across your virtual server:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code># Check disk space across all mounted filesystems\ndf -h --total\n\n# Check filesystem inode capacity\ndf -i /</code></pre>\n  <p>Examine the <strong>Use%</strong> and <strong>IUse%</strong> columns. If your root <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/</code>, <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/var</code>, or <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/home</code> partition is above 90%, proceed with localized file discovery.</p>\n  <figure class=\"my-2\"><img src=\"/assets/img/blog/vps-disk-usage-90-100-percent-find-storage-1.svg\" alt=\"Linux VPS full storage detection and recovery workflow\" width=\"960\" height=\"420\" loading=\"lazy\" decoding=\"async\" class=\"w-full rounded-2xl border border-gray-200\" /><figcaption class=\"mt-2 text-center text-xs text-gray-500\">Locating hidden files, truncating bloated logs, purging caches, and offloading backups.</figcaption></figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">2. Hunting Giant Files and Storage Hogs with find and du</h2>\n  <p>Execute targeted commands to locate large files and directory clusters without scanning virtual filesystems like <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/proc</code> and <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/sys</code>:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code># Find all files larger than 500MB on the root partition\nfind / -xdev -type f -size +500M -exec ls -lh {} + 2>/dev/null | sort -k 5 -rh\n\n# Top 10 largest subdirectories in /var\ndu -ahx /var | sort -rh | head -n 11\n\n# Interactive disk visualizer (fastest method)\ndnf install -y ncdu || apt install -y ncdu\nncdu -x /</code></pre>\n  <p>The <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">ncdu</code> tool allows you to navigate the directory tree interactively and safely delete unneeded directories with a single keypress.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">3. Releasing Deleted Files Held Open by Processes (lsof)</h2>\n  <p>A frequent sysadmin dilemma occurs when a 20GB log file is deleted with <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">rm -f</code>, but <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">df -h</code> continues reporting 100% disk usage. When an active daemon holds an open file handle, unlinking the file does not free disk blocks until the process releases the handle:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code># List deleted files still held open by running processes\nlsof +L1\n\n# Reload or restart the offending service to release disk space (example: Apache/Nginx)\nsystemctl reload nginx || systemctl reload httpd</code></pre>\n  <p>To avoid locked deleted files in the future, always truncate large log files in place using <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">&gt; /var/log/nginx/access.log</code> rather than deleting them directly.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">4. Purging System Logs, Journal Archives, and Databases</h2>\n  <p>Unmanaged log growth is the number one cause of sudden VPS disk exhaustion:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Systemd Journal:</strong> Trim old systemd logs to a maximum footprint of 200MB: <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">journalctl --vacuum-size=200M</code>.</li>\n    <li><strong>Web Server Logs:</strong> Check <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/var/log/nginx</code> or <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/var/log/httpd</code>. Rotate or truncate old archive files.</li>\n    <li><strong>MySQL Binary Logs:</strong> Purge old binlogs by executing <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">PURGE BINARY LOGS BEFORE NOW() - INTERVAL 2 DAY;</code> inside MySQL.</li>\n    <li><strong>Core Dumps &amp; Crash Reports:</strong> Inspect <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/var/crash</code> and <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/var/log/audit</code> for unneeded diagnostic dumps.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">5. Cleaning Package Manager Caches and Docker Artifacts</h2>\n  <p>Package managers and container runtimes retain significant cached artifacts over time that can consume gigabytes of storage:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code># Clean package manager cache on AlmaLinux / Rocky Linux\ndnf clean all && rm -rf /var/cache/dnf\n\n# Clean package manager cache on Ubuntu / Debian\napt-get clean && apt-get autoremove --purge -y\n\n# Reclaim Docker container, image, and build cache storage\ndocker system prune -a --volumes -f</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">6. Offloading Automated Backups with JetBackup</h2>\n  <p>Local backup archives stored in <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/backup</code> or <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">/home/cprestore</code> are a major source of disk exhaustion. When automated backup scripts execute, temporary uncompressed archive files can easily push an 80% full disk to 100% capacity mid-process.</p>\n  <p>Deploying a <a href=\"/jetbackup-license\" class=\"font-semibold text-brand hover:underline\">JetBackup license</a> eliminates local storage pressure by streaming block-level incremental backups directly to remote S3, Wasabi, or Google Cloud buckets. This frees up to 40% of your VPS storage, prevents backup crash loops, and ensures reliable disaster recovery for your <a href=\"/cpanel-license\" class=\"font-semibold text-brand hover:underline\">cPanel &amp; WHM</a> and <a href=\"/virtualizor-license\" class=\"font-semibold text-brand hover:underline\">Virtualizor</a> cloud infrastructure.</p>\n</section>\n"
+}

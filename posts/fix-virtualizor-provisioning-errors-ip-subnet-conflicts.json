@@ -1,0 +1,49 @@
+{
+  "slug": "fix-virtualizor-provisioning-errors-ip-subnet-conflicts",
+  "title": "How to Fix Virtualizor Provisioning Errors & IP Conflicts",
+  "seo_title": "Fix Virtualizor Provisioning & IP Errors",
+  "description": "Fix Virtualizor VPS provisioning errors and IP subnet conflicts. Step-by-step guide for LVM thin-pool locks, bridge drops (viifbr0), and MAC assignment.",
+  "excerpt": "Troubleshoot Virtualizor VPS creation errors. Fix storage pool exhaustion, network bridge viifbr0 drops, and IP subnet conflicts on KVM nodes.",
+  "category": "How-to",
+  "date": "2026-11-14",
+  "updated": "2026-11-14",
+  "image_alt": "Diagnostic flowchart for Virtualizor KVM provisioning failures showing storage pool checks and bridge repair",
+  "og": {
+    "headline": "Fix Virtualizor Errors",
+    "icon": "server",
+    "subtitle": "Provisioning failures & IP subnet conflicts"
+  },
+  "related": [
+    [
+      "virtualizor-license",
+      "Virtualizor License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ]
+  ],
+  "faq": [
+    [
+      "What causes the Virtualizor error 'Cannot allocate disk space for VPS'?",
+      "This error occurs when the designated storage pool (LVM Volume Group, ZFS zpool, or thin-pool directory) lacks sufficient unallocated blocks, or when the storage pool metadata partition has reached 100% capacity."
+    ],
+    [
+      "How do I fix IP address conflicts in Virtualizor IP pools?",
+      "Navigate to 'IP Pool > List IP Pools' in Virtualizor Admin. Verify that the start and end IP ranges do not overlap with existing subnets, ensure the netmask and default gateway are correct, and assign unique Virtual MAC addresses when hosting on OVH or Hetzner servers."
+    ],
+    [
+      "Why is a newly provisioned Virtualizor KVM VPS inaccessible via network?",
+      "Inaccessible networking typically stems from a broken KVM network bridge (such as 'viifbr0'). Verify the bridge state with 'brctl show' or 'ip link show' and ensure IP forwarding is active in '/etc/sysctl.conf' ('net.ipv4.ip_forward = 1')."
+    ],
+    [
+      "How do I restart the Virtualizor background service daemon via terminal?",
+      "Execute 'systemctl restart virtualizor' via SSH as root. You can also re-initialize the virtualization networking stack with 'systemctl restart virtnetwork'."
+    ],
+    [
+      "How can I test WHMCS module communication with Virtualizor master node?",
+      "In WHMCS, navigate to 'Setup > Products/Services > Servers', click 'Edit' on your Virtualizor server, and verify that the API Key, API Password, and Server IP are accurate. Ensure TCP port 4085 is unblocked in your node firewall."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Virtualizor is an exceptionally powerful hypervisor management platform for automating KVM, LXC, and OpenVZ virtual private server deployment. When connected to WHMCS, it enables instant, hands-free VPS provisioning upon client payment. However, when an order stalls with <em>'Failed to create VPS: Storage pool error'</em> or the new virtual machine boots with zero network connectivity due to IP subnet collisions, automated fulfillment breaks down. This technical guide walks through resolving storage locks, network bridge drops, and IP pool conflicts.</p>\n\n<figure class=\"my-8\">\n  <img src=\"/assets/img/blog/fix-virtualizor-provisioning-errors-ip-subnet-conflicts-1.svg\" alt=\"Diagnostic flowchart for Virtualizor KVM provisioning failures showing storage pool validation, IP pool allocation, and bridge repair\" width=\"960\" height=\"420\" class=\"w-full rounded-lg border border-gray-200 shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"mt-2 text-center text-sm text-gray-500\">Figure 1: Virtualizor provisioning error diagnosis covering storage pools, IP allocation, and bridge interfaces.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">1. Troubleshooting Storage Pool Allocation Failures</h2>\n  <p>The most common cause of failed VPS creation is physical storage pool exhaustion on the host node:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Check LVM Volume Groups and Thin Pools\nvgs\nlvs\n\n# Verify directory and ZFS pool capacity\ndf -h\nzpool list</code></pre>\n  <p>If your LVM thin-pool reports 100% data or metadata usage, QEMU/KVM cannot create the copy-on-write <code>qcow2</code> or raw logical volume. Extend the thin-pool immediately:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>lvextend -L +50G /dev/vg_virtualizor/thinpool_vol\nlvextend -L +5G --poolmetadataspare /dev/vg_virtualizor/thinpool_vol</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">2. Resolving IP Subnet &amp; Virtual MAC Conflicts</h2>\n  <p>When provisioning fails to bind networking, or two VPS instances claim the same IP, inspect Virtualizor's IP Pool management:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><strong>Dedicated MAC Requirements:</strong> In data centers like Hetzner, OVH, or SoYouStart, host switchports reject traffic from unauthorized MAC addresses. Each IP in your Virtualizor IP Pool must have its unique provider-assigned Virtual MAC entered into the IP settings.</li>\n    <li><strong>Subnet Netmask Mismatches:</strong> Ensure that public IPs (e.g., <code>/29</code> or <code>/28</code> blocks) have their exact gateway address configured, rather than defaulting to <code>x.x.x.1</code>.</li>\n    <li><strong>Purging Ghost Allocations:</strong> If a VPS was deleted manually via CLI rather than through Virtualizor, the IP remains marked as 'Assigned' in the database. Go to <em>IP Pool &gt; Manage IPs</em> and toggle stale IPs back to 'Free'.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">3. Repairing Broken Network Bridges (viifbr0)</h2>\n  <p>KVM virtual machines connect to physical network adapters through Linux software bridges. If the bridge daemon crashes, VMs lose connectivity entirely:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Check active bridge interfaces\nbrctl show\nip link show viifbr0\n\n# Rebuild the Virtualizor network bridge stack\nsystemctl restart virtnetwork\n\n# Ensure kernel IPv4 forwarding is active\nsysctl -w net.ipv4.ip_forward=1</code></pre>\n  <p>Verify that <code>net.ipv4.ip_forward = 1</code> is saved inside <code>/etc/sysctl.conf</code> so packet routing persists across server reboots.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">4. Fixing OS Template Download &amp; Corruption Issues</h2>\n  <p>If creation aborts at 99%, the OS template image on the master node is likely truncated or corrupted. Navigate to <code>/var/virtualizor/kvm/</code> and verify the template file size:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code>ls -lh /var/virtualizor/kvm/\n# Test template integrity\nqemu-img info /var/virtualizor/kvm/almalinux-9-x86_64.img</code></pre>\n  <p>If the image reports corruption, re-download the official template via <em>Virtualizor Admin &gt; Media &gt; OS Templates &gt; Download OS</em>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">5. Turnkey Hypervisor Reliability with LicenBase</h2>\n  <p>Keeping a virtualization cluster online requires genuine licensing and dependable upstream support. By deploying an automated wholesale <a href=\"/virtualizor-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">Virtualizor license</a> alongside our enterprise <a href=\"/cpanel-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">cPanel license</a> solutions, hosting providers maximize virtualization uptime at rock-bottom operational costs. Explore our robust <a href=\"/port-25-open-vps\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">port 25 open VPS</a> systems for ready-to-deploy virtualization environments.</p>\n</section>"
+}

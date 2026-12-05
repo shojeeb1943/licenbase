@@ -1,0 +1,53 @@
+{
+  "slug": "how-to-secure-whm-cpanel-against-brute-force-attacks",
+  "title": "How to Secure WHM and cPanel Against Brute-Force Attacks",
+  "seo_title": "Secure WHM & cPanel Against Brute-Force Attacks",
+  "description": "Harden your cPanel and WHM server against brute-force login attacks using cPHulk configuration, two-factor authentication, SSH keys, and CSF rules.",
+  "excerpt": "Comprehensive hardening guide for cPanel and WHM: configure cPHulk protection, enforce 2FA, customize ports, and implement IP blacklists.",
+  "category": "Security & Licensing",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "cPanel and WHM brute-force security hardening architecture and cPHulk setup",
+  "og": {
+    "headline": "Secure WHM & cPanel",
+    "icon": "shield-check",
+    "subtitle": "Stop Brute-Force Attacks on Linux VPS"
+  },
+  "related": [
+    [
+      "imunify360-license",
+      "Imunify360 Security License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ],
+    [
+      "deals",
+      "License Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "What is the difference between cPHulk and a standard Linux firewall like CSF?",
+      "cPHulk is cPanel's application-layer brute-force detection daemon that specifically monitors failed authentication attempts against cPanel, WHM, Webmail, SSH, FTP, and IMAP/POP3 services. Firewalls like CSF/LFD operate at the network packet level (iptables/nftables), blocking malicious IP traffic across all system ports."
+    ],
+    [
+      "How do I enforce Two-Factor Authentication (2FA) for all WHM and cPanel logins?",
+      "In WHM, navigate to `Security Center > Two-Factor Authentication`. Enable the feature and configure user policies. Administrators and clients can then link authenticator apps (Google Authenticator, Authy, 1Password) to generate secure TOTP tokens."
+    ],
+    [
+      "What are recommended cPHulk threshold settings to block attackers without locking out legitimate users?",
+      "Set the `IP-Based Protection` threshold to 5 failed attempts within 5 minutes, triggering a 1-day or permanent block. For `Username-Based Protection`, set the threshold to 10 failed attempts within 30 minutes to block distributed botnets targeting a single account name."
+    ],
+    [
+      "Does changing the default SSH port stop brute-force attacks?",
+      "Changing your SSH port from default 22 to a non-standard high port (e.g., 2222 or 52222) eliminates over 95% of automated scripted internet scanning bots, dramatically reducing log noise and CPU overhead."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">The moment a Linux server is connected to a public IPv4 address, it becomes a target for automated credential-stuffing scanners and botnet swarms. For cPanel &amp; WHM servers, these attacks primarily target administrative interfaces: attempting thousands of password combinations against root SSH port 22, WHM port 2087, cPanel port 2083, and mail services (Dovecot/Exim). If left unprotected, brute-force attacks not only risk catastrophic server compromise if a weak password is breached, but also waste significant CPU and memory resources processing failed authentication attempts. Securing your server requires a multi-layered defense-in-depth approach. This practical hardening guide outlines essential configuration steps to neutralize brute-force attacks on cPanel &amp; WHM.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Configure cPHulk Brute Force Protection in WHM</h2>\n  <p>cPanel includes a built-in application-layer security daemon called <strong>cPHulk</strong>. It monitors authentication requests across cPanel, WHM, Webmail, FTP, SSH, and mail protocols, automatically blacklisting IP addresses that exceed failed attempt thresholds.</p>\n  <p>To configure cPHulk with hardened production settings in WHM under <strong>Security Center &gt; cPHulk Brute Force Protection</strong>:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>IP-Based Protection:</strong> Set <em>IP-Based Protection Period</em> to 5 minutes, <em>Maximum Failures per IP</em> to 5, and <em>Duration for IP Ban</em> to 1 Day (or Permanent).</li>\n    <li><strong>Username-Based Protection:</strong> Set <em>Maximum Failures per Account</em> to 10 within 30 minutes. This defends against distributed botnets that rotate through hundreds of exit IP addresses while targeting a single username.</li>\n    <li><strong>Whitelist Administrator IPs:</strong> Under the <em>Whitelist Management</em> tab, permanently add your office and personal static IP addresses to ensure you never lock yourself out.</li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/how-to-secure-whm-cpanel-against-brute-force-attacks-1.svg\" alt=\"cPanel and WHM multi-layered brute force hardening architecture\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Multi-layer defense: cPHulk application protection, mandatory 2FA, SSH key authentication, and Imunify360 AI WAF.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Enforce Mandatory Two-Factor Authentication (2FA)</h2>\n  <p>Even if an attacker successfully guesses a password through credential stuffing, Two-Factor Authentication (2FA) renders that password useless without the dynamic Time-based One-Time Password (TOTP) from an authenticator app.</p>\n  <p>To enforce 2FA across your server:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>In WHM, navigate to <strong>Security Center &gt; Two-Factor Authentication</strong>.</li>\n    <li>Toggle the master status to <strong>On</strong>.</li>\n    <li>Click <strong>Manage Users</strong> to configure your root account. Scan the QR code using Google Authenticator, Authy, or 1Password.</li>\n    <li>Record your emergency backup codes in an encrypted password vault.</li>\n  </ol>\n  <p>Enabling 2FA for root and reseller accounts virtually eliminates unauthorized dashboard takeovers.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Harden the SSH Daemon (Port &amp; Key-Only Access)</h2>\n  <p>SSH port 22 is the most heavily probed entry point on the internet. Hardening the OpenSSH daemon takes only a few minutes and permanently eliminates SSH brute-force risks:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># 1. Edit the SSH daemon configuration file\nnano /etc/ssh/sshd_config\n\n# 2. Change the default port to a high non-standard port\nPort 52222\n\n# 3. Disable unencrypted password authentication (enforce SSH keys)\nPasswordAuthentication no\nPubkeyAuthentication yes\n\n# 4. Restrict direct root login to key authentication only\nPermitRootLogin prohibit-password\n\n# 5. Test configuration syntax and reload the daemon\nsshd -t && systemctl restart sshd</code></pre>\n  <p>Before closing your active SSH terminal, open a new terminal window and verify that you can connect over the new port using your private SSH key. Always update your firewall rules (CSF or firewalld) to allow incoming traffic on the new port before restarting SSH.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Deploy ConfigServer Security &amp; Firewall (CSF / LFD)</h2>\n  <p>While cPHulk handles application logins, <strong>CSF (ConfigServer Security &amp; Firewall)</strong> operates at the Linux kernel packet level (iptables/nftables). Its Login Failure Daemon (LFD) monitors system logs in real time, dropping network connections from attacking IP addresses before they consume web server resources.</p>\n  <p>Install CSF via root terminal:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code>cd /usr/src\nrm -fv csf.tgz\nwget https://download.configserver.com/csf.tgz\ntar -xzf csf.tgz\ncd csf\nsh install.sh\nsh /usr/local/csf/bin/csftest.pl</code></pre>\n  <p>Inside WHM under <em>ConfigServer Security &amp; Firewall &gt; Firewall Configuration</em>, change <code>TESTING = \"1\"</code> to <code>TESTING = \"0\"</code>, ensure your custom SSH port is listed in <code>TCP_IN</code>, and restart the firewall.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Implement Automated AI Perimeter Defense with Imunify360</h2>\n  <p>Modern botnets are sophisticated: they rotate through residential proxy IP addresses, execute low-and-slow login attempts to evade rate limits, and target vulnerable CMS scripts (like WordPress XML-RPC). Managing security solely through manual firewalls can quickly overwhelm administrators.</p>\n  <p>Deploying an <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360 license</a> on your <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel server</a> provides automated, intelligent perimeter security:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Global IP Reputation Shield:</strong> Automatically blocks traffic from IP addresses known to be participating in botnets across millions of monitored web servers worldwide.</li>\n    <li><strong>Invisible CAPTCHA Challenges:</strong> Rather than permanently blocking users who mistype a password, Imunify360 presents an automated challenge to verify human visitors while blocking bot scripts.</li>\n    <li><strong>Web Application Firewall (WAF):</strong> Filters out brute-force POST requests hitting <code>wp-login.php</code> and <code>xmlrpc.php</code> before requests reach PHP.</li>\n  </ul>\n  <p>LicenBase provides genuine automated IP licenses for cPanel and Imunify360 starting from just $1.50/month. Explore our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">license discount stacks</a> to build an impenetrable hosting environment for your clients.</p>\n</section>\n"
+}

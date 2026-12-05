@@ -1,0 +1,53 @@
+{
+  "slug": "fix-unusually-high-failed-login-attempts-whm",
+  "title": "How to Fix Unusually High Failed Login Attempts in WHM",
+  "seo_title": "Fix High Failed Login Attempts WHM",
+  "description": "Fix the 'Unusually high number of failed login attempts' alert in WHM. Learn how to configure cPHulk, unblock admin IPs, and stop brute-force attacks.",
+  "excerpt": "Resolve unusually high failed login alerts in WHM: flush cPHulk tables, whitelist admin IPs, and enforce two-factor authentication.",
+  "category": "Security & Licensing",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "cPHulk brute force security alert remediation and login attempt log analysis flowchart",
+  "og": {
+    "headline": "Fix Failed Login Alerts",
+    "icon": "shield-check",
+    "subtitle": "cPHulk Brute-Force Mitigation"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ]
+  ],
+  "faq": [
+    [
+      "What triggers the 'Unusually high number of failed login attempts' notification in WHM?",
+      "WHM generates this security email whenever cPHulk records an influx of repeated, unauthorized authentication requests within a short timeframe. This usually indicates an external botnet attempting dictionary attacks against root, reseller accounts, or mail services."
+    ],
+    [
+      "How do I view which IP addresses are attacking my WHM server?",
+      "Run `tail -100 /var/log/cpanel/login_log | grep 'FAILED LOGIN'` via SSH. You can also query cPHulk directly with `whmapi1 cphulk_status` to view active IP blocks and targeted usernames."
+    ],
+    [
+      "How can I permanently whitelist my office IP in cPHulk?",
+      "In WHM, navigate to Security Center > cPHulk Brute Force Protection > Whitelist Management. Enter your static public IPv4 or CIDR subnet. Alternatively, run `whmapi1 cphulk_whitelist_user_ip ip=YOUR_IP` via terminal."
+    ],
+    [
+      "Does cPHulk protect against SSH brute-force attacks as well?",
+      "Yes. When 'Block IP addresses at the firewall level' is enabled, cPHulk creates iptables / ipset drop rules that prevent attackers from accessing SSH port 22, FTP, and cPanel services entirely."
+    ],
+    [
+      "How does Imunify360 improve upon native cPHulk protection?",
+      "While cPHulk evaluates local login failures, Imunify360 utilizes global herd immunity to proactively block known attack botnets before they make their first connection attempt."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Receiving an automated emergency alert from WHM stating <strong>\"The system has detected an unusually high number of failed login attempts\"</strong> is an immediate call to action for server operators. In modern hosting environments, automated botnets constantly scan IPv4 ranges, hammering ports 2087 (WHM), 2083 (cPanel), 2096 (Webmail), and 22 (SSH) with credential-stuffing dictionaries. If left unchecked, these distributed attacks can exhaust CPU resources, lock out legitimate users, and degrade server responsiveness. In this security tutorial, we demonstrate <strong>how to investigate failed login spikes, unblock legitimate administrators, and harden cPHulk to stop brute-force floods permanently</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Interpreting the WHM Security Alert</h2>\n  <p>The standard notification email from cPanel contains critical investigative clues:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Subject: The system has detected an unusually high number of failed login attempts.\nService: cpdavd / whostmgrd\nIP Address: 198.51.100.24 (Multiple IPs)\nTarget Account: root, admin, test\nTimestamp: 2026-10-19 02:44:11 UTC</code></pre>\n  <p>This alert indicates that cPanel's <strong>cPHulk daemon</strong> observed authentication failure rates exceeding your configured threshold. The attack is either targeted at administrative credentials or represents a spray attack across thousands of common usernames.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/fix-unusually-high-failed-login-attempts-whm-1.svg\" alt=\"cPHulk brute force security alert remediation and login attempt log analysis flowchart\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">cPHulk security pipeline: inspecting login_log, flushing lockouts, and deploying iptables firewall drops.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Inspecting Attack Logs via SSH</h2>\n  <p>To identify the offending IP addresses, geographic origins, and targeted services, connect via SSH and analyze <code>/var/log/cpanel/login_log</code>:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>grep \"FAILED LOGIN\" /var/log/cpanel/login_log | awk '{print $6}' | sort | uniq -c | sort -nr | head -15</code></pre>\n  <p>This command tallies the top 15 attacking IP addresses. If you see thousands of failed attempts originating from a single IP or <code>/24</code> subnet, that address is actively executing a dictionary brute force against your server.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Immediate Remediation: Flushing and Whitelisting</h2>\n  <p>If the brute force flood inadvertently caused your own office IP to be locked out, execute these emergency terminal commands:</p>\n  <p><strong>Step 1: Flush all active cPHulk bans</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>whmapi1 flush_cphulk_logs</code></pre>\n  <p><strong>Step 2: Add your IP to the permanent whitelist</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>whmapi1 cphulk_whitelist_user_ip ip=YOUR_PUBLIC_IP</code></pre>\n  <p><strong>Step 3: Drop the top attacker IP immediately via CSF</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>csf -d 198.51.100.24 \"Aggressive WHM Brute Force\"</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Hardening cPHulk Configuration in WHM</h2>\n  <p>Navigate to <strong>WHM &gt; Security Center &gt; cPHulk Brute Force Protection</strong> and configure these defensive settings:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>IP Based Brute Force Protection:</strong> Set maximum failures per IP to <code>5</code> within a 5-minute window. Set block duration to at least <code>360 minutes</code>.</li>\n    <li><strong>Block IP at Firewall Level:</strong> Check this box. This instructs cPHulk to inject kernel-level <code>ipset</code> / <code>iptables</code> drop rules, rejecting packets before they can consume CPU cycles in userspace daemons.</li>\n    <li><strong>Two-Factor Authentication:</strong> Enforce 2FA for root and all reseller accounts under <strong>Security Center &gt; Two-Factor Authentication</strong>. Even if a bot guesses the root password, login is blocked without the dynamic time-based token.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Changing Default Ports &amp; Disabling Password Auth for SSH</h2>\n  <p>Because bots predominantly target standard ports, altering your server's surface area stops 95% of automated scans:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Edit <code>/etc/ssh/sshd_config</code> and change <code>Port 22</code> to a custom high port (e.g., <code>Port 22822</code>).</li>\n    <li>Set <code>PasswordAuthentication no</code> and rely strictly on 4096-bit RSA or Ed25519 SSH keys.</li>\n    <li>Open the new port in your firewall (<code>csf.conf</code>) and restart SSH: <code>systemctl restart sshd</code>.</li>\n  </ol>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Advanced Threat Protection with LicenBase</h2>\n  <p>Upgrade your hosting security architecture with authentic, wholesale server licensing from LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Deploy authentic <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM licenses</a> for VPS starting at $4.00/mo.</li>\n    <li>Harden web applications against zero-day exploits using an authentic <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360 license</a>.</li>\n    <li>Isolate compromised user accounts into virtual jail cells with <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux CageFS</a>.</li>\n    <li>Accelerate your server response times using <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server</a>.</li>\n    <li>Check out bundled discount packages on our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages page</a>.</li>\n  </ul>\n  <p>Learn more about our platform on our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us page</a>, review our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or connect with our support specialists on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

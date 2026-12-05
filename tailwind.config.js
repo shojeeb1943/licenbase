@@ -3,7 +3,7 @@ module.exports = {
   content: [
     "./*.html",
     "./blog/*.html",
-    "./blog_posts.py",
+    "./posts/*.json",
     "./generate_blog.py",
     "./assets/js/**/*.js",
     "./generate_pages.py"

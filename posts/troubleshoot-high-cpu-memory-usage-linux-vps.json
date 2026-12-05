@@ -1,0 +1,45 @@
+{
+  "slug": "troubleshoot-high-cpu-memory-usage-linux-vps",
+  "title": "How to Troubleshoot High CPU and Memory Usage on Linux VPS",
+  "seo_title": "Troubleshoot High CPU & Memory on Linux VPS",
+  "description": "Diagnose and resolve high CPU and RAM spikes on your Linux VPS. Master top, htop, vmstat, iotop, and identify rogue PHP-FPM or MySQL database queries.",
+  "excerpt": "Troubleshoot high CPU and RAM usage on Linux VPS. Master htop, vmstat, and iotop diagnostics to isolate runaway PHP and MySQL processes.",
+  "category": "How-to",
+  "date": "2026-11-11",
+  "updated": "2026-11-11",
+  "image_alt": "Linux VPS system diagnostic pipeline showing top, vmstat, iotop, and MySQL processlist tracing runaway CPU and memory spikes",
+  "og": {
+    "headline": "Troubleshoot High CPU & RAM",
+    "icon": "cpu",
+    "subtitle": "Linux VPS system performance diagnostics"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux OS License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why is my Linux VPS load average so high even when CPU usage is low?",
+      "High load average with low CPU percentage indicates severe disk IO wait (wa). When database or logging processes wait on slow disk read/writes, threads queue in the kernel run-state (D-state), spiking the load average without maxing out processor cores."
+    ],
+    [
+      "How do I see which user or website is consuming the most CPU in Linux?",
+      "Run 'htop' and press F6 to sort by PERCENT_CPU or PERCENT_MEM. In cPanel servers, user processes run under the tenant's username, allowing you to instantly identify which account is responsible for the load spike."
+    ],
+    [
+      "What command reveals slow running MySQL queries in real time?",
+      "Log into MySQL via root and run 'SHOW FULL PROCESSLIST;'. Inspect queries with long 'Time' values that show 'Copying to tmp table', 'Locked', or 'Sorting result', which indicates missing database indexes."
+    ],
+    [
+      "How can I automatically prevent a single website from consuming 100% of my VPS CPU?",
+      "Deploy CloudLinux OS with Lightweight Virtual Environments (LVE). CloudLinux enforces strict per-user CPU, RAM, IO, and concurrent process limits, ensuring that one runaway script never degrades the rest of the server."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Encountering sudden CPU spikes and RAM exhaustion on a Linux VPS is one of the most stressful operational events for website owners and systems administrators. When load averages exceed available processor cores, web applications slow down, database connections drop, and HTTP 504 Gateway Timeouts emerge. This comprehensive technical guide provides a systematic, CLI-driven diagnostic pipeline to isolate and eliminate the root causes of server bottlenecks.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/troubleshoot-high-cpu-memory-usage-linux-vps-1.svg\" alt=\"Linux VPS system diagnostic pipeline showing top, vmstat, iotop, and MySQL processlist tracing runaway CPU and memory spikes\" width=\"960\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Figure 1: Four-stage diagnostic pipeline for troubleshooting high CPU and memory exhaustion on Linux servers.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Step 1: Diagnose System Load and IO Wait with vmstat</h2>\n  <p>Before assuming that raw CPU computing power is the problem, check whether your server is actually bottlenecked by disk input/output wait (<code>wa</code>). Run <code>vmstat</code> with a 1-second refresh interval:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>vmstat 1 5</code></pre>\n  <p>Analyze the two key output columns under <code>cpu</code>:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><strong><code>us</code> (User Time):</strong> High values (70%+) indicate computationally intensive tasks like unoptimized PHP loops, image processing, or crypto-mining scripts.</li>\n    <li><strong><code>wa</code> (IO Wait):</strong> High values (20%+) indicate that your CPU is sitting idle waiting for storage read/write operations to complete. This points to heavy disk swapping, unindexed database queries, or disk hardware saturation.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Step 2: Identify Process Hotspots with htop and ps</h2>\n  <p>Launch <code>htop</code> to inspect active processes and memory consumption in real time:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>htop</code></pre>\n  <p>Press <strong>P</strong> to sort by processor usage or <strong>M</strong> to sort by physical resident memory (<code>RES</code>). On multi-tenant servers running a <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a>, process ownership clearly exposes the offending tenant username:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>ps aux --sort=-%cpu | head -n 10\nps aux --sort=-%mem | head -n 10</code></pre>\n  <p>If you see dozens of spawned <code>php-fpm: pool [username]</code> processes consuming all available RAM, that specific user account is experiencing either a traffic surge or an automated brute-force attack.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Step 3: Inspect Database Slow Queries and Locks</h2>\n  <p>In web hosting environments, runaway MySQL queries are responsible for over 60% of unexpected CPU spikes. Connect to MySQL as root and inspect active execution threads:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>mysql -e \"SHOW FULL PROCESSLIST;\" | grep -v Sleep</code></pre>\n  <p>Look for queries stuck with high execution times displaying states like <code>Sending data</code>, <code>Copying to tmp table</code>, or <code>Locked</code>. Terminate an abusive thread immediately with <code>KILL [Process_ID];</code> and enable the MySQL slow query log in <code>/etc/my.cnf</code> to identify queries requiring table indexes.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Step 4: Track Disk IO Bottlenecks with iotop</h2>\n  <p>If <code>vmstat</code> revealed high IO wait, run <code>iotop</code> to identify which specific daemon or process is saturating the storage controller:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>iotop -oPa</code></pre>\n  <p>The <code>-oPa</code> flags display only processes actively performing disk IO and accumulate total read/write bytes. If you notice MySQL or Exim thrashing disk writes, check your server swap usage with <code>free -m</code>. When physical RAM is exhausted, Linux swaps memory pages to disk, causing catastrophic IO wait spikes.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Long-Term Stabilization: CloudLinux LVE &amp; Managed VPS</h2>\n  <p>Troubleshooting server spikes manually is unsustainable for growing hosting businesses. The permanent architectural solution is deploying an automated <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a>. CloudLinux Lightweight Virtual Environments (LVE) enforce strict per-user CPU and RAM caps, isolating abusive accounts so your server never crashes.</p>\n  <p>For organizations looking for enterprise infrastructure managed by 24/7 Linux sysadmins, upgrading to our <a href=\"/managed-vps\" class=\"text-blue-600 font-semibold hover:underline\">managed VPS</a> or elastic <a href=\"/unmanaged-vps\" class=\"text-blue-600 font-semibold hover:underline\">unmanaged VPS</a> instances delivers high-performance NVMe storage with zero CPU steal time.</p>\n</section>"
+}

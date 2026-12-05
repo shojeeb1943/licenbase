@@ -1,0 +1,49 @@
+{
+  "slug": "track-down-malicious-ips-report-abuse-linux-server",
+  "title": "How to Track Down Malicious IPs & Report Abuse on Linux",
+  "seo_title": "Track Down Malicious IPs & Report Abuse on Linux",
+  "description": "Track down malicious IP addresses on Linux servers and submit verified abuse reports. Step-by-step guide for auth logs, netstat, WHOIS, and AbuseIPDB.",
+  "excerpt": "Track down malicious IPs on Linux servers. Inspect auth.log, identify brute-force attacks, locate ISP abuse desks via WHOIS, and submit verified complaints.",
+  "category": "Security & Licensing",
+  "date": "2026-11-14",
+  "updated": "2026-11-14",
+  "image_alt": "Incident response diagram showing malicious IP identification from server logs and abuse desk reporting",
+  "og": {
+    "headline": "Track Down Malicious IPs",
+    "icon": "shield-check",
+    "subtitle": "Inspect logs & report server abuse"
+  },
+  "related": [
+    [
+      "imunify360-license",
+      "Imunify360 Security License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ]
+  ],
+  "faq": [
+    [
+      "Where do I find malicious IP addresses attacking my Linux server?",
+      "Check authentication logs: '/var/log/secure' (RHEL/AlmaLinux) or '/var/log/auth.log' (Ubuntu/Debian) for SSH brute force. Inspect web server access logs ('/var/log/httpd/access_log' or cPanel domlogs) for WordPress login attacks and malicious vulnerability scans."
+    ],
+    [
+      "What command reveals the top IP addresses sending traffic to my server right now?",
+      "Run 'netstat -ntu | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -n'. This prints a sorted list of connected remote IP addresses and their active connection counts."
+    ],
+    [
+      "How do I find the abuse reporting email address for an offensive IP?",
+      "Run 'whois [MALICIOUS_IP] | grep -Ei \"(abuse|org-abuse-email|e-mail)\"'. The regional internet registry (ARIN, RIPE, APNIC, AFRINIC, LACNIC) record will provide the designated network abuse NOC email."
+    ],
+    [
+      "What evidence must be included in a formal abuse report to an upstream ISP?",
+      "A valid abuse report requires: the offending IP address, exact UTC timestamps with timezone, the destination target IP/port, and raw unedited log snippet lines demonstrating the malicious behavior (e.g. repeated failed SSH attempts or SQL injection strings)."
+    ],
+    [
+      "How does Imunify360 automate malicious IP blocking and global threat intelligence?",
+      "Imunify360 features a multi-layered web application firewall and centralized cloud threat intelligence network. When an IP attacks any Imunify360 server worldwide, it is automatically graylisted or blacklisted across all protected servers instantly."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Every publicly reachable Linux server is bombarded daily by automated botnets, credential stuffers, and vulnerability scanners probing for weak passwords and unpatched software. While installing a firewall like CSF or iptables blocks immediate attacks, passive defense only solves half the problem. When a persistent, distributed threat attacks your infrastructure, tracking down the offending IP addresses and reporting them to upstream carrier abuse desks stops the attack at the source. This operational guide covers command-line threat hunting, ASN lookup, and verified abuse reporting workflows.</p>\n\n<figure class=\"my-8\">\n  <img src=\"/assets/img/blog/track-down-malicious-ips-report-abuse-linux-server-1.svg\" alt=\"Incident response diagram showing malicious IP identification from server logs, WHOIS ASN query, and verified abuse desk reporting\" width=\"960\" height=\"420\" class=\"w-full rounded-lg border border-gray-200 shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"mt-2 text-center text-sm text-gray-500\">Figure 1: Malicious IP triage workflow from log extraction to automated abuse reporting.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">1. Step 1: Extracting Offending IPs from System Logs</h2>\n  <p>Connect to your server via SSH as root and isolate high-frequency malicious attack patterns:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Identify top SSH brute-force attackers in secure logs\ngrep \"Failed password\" /var/log/secure | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head -n 15\n\n# On Ubuntu / Debian servers:\ngrep \"Failed password\" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head -n 15\n\n# Identify top web scrapers / brute-force bots in Apache access logs\nawk '{print $1}' /var/log/httpd/access_log | sort | uniq -c | sort -nr | head -n 15</code></pre>\n  <p>Any single external IP generating hundreds of failed logins or 404 scanning requests within a few minutes is an automated threat agent.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">2. Step 2: Instant Quarantine via Firewall</h2>\n  <p>Before proceeding with abuse investigation, immediately drop all traffic from the malicious IP to protect server resources:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Block permanently in CSF firewall\ncsf -d 198.51.100.45 \"Brute force attack on SSH/HTTP\"\ncsf -r\n\n# Or drop immediately via raw iptables\niptables -I INPUT -s 198.51.100.45 -j DROP</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">3. Step 3: Performing WHOIS and ASN Abuse Lookups</h2>\n  <p>To report an IP address, query the Regional Internet Registry (RIR) to locate the network owner's designated security contact:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Query WHOIS for abuse contact information\nwhois 198.51.100.45 | grep -Ei '(org-abuse-email|abuse-mailbox|e-mail|OrgName|netname)'</code></pre>\n  <p>The record reveals the Autonomous System Number (ASN) and the verified email address (e.g., <code>abuse@hostingcarrier.com</code>). You can also look up the IP address on tools like our <a href=\"/tools/whois-lookup/\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">WHOIS Lookup Tool</a> or <strong>AbuseIPDB</strong> to review historical attack telemetry reported by other sysadmins.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">4. Step 4: Submitting an Actionable Abuse Complaint</h2>\n  <p>Upstream hosting providers and network carriers discard vague complaints. Format your report with precise forensic evidence:</p>\n  <div class=\"bg-gray-100 p-4 rounded-lg border border-gray-300 text-sm text-gray-800 space-y-2 font-mono\">\n    <p><strong>To:</strong> abuse@carrier-isp.com</p>\n    <p><strong>Subject:</strong> Formal Abuse Report: SSH Brute Force Attack from 198.51.100.45</p>\n    <p>Dear Abuse Team,</p>\n    <p>We have detected repeated unauthorized dictionary attacks originating from your network IP (198.51.100.45) targeting our host (203.0.113.10) on TCP Port 22.</p>\n    <p>Target: 203.0.113.10:22<br>Timezone: UTC</p>\n    <p>Forensic Log Excerpt:<br>\n    2026-11-14T06:14:02Z host sshd[1243]: Failed password for invalid user admin from 198.51.100.45 port 45122<br>\n    2026-11-14T06:14:05Z host sshd[1245]: Failed password for invalid user root from 198.51.100.45 port 45124<br>\n    2026-11-14T06:14:08Z host sshd[1248]: Failed password for invalid user test from 198.51.100.45 port 45126</p>\n    <p>Please investigate and remediate this compromised host. Thank you.</p>\n  </div>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">5. Automating Threat Defense with Imunify360</h2>\n  <p>Manually triaging attack logs drains hours of valuable engineering time. By deploying an automated <a href=\"/imunify360-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">Imunify360 license</a> on your cPanel server, you gain real-time WAF protection, automated IP reputation filtering, and proactive malware quarantine. Combine Imunify360 with our automated <a href=\"/cpanel-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">cPanel license</a> on our <a href=\"/managed-vps\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">managed VPS</a> systems to keep your servers protected 24/7/365.</p>\n</section>"
+}

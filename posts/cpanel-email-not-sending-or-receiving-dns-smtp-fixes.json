@@ -1,0 +1,49 @@
+{
+  "slug": "cpanel-email-not-sending-or-receiving-dns-smtp-fixes",
+  "title": "cPanel Email Not Sending or Receiving? DNS, SMTP & Mail Fixes",
+  "seo_title": "cPanel Email Not Sending: DNS & SMTP Fixes",
+  "description": "Diagnose and resolve cPanel email deliverability issues: SPF, DKIM, DMARC, PTR reverse DNS, Exim queue stuck messages, and port 25 blocking.",
+  "excerpt": "Troubleshoot cPanel and Exim mail deliverability with proper SPF/DKIM records, reverse DNS lookup, and SMTP queue flush commands.",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "cPanel email deliverability pipeline SPF DKIM DMARC and Exim queue troubleshooting",
+  "og": {
+    "headline": "cPanel Email Deliverability",
+    "icon": "shield-check",
+    "subtitle": "DNS, SMTP & Mail Server Fixes"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 License"
+    ],
+    [
+      "deals",
+      "License Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "Why are my cPanel outgoing emails landing in Gmail's spam folder?",
+      "Major email providers (Google, Yahoo, Microsoft) enforce strict authentication requirements. If your domain lacks valid SPF, DKIM, and DMARC records, or if your server IP lacks a matching Reverse DNS (PTR) record, receiving servers will flag messages as suspicious or drop them completely."
+    ],
+    [
+      "How do I check if my VPS hosting provider is blocking outbound port 25?",
+      "Many cloud providers (DigitalOcean, AWS EC2, Linode) block outbound SMTP port 25 by default to prevent spam botnets. You can test connectivity from your server terminal using `telnet smtp.gmail.com 25` or `nc -zv smtp.gmail.com 25`. If the connection times out, request an unblock from your host."
+    ],
+    [
+      "What is the command to force Exim to deliver stuck email messages?",
+      "To flush the entire Exim mail queue and force immediate delivery attempts for frozen or deferred messages, run `exim -qff` via root SSH terminal."
+    ],
+    [
+      "Where are cPanel mail delivery logs stored on the server?",
+      "All inbound and outbound mail transactions, bounce messages, and authentication failures are recorded in `/var/log/exim_mainlog`. You can inspect live mail flow using `tail -f /var/log/exim_mainlog`."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Reliable email communication is fundamental to modern business operations. When a client reports that transactional receipts are not delivering, customer inquiries are missing, or messages sent from cPanel webmail are bouncing back with cryptic SMTP errors, resolving the issue quickly is critical. In modern hosting environments, email failures rarely stem from broken software; rather, they are caused by missing DNS authentication records, ISP port blocks, or mail queue congestion. In this guide, we break down the end-to-end cPanel email delivery pipeline, covering SPF, DKIM, DMARC, Reverse DNS (PTR), and Exim terminal troubleshooting.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Configure Mandatory DNS Authentication: SPF, DKIM &amp; DMARC</h2>\n  <p>In 2024, Google and Yahoo introduced strict authentication standards for all bulk and transactional senders. Sending mail without cryptographic signatures and verified sender records guarantees high spam placement or outright delivery rejection:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>SPF (Sender Policy Framework):</strong> A DNS TXT record specifying which server IP addresses are authorized to send mail on behalf of your domain. A standard cPanel SPF record looks like:\n      <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code>v=spf1 +a +mx +ip4:203.0.113.10 ~all</code></pre>\n    </li>\n    <li><strong>DKIM (DomainKeys Identified Mail):</strong> Uses a 2048-bit cryptographic key pair. The server signs outgoing message headers, and receiving servers verify the signature against your public DNS key located at <code>default._domainkey.yourdomain.com</code>.</li>\n    <li><strong>DMARC (Domain-based Message Authentication):</strong> Establishes a policy telling mailbox providers how to handle emails that fail SPF or DKIM checks. A baseline DMARC record published at <code>_dmarc.yourdomain.com</code>:\n      <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code>v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc-reports@yourdomain.com</code></pre>\n    </li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/cpanel-email-not-sending-or-receiving-dns-smtp-fixes-1.svg\" alt=\"cPanel email deliverability authentication pipeline SPF DKIM DMARC and Exim\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Complete pipeline from DNS records to reverse PTR verification and Exim queue processing.</figcaption>\n</figure>\n  <p>Inside cPanel, navigate to <strong>Email Deliverability</strong> to review your status. Click <em>Manage</em> next to any domain to let cPanel generate and install verified SPF and DKIM records automatically.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Set Up Reverse DNS (PTR Record) with Your VPS Host</h2>\n  <p>Forward DNS points your domain name to an IP address (e.g., <code>mail.yourdomain.com -&gt; 203.0.113.10</code>). Reverse DNS (rDNS) does the exact opposite: when a receiving mail server receives a connection from <code>203.0.113.10</code>, it queries the IP to verify that it resolves back to <code>mail.yourdomain.com</code>.</p>\n  <p>If your VPS IP address lacks a matching PTR record, recipient servers will categorize your server as an unverified residential node or compromised botnet. Note that PTR records <strong>cannot be set inside cPanel</strong>; they must be configured in your VPS cloud provider's networking console (e.g., OVH, Hetzner, Vultr, DigitalOcean).</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Verify Outbound Port 25 Connectivity</h2>\n  <p>To combat automated spam generation from newly created cloud servers, most cloud infrastructure providers block outgoing traffic on TCP port 25 by default. When port 25 is blocked, your mail server can receive incoming emails (over port 25), but cannot connect to external destination mail exchangers.</p>\n  <p>Test outbound port 25 connectivity via SSH terminal:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Test connection to Google SMTP servers over port 25\nnc -zv -w 5 smtp.gmail.com 25\n\n# Expected successful output:\n# Connection to smtp.gmail.com 25 port [tcp/smtp] succeeded!</code></pre>\n  <p>If the command hangs or times out, outbound port 25 is blocked by your datacenter. Open a support ticket with your VPS hosting provider to request port 25 unblocking, or configure an external SMTP relay like SendGrid, Mailgun, or Amazon SES in WHM under <em>Exim Configuration Manager &gt; Smart Host</em>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Inspect the Exim Mail Queue and Flush Stuck Messages</h2>\n  <p>cPanel uses <strong>Exim</strong> as its default Mail Transfer Agent (MTA). When message delivery encounters temporary errors (such as remote rate limiting or greylisting), Exim queues the message for automated retry.</p>\n  <p>Use these terminal commands to inspect and manage the Exim queue:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># View current number of messages waiting in the queue\nexim -bpc\n\n# List messages currently in the queue with status details\nexim -bp\n\n# Force immediate delivery attempt for all queued messages\nexim -qff\n\n# Remove all frozen messages from the queue\nexipick -z -i | xargs exim -Mrm\n\n# Monitor real-time mail server log transactions\ntail -f /var/log/exim_mainlog</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Safeguard Your Server's IP Reputation with Imunify360</h2>\n  <p>A compromised WordPress website with a spam script running in the background can blacklist your server's public IP address across major RBL lists (Spamhaus, Barracuda, SORBS) within hours. Once blacklisted, all hosted client domains suffer delivery failures.</p>\n  <p>Pairing your <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> with an <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360 license</a> gives you automated, real-time protection against outbound spam. Imunify360 intercepts rogue PHP mail scripts, quarantines compromised files, and alerts administrators before IP reputation is damaged.</p>\n  <p>Take advantage of LicenBase wholesale pricing to secure your control panel and security software at rates starting from $4/month, ensuring maximum email deliverability and uninterrupted server performance.</p>\n</section>\n"
+}

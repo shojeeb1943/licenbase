@@ -1,0 +1,53 @@
+{
+  "slug": "hsts-header-generator-ssl-preload-guide",
+  "title": "HSTS Header Generator: How to Enforce HTTPS & Preload Submission",
+  "seo_title": "HSTS Header Generator: Enforce HTTPS & Preload",
+  "description": "Master HSTS header generation in 2026. Enforce strict HTTPS, configure max-age and includeSubDomains, and test our free HSTS generator tools.",
+  "excerpt": "Learn how to generate HSTS headers: prevent SSL-stripping attacks, qualify for Google HSTS preload list submission, and use our free HSTS generator.",
+  "category": "Guide",
+  "date": "2026-10-17",
+  "updated": "2026-10-17",
+  "image_alt": "HSTS HTTP response header workflow, SSL-stripping defense and browser preload list diagram",
+  "og": {
+    "headline": "HSTS Header Generator",
+    "icon": "lock",
+    "subtitle": "Enforce HTTPS & Preload Submission"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 License"
+    ]
+  ],
+  "faq": [
+    [
+      "What is the HTTP Strict Transport Security (HSTS) header?",
+      "HTTP Strict Transport Security (HSTS) is an HTTP response header that instructs web browsers that the site must ONLY be accessed over encrypted HTTPS connections, permanently ignoring any HTTP requests and converting them locally before transmission."
+    ],
+    [
+      "What attack does HSTS eliminate that normal 301 redirects do not?",
+      "Standard 301 redirects still transmit the visitor's initial HTTP request unencrypted over the network, leaving them vulnerable to SSL-stripping man-in-the-middle attacks (e.g., using tools like sslstrip). HSTS forces the browser to upgrade the connection internally before any packets leave the device."
+    ],
+    [
+      "What are the strict requirements to submit a domain to the Chrome HSTS Preload list?",
+      "To qualify for global browser preload list inclusion: 1) You must have a valid SSL certificate, 2) Redirect all HTTP traffic to HTTPS, 3) Serve HSTS on base domain, 4) Set max-age to at least 31536000 (1 year), 5) Include includeSubDomains, and 6) Include the preload flag."
+    ],
+    [
+      "Where can I generate and validate HSTS headers online for free?",
+      "Use our free interactive <a href=\"/tools/hsts-header-generator/\" class=\"text-blue-600 font-semibold hover:underline\">HSTS Header Generator</a> and audit comprehensive policy protections using our <a href=\"/tools/security-headers/\" class=\"text-blue-600 font-semibold hover:underline\">Security Headers Generator</a>."
+    ],
+    [
+      "What happens if a subdomain does not have an SSL certificate when includeSubDomains is enabled?",
+      "If includeSubDomains is active, browsers will refuse to load any subdomain lacking a valid SSL certificate, displaying an unbypassable security error to visitors. Ensure all subdomains possess valid SSL certificates before enabling this flag."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Many website owners and systems administrators assume that simply installing an SSL certificate and setting up a <code>301 Moved Permanently</code> redirect from HTTP to HTTPS guarantees complete transport layer security. Unfortunately, this common assumption overlooks a fundamental network vulnerability known as <strong>SSL-stripping</strong>. During a visitor's initial visit, before any redirect occurs, their browser transmits an unencrypted plaintext HTTP request over the network. On public Wi-Fi networks or compromised gateways, attackers can intercept this request and transparently downgrade the connection. <strong>HTTP Strict Transport Security (HSTS)</strong> closes this vulnerability permanently. In this transport hardening guide, we explain <strong>how HSTS works, how to qualify for global browser preload list inclusion, and how to configure HSTS using our free generator tool</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Anatomy of the HSTS Header Directives</h2>\n  <p>The <code>Strict-Transport-Security</code> response header utilizes three core directive components:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong><code>max-age=&lt;seconds&gt;</code>:</strong> The duration in seconds that the browser must remember to enforce HTTPS. For production preload eligibility, this must be at least one year (<code>31536000</code> seconds).</li>\n    <li><strong><code>includeSubDomains</code>:</strong> Applies the HTTPS enforcement rule recursively to all present and future subdomains (e.g., <code>api.example.com</code>, <code>mail.example.com</code>).</li>\n    <li><strong><code>preload</code>:</strong> Explicitly signals your consent for Google, Mozilla, Apple, and Microsoft to hardcode your domain into their global browser source code preloaded HTTPS lists.</li>\n  </ul>\n  <p>Generate tested, production-ready directives using our free online <a href=\"/tools/hsts-header-generator/\" class=\"text-blue-600 font-semibold hover:underline\">HSTS Header Generator</a> and audit your full HTTP response headers with the <a href=\"/tools/security-headers/\" class=\"text-blue-600 font-semibold hover:underline\">Security Headers Generator</a>.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/hsts-header-generator-ssl-preload-guide-1.svg\" alt=\"HSTS HTTP response header workflow, SSL-stripping defense and browser preload list diagram\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Enforcing end-to-end browser HTTPS negotiation and submitting to HSTS preload list.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. How to Implement HSTS in Apache, LiteSpeed, and Nginx</h2>\n  <p>To deploy HSTS across your web server, add the following configuration lines:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code># In Apache / LiteSpeed (.htaccess or VirtualHost)\n&lt;IfModule mod_headers.c&gt;\n  Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\"\n&lt;/IfModule&gt;\n\n# In Nginx (server block)\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\" always;</code></pre>\n  <p>Before enabling <code>includeSubDomains</code>, ensure all subdomains have valid, active certificates. Verify certificate validity across subdomains with our <a href=\"/blog/ssl-certificate-checker-chain-expiration-guide\" class=\"text-blue-600 font-semibold hover:underline\">SSL Certificate Chain Checker Guide</a>, and enforce application-level isolation using our <a href=\"/blog/csp-generator-content-security-policy-guide\" class=\"text-blue-600 font-semibold hover:underline\">CSP Generator &amp; Content Security Guide</a>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Submitting to the Global Browser Preload List</h2>\n  <p>Once your header is active and verified, navigate to <code>hstspreload.org</code> and submit your domain. Once accepted, major web browsers will automatically bake your domain into their compiled binaries. Even on a brand-new device connecting for the first time, the browser will refuse to transmit unencrypted HTTP requests, delivering zero-latency HTTPS connections.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Deploying Hardened Web Infrastructure with LicenBase</h2>\n  <p>Deliver enterprise-grade encryption and web performance with wholesale software licensing from LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Accelerate modern TLS 1.3 encryption with an authentic <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a> for just $5.00/mo.</li>\n    <li>Manage AutoSSL certificate renewals automatically via an official <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a>.</li>\n    <li>Protect server ports from brute force attacks with <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360</a>.</li>\n    <li>Learn how to generate virtual host configs in our <a href=\"/blog/apache-virtualhost-nginx-server-block-generator-guide\" class=\"text-blue-600 font-semibold hover:underline\">VirtualHost &amp; Nginx Generator Guide</a>.</li>\n  </ul>\n  <p>Discover our discounted <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages</a>, read our company background <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or connect with our support specialists on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "fix-php-fpm-crashes-502-bad-gateway-cpanel",
+  "title": "How to Fix PHP-FPM Crashes and 502 Bad Gateway in cPanel",
+  "seo_title": "Fix PHP-FPM Crashes & 502 Bad Gateway in cPanel",
+  "description": "Fix PHP-FPM service crashes and 502 Bad Gateway errors in cPanel & WHM. Step-by-step pool configuration for pm.max_children, memory limits, and sockets.",
+  "excerpt": "Resolve PHP-FPM crashes and 502 Bad Gateway in cPanel. Tune pm.max_children, pool socket paths, and memory limits to stop service drops.",
+  "category": "How-to",
+  "date": "2026-11-11",
+  "updated": "2026-11-11",
+  "image_alt": "Architecture diagram of Apache reverse proxy encountering 502 Bad Gateway due to exhausted PHP-FPM pool worker connections",
+  "og": {
+    "headline": "Fix PHP-FPM 502 Errors",
+    "icon": "zap",
+    "subtitle": "Stop service crashes in cPanel & WHM"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed Web Server"
+    ]
+  ],
+  "faq": [
+    [
+      "What does HTTP 502 Bad Gateway mean on a cPanel server?",
+      "A 502 Bad Gateway error indicates that Apache (the front-end reverse proxy) attempted to forward a dynamic request to the PHP-FPM service, but the PHP-FPM daemon was either stopped, crashed, unresponsive, or running out of worker threads."
+    ],
+    [
+      "Why do PHP-FPM pools crash under sudden traffic spikes?",
+      "The most common cause is reaching the 'pm.max_children' threshold. When all worker children are busy processing long requests, new incoming connections queue up and eventually time out, causing Apache to return a 502 error."
+    ],
+    [
+      "How do I restart the PHP-FPM service in cPanel via SSH command line?",
+      "Run '/scripts/restartsrv_apache_php_fpm' to restart all active PHP-FPM version daemons simultaneously, or restart Apache using '/scripts/restartsrv_httpd'."
+    ],
+    [
+      "How do I calculate the optimal pm.max_children for my cPanel VPS?",
+      "Determine the total RAM allocated to PHP-FPM (e.g., 70% of available server RAM) and divide it by the average memory consumed by one PHP process (typically 40MB to 70MB for WordPress). For 4GB dedicated RAM, (4096 / 60) gives ~68 max_children."
+    ],
+    [
+      "How does the PHP-FPM slow log help identify crashing scripts?",
+      "Enabling 'request_slowlog_timeout = 5s' records full PHP stack traces for any request executing longer than 5 seconds into a dedicated slow.log file. This pinpoints exact slow database queries, hung external API calls, or looping plugins."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Encountering an unexpected '502 Bad Gateway' error across hosted websites is one of the most frustrating experiences for server administrators running cPanel &amp; WHM. In a modern cPanel architecture, Apache delegates dynamic PHP request processing to PHP-FPM via Unix domain sockets. When worker pools exhaust their connection limits, crash due to memory leaks, or hang on slow queries, Apache drops the connection and returns HTTP 502. This technical guide explains how to diagnose, recover, and permanently tune PHP-FPM pools to eliminate crashes.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/fix-php-fpm-crashes-502-bad-gateway-cpanel-1.svg\" alt=\"Architecture diagram of Apache reverse proxy encountering 502 Bad Gateway due to exhausted PHP-FPM pool worker connections\" width=\"960\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Figure 1: Anatomy of a 502 Bad Gateway error showing Apache proxy failure communicating with backend PHP-FPM worker pools.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. How cPanel Implements PHP-FPM and Unix Domain Sockets</h2>\n  <p>In cPanel &amp; WHM, PHP-FPM operates as an independent systemd service (e.g., <code>ea-php81-php-fpm</code>, <code>ea-php82-php-fpm</code>). Apache communicates with each domain's pool through dedicated Unix domain sockets located in <code>/opt/cpanel/ea-phpXX/root/usr/var/run/php-fpm/</code>.</p>\n  <p>When a visitor requests a page, Apache proxies the connection through the domain's <code>.sock</code> file. If the socket is missing, unreadable, or all worker children are saturated, Apache times out and returns <code>502 Bad Gateway</code> or <code>503 Service Unavailable</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Step 1: Diagnose PHP-FPM Crash Logs via CLI</h2>\n  <p>To pinpoint the exact failure reason, inspect the master PHP-FPM error log for your active PHP version:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>tail -n 50 /opt/cpanel/ea-php82/root/usr/var/log/php-fpm/error.log</code></pre>\n  <p>Look for warning signatures such as:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><code>WARNING: [pool domain.com] server reached pm.max_children setting (5), consider raising it</code> — Indicates worker starvation during traffic surges.</li>\n    <li><code>WARNING: [pool domain.com] child 12345 exited on signal 9 (SIGKILL)</code> — Indicates the Linux kernel Out-Of-Memory (OOM) killer forcibly terminated a worker that exceeded memory limits.</li>\n    <li><code>ERROR: failed to post fastcgi_finish_request()</code> — Points to socket disconnections or premature Apache client aborts.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Step 2: Emergency Service Recovery Commands</h2>\n  <p>If PHP-FPM has crashed and left websites offline, execute an immediate graceful service restart via SSH as root:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>/scripts/restartsrv_apache_php_fpm\n/scripts/restartsrv_httpd</code></pre>\n  <p>If an orphaned <code>.sock</code> file is preventing the daemon from binding, regenerate the pool configuration files cleanly:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>/usr/local/cpanel/scripts/php_fpm_config --rebuild\n/scripts/restartsrv_apache_php_fpm</code></pre>\n  <p>Ensure your underlying <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> is active and verified, as licensing state changes can restrict automated configuration scripts.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Step 3: Enable the PHP-FPM Slow Log for Diagnostics</h2>\n  <p>To identify the specific PHP scripts causing worker threads to hang until the pool is exhausted, configure the PHP-FPM slow log. In your pool configuration, enable:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>request_slowlog_timeout = 5s\nslowlog = /var/log/php-fpm/slow.log</code></pre>\n  <p>Whenever a script takes longer than 5 seconds to respond, PHP-FPM automatically dumps the call stack and file line numbers into <code>slow.log</code>, showing you which WordPress plugin or unindexed SQL query is starving the pool.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Step 4: Optimal Pool Tuning in WHM MultiPHP Manager</h2>\n  <p>To stop 502 errors permanently, tune your domain's PHP-FPM pool parameters inside WHM:</p>\n  <ol class=\"list-decimal pl-6 space-y-2 text-gray-700\">\n    <li>Navigate to <strong>WHM &gt; MultiPHP Manager &gt; User Domain Settings</strong>.</li>\n    <li>Click <strong>Edit PHP-FPM</strong> next to the affected domain.</li>\n    <li>Adjust the process manager configuration:\n      <ul class=\"list-disc pl-6 mt-1 space-y-1\">\n        <li><strong><code>pm</code>:</strong> Switch from <code>static</code> to <code>ondemand</code> (for low-traffic sites to save RAM) or <code>dynamic</code> (for high-traffic WooCommerce sites).</li>\n        <li><strong><code>pm.max_children</code>:</strong> Increase from default 5 to 20 or 40 depending on available RAM. Formula: <code>(Available RAM in MB) / 60MB</code>.</li>\n        <li><strong><code>pm.max_requests</code>:</strong> Set to <code>500</code>. This recycles worker processes after handling 500 requests, completely eliminating gradual PHP memory leaks.</li>\n        <li><strong><code>pm.process_idle_timeout</code>:</strong> Set to <code>10s</code> to release dormant workers quickly.</li>\n      </ul>\n    </li>\n  </ol>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. The High-Concurrency Alternative: LiteSpeed Web Server</h2>\n  <p>While PHP-FPM can be tuned, its process-bound architecture requires substantial memory allocations under sudden traffic spikes. Deploying an accelerated <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a> replaces Apache and PHP-FPM with the high-performance LiteSpeed Server API (LSAPI).</p>\n  <p>LSAPI operates up to 5x faster than PHP-FPM with significantly lower memory usage and zero 502 socket drops. For hosting environments managing multiple client websites, pairing LiteSpeed with a <a href=\"/managed-vps\" class=\"text-blue-600 font-semibold hover:underline\">managed VPS</a> provides the ultimate high-availability web stack.</p>\n</section>"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "how-to-fix-dns-propagation-email-delivery-mxtoolbox",
+  "title": "How to Fix DNS Propagation and Email Issues Using MXToolbox",
+  "seo_title": "Fix DNS & Email Issues with MXToolbox",
+  "description": "Use MXToolbox diagnostics to identify DNS propagation delays, MX record errors, blacklist inclusions, and SMTP delivery blocks on your Linux VPS.",
+  "excerpt": "Diagnose email delivery failures and DNS propagation lags step-by-step using MXToolbox health checks and blacklist monitors.",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "MXToolbox DNS propagation diagnostics and email deliverability health checks",
+  "og": {
+    "headline": "Fix DNS & Email Issues",
+    "icon": "shield-check",
+    "subtitle": "Diagnostic Guide Using MXToolbox"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 License"
+    ],
+    [
+      "deals",
+      "License Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "What is MXToolbox and why is it used for email troubleshooting?",
+      "MXToolbox is a premier suite of free online network diagnostic tools that tests DNS records, MX routing, SMTP server handshake protocols, SPF/DKIM/DMARC syntax compliance, and checks server IP addresses across over 100 global email blacklists (RBLs)."
+    ],
+    [
+      "How long does DNS propagation typically take for MX records?",
+      "Standard DNS propagation takes anywhere from 15 minutes to 24-48 hours depending on the Time-To-Live (TTL) values configured in your previous DNS zone file. Using MXToolbox allows you to query multiple geographic nameservers to track propagation progress in real time."
+    ],
+    [
+      "What does an 'SMTP Reverse DNS (PTR) does not match banner' warning mean?",
+      "This error indicates that the reverse DNS (PTR) record configured for your server's sending IP does not resolve back to the Fully Qualified Domain Name (FQDN) presented by your mail server during the SMTP HELO/EHLO handshake."
+    ],
+    [
+      "How do I fix a domain that fails the MXToolbox SPF Check?",
+      "Ensure you have a single valid TXT record for SPF in your DNS zone file. If multiple SPF records exist, receiving mail servers will automatically fail the check. Combine all authorized IP addresses into one unified `v=spf1 ... ~all` string."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Diagnosing email delivery failures and DNS routing problems can feel like searching for a needle in a haystack. When clients report that outbound emails are bouncing, inbound messages are failing to arrive, or new domain migrations seem stalled, administrators need objective, external diagnostic tools to verify what the rest of the global internet sees. <strong>MXToolbox</strong> is the industry's most trusted diagnostics platform for testing mail exchangers, validating cryptographic DNS records, and checking IP blacklist reputations. This practical tutorial explains how to leverage MXToolbox's suite of testing tools to resolve email delivery and DNS propagation issues on your Linux VPS.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Performing an MX Lookup and Validating Priorities</h2>\n  <p>The foundation of all email routing is the <strong>MX (Mail Exchanger)</strong> record. When someone sends an email to <code>user@yourdomain.com</code>, the sender's mail server queries DNS specifically for your domain's MX records to determine which host handles incoming messages.</p>\n  <p>To audit your MX records in MXToolbox:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Navigate to <code>mxtoolbox.com</code> and enter your root domain into the search bar.</li>\n    <li>Click <strong>MX Lookup</strong>.</li>\n    <li>Verify that the primary hostname (e.g., <code>mail.yourdomain.com</code>) matches your VPS server's fully qualified domain name.</li>\n    <li>Ensure the priority is correctly configured (e.g., Priority <code>0</code> or <code>10</code>). If you run a backup mail exchanger, ensure the secondary server has a higher priority number (e.g., <code>20</code>).</li>\n  </ol>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/how-to-fix-dns-propagation-email-delivery-mxtoolbox-1.svg\" alt=\"MXToolbox DNS and email deliverability diagnostic verification flow\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Inspection workflow for MX records, SPF/DKIM authentication, and global IP blacklist status.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Testing the SMTP Server Handshake Protocol</h2>\n  <p>Even if DNS points to the correct IP address, the underlying mail server software (such as Exim or Postfix) must respond properly to incoming connections. Inside MXToolbox, click <strong>Test Email Server</strong> next to your primary MX host.</p>\n  <p>MXToolbox performs an active SMTP handshake test, checking:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>SMTP Connect Time:</strong> Confirms port 25 is open and reachable. A timeout indicates a local firewall or VPS provider block.</li>\n    <li><strong>SMTP Banner Check:</strong> Verifies the greeting banner matches your reverse DNS hostname.</li>\n    <li><strong>Open Relay Test:</strong> Confirms unauthorized third parties cannot use your server to relay spam messages to external addresses.</li>\n    <li><strong>STARTTLS Support:</strong> Ensures transport-layer encryption is offered to protect messages in transit.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Running the Comprehensive SPF &amp; DKIM Record Check</h2>\n  <p>Authentication failures account for over 80% of spam folder placement issues. Use MXToolbox's dedicated authentication validators:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>SPF Record Lookup:</strong> Enter <code>spf:yourdomain.com</code>. MXToolbox verifies your syntax, checks whether you have accidentally created duplicate SPF records (a critical violation that invalidates both), and ensures total DNS lookups do not exceed the RFC maximum of 10.</li>\n    <li><strong>DKIM Lookup:</strong> Enter <code>dkim:yourdomain.com:selector</code> (in cPanel, the default selector is usually <code>default</code>). MXToolbox verifies that the public RSA key is properly formatted and published in DNS.</li>\n    <li><strong>DMARC Check:</strong> Enter <code>dmarc:yourdomain.com</code>. Confirms that your domain has an active DMARC policy configured with proper report delivery targets.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Blacklist Monitoring (RBL Audit)</h2>\n  <p>If your DNS records and SMTP settings are completely clean but outgoing emails still bounce or trigger spam filters, your server's public IP address may have landed on a Real-time Blackhole List (RBL).</p>\n  <p>In MXToolbox, select <strong>Blacklists</strong> from the top navigation and enter your server's IPv4 address. The tool automatically checks your IP against over 100 major blacklist databases, including:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Spamhaus (ZEN / SBL / XBL)</li>\n    <li>Barracuda Reputation Network</li>\n    <li>SORBS (Spam and Open Relay Blocking System)</li>\n    <li>SpamCop</li>\n  </ul>\n  <p>If your IP is listed, MXToolbox provides direct links to the relevant delisting portal. Before requesting removal, always inspect your mail server logs to identify and terminate any compromised accounts sending spam.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Tracking DNS Propagation Delays Across Geographic Regions</h2>\n  <p>When you update nameservers or point an MX record to a new server IP, internet service providers cache records according to the previous TTL (Time To Live). MXToolbox provides multi-geographic lookup tools to verify whether caches in North America, Europe, Asia, and Latin America have refreshed.</p>\n  <p>If you plan a server migration, reduce your zone TTL to 300 seconds (5 minutes) at least 24 hours in advance. Once propagation is verified globally in MXToolbox, you can safely decommission the old server.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Safeguard Your Server Infrastructure with LicenBase</h2>\n  <p>Maintaining a clean mail reputation requires pairing proper DNS records with automated security monitoring. Deploying an <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360 license</a> alongside your <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> provides automated outbound spam blocking, preventing compromised customer scripts from ever landing your server IP on blacklists.</p>\n  <p>LicenBase provides genuine wholesale automated IP licenses starting at just $4/month. Explore our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">license bundles</a> to build a fully authenticated, secure email hosting environment for your clients.</p>\n</section>\n"
+}

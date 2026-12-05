@@ -1,0 +1,53 @@
+{
+  "slug": "linux-vps-disk-full-find-large-files-clear-logs",
+  "title": "Linux VPS Disk Full? Find Large Files, Clear Logs & Recover Space",
+  "seo_title": "Linux VPS Disk Full: Find Files & Clear Space",
+  "description": "Identify huge files, clean journal logs, remove abandoned backups, and safely reclaim gigabytes of disk space on a full Linux VPS server.",
+  "excerpt": "Step-by-step guide using du, ncdu, journalctl, and logrotate to pinpoint disk hogs and recover storage on production Linux VPS machines.",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "Linux VPS disk full troubleshooting commands finding large files and clearing logs",
+  "og": {
+    "headline": "Linux VPS Disk Full",
+    "icon": "database",
+    "subtitle": "Find Files, Clear Logs & Recover Space"
+  },
+  "related": [
+    [
+      "jetbackup-license",
+      "JetBackup License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "virtualizor-license",
+      "Virtualizor License"
+    ],
+    [
+      "deals",
+      "License Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "What command shows which directories are consuming the most disk space on Linux?",
+      "The fastest command to scan storage usage is `du -ahx / | sort -rh | head -n 20`. Alternatively, install the interactive `ncdu` tool (`dnf install ncdu` or `apt install ncdu`), which provides a browsable visual directory tree showing exact file sizes."
+    ],
+    [
+      "How do I safely clear systemd journal logs to reclaim disk space?",
+      "Run `journalctl --vacuum-time=3d` to keep only the last three days of system logs, or `journalctl --vacuum-size=500M` to cap the total journal size. This safely purges old binary logs without breaking active logging daemons."
+    ],
+    [
+      "Why does 'df -h' show 100% disk usage even after I deleted large files?",
+      "When a running process (like Apache, Nginx, or MySQL) keeps a deleted file open, Linux removes the file name from directory listings but preserves the disk blocks until the process releases the file handle. Run `lsof +L1` to find open deleted files, and restart the responsible service to reclaim the space."
+    ],
+    [
+      "Where should server backups be stored to prevent disk space exhaustion?",
+      "Backups should never be stored long-term on the primary server partition. Use a remote object storage solution like Amazon S3 or Backblaze B2 managed through a JetBackup license to offload backup archives automatically."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Running out of disk space on a Linux VPS is one of the most common causes of sudden server outages. When your root partition hits 100% capacity (\"No space left on device\"), critical system services begin failing immediately. MySQL and MariaDB databases crash because they can no longer write transaction journals, cPanel and SSH session logins fail, cron tasks abort, and web servers begin returning 500 Internal Server Errors. Fortunately, recovering gigabytes of wasted storage is straightforward once you know where bloated logs, unpruned package caches, and orphaned backup archives hide. This guide provides exact terminal commands to diagnose disk hogs and restore healthy storage margins.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Check Overall Disk Usage and Inode Capacity</h2>\n  <p>Connect to your VPS via SSH as the root user and inspect disk consumption across all mounted filesystems:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># View human-readable disk space across partitions\ndf -h\n\n# Check inode utilization (file count limits)\ndf -i</code></pre>\n  <p>Pay close attention to the <code>df -i</code> output. In some scenarios, a server may show 30 GB of free storage but still report \"No space left on device\" because all available <strong>inodes</strong> have been consumed by millions of tiny email messages, session files in <code>/tmp</code>, or cached thumbnails.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/linux-vps-disk-full-find-large-files-clear-logs-1.svg\" alt=\"Linux VPS disk cleanup and storage recovery command workflow\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Diagnostic steps to locate large files, vacuum systemd journal logs, and clear package manager caches.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Locate the Largest Files and Directories on the Server</h2>\n  <p>To pinpoint exactly which folders are consuming storage, use <code>du</code> (Disk Usage) or the interactive <code>ncdu</code> utility:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Find the top 15 largest directories on the root filesystem\ndu -ahx / 2&gt;/dev/null | sort -rh | head -n 15\n\n# Search specifically for files larger than 500 Megabytes\nfind / -type f -size +500M -exec ls -lh {} \\; 2&gt;/dev/null</code></pre>\n  <p>Alternatively, install <code>ncdu</code> for an interactive, navigable terminal interface:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># On RHEL / AlmaLinux / Rocky Linux\ndnf install epel-release -y && dnf install ncdu -y\n\n# Launch ncdu on root directory\nncdu / -x</code></pre>\n  <p>The <code>-x</code> flag ensures <code>ncdu</code> stays on the current filesystem, preventing it from scanning virtual directories like <code>/proc</code> and <code>/sys</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Clean Up Bloated Systemd Journal and Application Logs</h2>\n  <p>Over months of uptime, system logs can silently accumulate into dozens of gigabytes in <code>/var/log</code>. Safely clean them up without breaking running daemons:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Check how much space systemd journals are using\njournalctl --disk-usage\n\n# Retain only the last 3 days of journal entries\njournalctl --vacuum-time=3d\n\n# Or cap total journal size to 500 MB\njournalctl --vacuum-size=500M\n\n# Safely truncate large un-rotated text logs (do not 'rm', use truncate!)\n&gt; /var/log/messages\n&gt; /var/log/maillog</code></pre>\n  <p>Always truncate active log files using the <code>&gt; /path/to/log</code> operator rather than deleting them with <code>rm</code>. If you delete an open log file, the running process continues writing to the unlinked file handle, and the disk space will not be freed until the process is restarted.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Clear Package Manager Caches and Temporary Files</h2>\n  <p>Operating system package managers retain cached RPM and Debian packages following system upgrades. Clear them to reclaim instant storage:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># On AlmaLinux / Rocky Linux / CentOS\ndnf clean all\nrm -rf /var/cache/dnf\n\n# On Ubuntu / Debian\napt-get clean\napt-get autoremove -y\n\n# Purge old abandoned session files from /tmp\nfind /tmp -type f -atime +7 -delete</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Reclaiming Space from Deleted Files Held by Open Processes</h2>\n  <p>A frequent puzzle on Linux servers is deleting a massive 15 GB database backup file, only for <code>df -h</code> to continue reporting 100% disk usage. When an active process (such as a database daemon or log rotator) maintains an open file descriptor, Linux marks the file as unlinked but does not release the underlying disk blocks.</p>\n  <p>Find and fix open unlinked files via terminal:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># List open deleted files\nlsof +L1\n\n# Restart the specific daemon identified in the output\nsystemctl restart httpd</code></pre>\n  <p>Once the daemon restarts and releases the file descriptor, the kernel immediately frees the storage allocation.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Offload Local Backups to Remote Cloud Storage</h2>\n  <p>The single most common cause of catastrophic disk exhaustion on shared hosting servers is generating full cPanel backups directly onto the primary partition. A 40 GB server attempting to create a 25 GB cPanel backup archive will inevitably run out of space mid-compression.</p>\n  <p>The permanent architectural solution is offloading backups to dedicated remote storage using a <a href=\"/jetbackup-license\" class=\"text-blue-600 font-semibold hover:underline\">JetBackup license</a>. JetBackup performs point-in-time, incremental block-level backups directly to offsite Amazon S3, Wasabi, or Google Cloud buckets, completely bypassing local server storage.</p>\n  <p>Pair JetBackup with an authentic <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> or <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor license</a> from LicenBase to maintain healthy disk margins and complete disaster recovery readiness at wholesale rates starting from $1.50/month.</p>\n</section>\n"
+}

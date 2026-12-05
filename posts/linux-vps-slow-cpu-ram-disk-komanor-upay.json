@@ -1,0 +1,53 @@
+{
+  "slug": "linux-vps-slow-cpu-ram-disk-komanor-upay",
+  "title": "Linux VPS Server Slow? CPU, RAM ও Disk কমানোর ১০টি উপায়",
+  "seo_title": "Linux VPS Slow? CPU, RAM কমানোর উপায়",
+  "description": "আপনার Linux VPS সার্ভার ধীরগতির হয়ে গেছে? CPU, RAM ও ডিস্ক স্পেস ব্যবহার কমিয়ে সার্ভারকে সুপারফাস্ট করার ১০টি প্রমাণিত ট্রিকস জেনে নিন।",
+  "excerpt": "Linux VPS সার্ভারের পারফরম্যান্স বাড়াতে CPU, মেমরি ও ডিস্ক অপ্টিমাইজেশনের ১০টি দুর্দান্ত কমান্ড ও সমাধান।",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "Linux VPS সার্ভারের গতি বাড়ানো এবং CPU RAM ডিস্ক অপ্টিমাইজেশন ট্রিকস",
+  "og": {
+    "headline": "Linux VPS Server Slow?",
+    "icon": "cpu",
+    "subtitle": "CPU, RAM ও Disk কমানোর ১০টি ট্রিকস"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "LiteSpeed Web Server"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux OS"
+    ],
+    [
+      "deals",
+      "Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "Linux VPS স্লো হলে দ্রুত চেক করার কমান্ড কোনটি?",
+      "টার্মিনালে `htop` অথবা `top` চালিয়ে সিপিইউ ব্যবহার দেখুন, `free -h` দিয়ে র‍্যাম ও সোয়াপ মেমরি চেক করুন এবং `df -h` দিয়ে ডিস্ক স্পেসের স্থিতি পর্যবেক্ষণ করুন।"
+    ],
+    [
+      "সোয়াপ মেমরি (Swap) বেশি ব্যবহার হলে কি সার্ভার স্লো হয়?",
+      "হ্যাঁ। যখন আসল ফিজিক্যাল র‍্যাম শেষ হয়ে যায়, তখন অপারেটিং সিস্টেম হার্ডডিস্ককে সোয়াপ হিসেবে ব্যবহার করে। ডিস্কের গতি র‍্যামের চেয়ে অনেক ধীরগতির হওয়ায় সার্ভার স্লো হয়ে পড়ে।"
+    ],
+    [
+      "অপ্রয়োজনীয় লগ ফাইল মুছে ডিস্ক খালি করার সহজ উপায় কি?",
+      "`journalctl --vacuum-time=3d` কমান্ড চালিয়ে সিস্টেম লগ খালি করতে পারেন এবং `/var/log` ডিরেক্টরি থেকে পুরনো কমপ্রেসড .gz লগ ফাইলগুলো মুছে ফেলতে পারেন।"
+    ],
+    [
+      "LiteSpeed ব্যবহার করলে কি সার্ভার রিসোর্স খরচ কমে?",
+      "অবশ্যই। অ্যাপাচির তুলনায় LiteSpeed ওয়েব সার্ভার ৫০% কম মেমরি ও সিপিইউ ব্যবহার করে এবং ওয়ার্ডপ্রেস সাইটগুলোকে সর্বোচ্চ গতিতে লোড করে।"
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">ওয়েব হোস্টিং বা ক্লাউড অ্যাপ্লিকেশন পরিচালনা করার সময় একটি Linux Virtual Private Server (VPS) হঠাৎ স্লো হয়ে যাওয়া অত্যন্ত সাধারণ এবং বিরক্তিকর সমস্যা। ওয়েবসাইট লোড হতে অতিরিক্ত সময় নেওয়া, ঘনঘন 504 Gateway Timeout কিংবা Database Connection Error আসা এবং SSH টার্মিনাল ল্যাগ করার মতো লক্ষণ দেখা দিলে বুঝতে হবে সার্ভারের সিপিইউ, র‍্যাম বা ডিস্ক কোনো একটি গুরুত্বপূর্ণ হার্ডওয়্যার রিসোর্স ওভারলোড হয়ে পড়েছে। অনেক সময় নতুন ডেভেলপাররা তড়িঘড়ি করে ক্লাউড প্রোভাইডারদের অতিরিক্ত ডলার দিয়ে সার্ভার আপগ্রেড করেন, যা প্রায়শই সমস্যার মূল কারণ সমাধান করে না। এই বিস্তারিত আর্টিকেলে আমরা Linux VPS এর রিসোর্স ব্যবহার কমিয়ে সার্ভারকে বিদ্যুৎ গতিতে চালানোর ১০টি পরীক্ষিত এবং কার্যকর কৌশল আলোচনা করেছি।</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">১. প্রাথমিক ডায়াগনস্টিক টুলকিট: top, htop এবং free</h2>\n  <p>সার্ভারে আকস্মিক স্লোনেস দেখা দিলে কালবিলম্ব না করে SSH এর মাধ্যমে রুট হিসেবে লগইন করুন এবং এই কমান্ডগুলো চালান:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># রিয়েলটাইম প্রসেস ও সিপিইউ লোড মনিটর:\nhtop\n\n# মেমরি ও সোয়াপ স্পেসের অবস্থা:\nfree -h\n\n# হার্ডডিস্ক স্টোরেজ পার্টিশন স্ট্যাটাস:\ndf -h</code></pre>\n  <p><code>htop</code> উইন্ডোতে <strong>P</strong> প্রেস করে সবচেয়ে বেশি সিপিইউ ব্যবহারকারী প্রসেস এবং <strong>M</strong> প্রেস করে মেমরি ব্যবহারকারী প্রোগ্রামগুলো চিহ্নিত করুন।</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/linux-vps-slow-cpu-ram-disk-komanor-upay-1.svg\" alt=\"Linux VPS সার্ভারের পারফরম্যান্স অপ্টিমাইজেশন ডায়াগ্রাম\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">সিপিইউ, মেমরি ও ডিস্কের সমস্যা চিহ্নিতকরণ এবং কার্যকর অপ্টিমাইজেশন ফ্লোচার্ট।</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">২. রানঅ্যাওয়ে পিএইচপি-এফপিএম (PHP-FPM) প্রসেস নিয়ন্ত্রণ</h2>\n  <p>ওয়ার্ডপ্রেস সাইট হোস্ট করা সার্ভারে সবচেয়ে বেশি র‍্যাম ও সিপিইউ নষ্ট করে অনিয়ন্ত্রিত PHP-FPM ওয়ার্কার প্রসেস। আপনার পুল কনফিগারেশনে এই পরিবর্তনগুলো আনুন:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>pm.max_children হিসাব করুন:</strong> যদি প্রতিটি পিএইচপি প্রসেস গড়ে ৬০ মেগাবাইট র‍্যাম নেয় এবং পিএইচপির জন্য ২ জিবি বরাদ্দ থাকে, তবে max_children সর্বোচ্চ ৩০ থেকে ৩৫ এর মধ্যে রাখুন।</li>\n    <li><strong>অন-ডিমান্ড মোড ব্যবহার করুন:</strong> কম ভিজিটর থাকা সাইটের ক্ষেত্রে <code>pm = ondemand</code> সেট করুন যাতে ট্রাফিক না থাকলে মেমরি মুক্ত থাকে।</li>\n    <li><strong>রিসোর্স লিক প্রতিরোধে max_requests:</strong> <code>pm.max_requests = 500</code> সেট করে রাখুন যাতে ৫০০ রিকোয়েস্ট পর পর ওয়ার্কার রিসেট হয়ে র‍্যাম ক্লিন করে।</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৩. MariaDB / MySQL ডাটাবেজ স্লো কোয়েরি টিউনিং</h2>\n  <p>ডাটাবেজ সার্ভার যখন ইনডেক্স ছাড়া বড় টেবিলে কুয়েরি চালায়, তখন তা সরাসরি ১০০% সিপিইউ ব্লক করে ফেলে:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># ডাটাবেজে ঢুকে অ্যাক্টিভ কোয়েরি দেখুন:\nmysql -u root -p -e \"SHOW FULL PROCESSLIST;\"\n\n# আটকে থাকা প্রসেস কিল করুন:\nmysql -u root -p -e \"KILL &lt;PROCESS_ID&gt;;\"</code></pre>\n  <p><code>my.cnf</code> ফাইলে <code>innodb_buffer_pool_size</code> সার্ভার র‍্যামের ৪০% থেকে ৫০% এর মধ্যে রাখুন এবং স্লো কোয়েরি লগ চালু করে অপ্টিমাইজেশন করুন।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৪. অপ্রয়োজনীয় সিস্টেম লগ ও ডিস্ক ক্যাশ পরিষ্কার</h2>\n  <p>ডিস্ক ৯৫% বা ১০০% পূর্ণ হয়ে গেলে লিনাক্স কোনো নতুন সেশন ফাইল বা ডাটাবেজ লক ফাইল লিখতে পারে না, যার ফলে পুরো সার্ভার স্তব্ধ হয়ে যায়:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>জার্নাল লগ ডিলিট করুন:</strong> <code>journalctl --vacuum-size=200M</code> চালিয়ে পুরনো লগ মুছে ফেলুন।</li>\n    <li><strong>প্যাকেজ ক্যাশ ক্লিন করুন:</strong> <code>dnf clean all</code> বা <code>apt clean</code> রান করে মেগা-মেগাবাইট স্পেস উদ্ধার করুন।</li>\n    <li><strong>১০০ মেগাবাইটের বেশি ফাইল খুঁজুন:</strong> <code>find / -type f -size +100M -exec ls -lh {} \\;</code> কমান্ড দিয়ে ভারী ডাম্প ফাইল শনাক্ত করুন।</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৫. সোয়াপ মেমরি এবং কার্নেল সোয়াপিনেস অপ্টিমাইজেশন</h2>\n  <p>লিনাক্স কার্নেলের ডিফল্ট <code>vm.swappiness</code> ভ্যালু ৬০ থাকে, যার অর্থ ফিজিক্যাল র‍্যামের প্রায় অর্ধেক ফাঁকা থাকতেই সিস্টেম ডিস্কে সোয়াপ মেমরি ব্যবহার শুরু করে। যেহেতু এসএসডি বা হার্ডডিস্কের গতি র‍্যামের তুলনায় অনেক কম, তাই সোয়াপ ব্যবহার সার্ভারকে ল্যাগ করে। এটি সমাধান করতে রান করুন:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># সোয়াপিনেস ভ্যালু ১০ এ সেট করুন:\nsysctl vm.swappiness=10\n\n# স্থায়ী করতে /etc/sysctl.conf ফাইলে লিখুন:\necho 'vm.swappiness=10' >> /etc/sysctl.conf</code></pre>\n  <p>এর ফলে সিস্টেম ফিজিক্যাল র‍্যাম ৯০% পূর্ণ না হওয়া পর্যন্ত ডিস্কে সোয়াপ ফাইল ব্যবহার করবে না, যা সার্ভার রেসপন্স টাইম অনেকাংশে বৃদ্ধি করবে।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৬. ক্রন জব ও ব্যাকআপ শিডিউল রাতের বেলায় নির্ধারণ</h2>\n  <p>সার্ভারে অটোমেটিক ব্যাকআপ বা উকমার্সের ভারী ক্রন জব পিক আওয়ারে চললে ডেটাবেজ ও ডিস্ক আইও (I/O) থ্রোটল করে। ব্যাকআপ এবং মেমরি-হেভি স্ক্রিপ্টগুলো রাত ০৩:০০ থেকে ০৫:০০ টার মধ্যে শিডিউল করুন এবং <code>nice</code> ও <code>ionice</code> ব্যবহার করে প্রায়োরিটি কমিয়ে রাখুন:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code>nice -n 19 ionice -c 3 /root/backup-script.sh</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৭. LiteSpeed এবং CloudLinux দিয়ে সার্ভার সুরক্ষিত করুন</h2>\n  <p>ভারী অ্যাপাচি সার্ভারের বদলে একটি সাশ্রয়ী <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed লাইসেন্স</a> ব্যবহার করলে সিপিইউ ওভারহেড ৫০% কমে যায় এবং বিল্ট-ইন LSCache ওয়ার্ডপ্রেস সাইটগুলোকে রকেট গতি দেয়।</p>\n  <p>এছাড়া মাল্টি-টেন্যান্ট হোস্টিংয়ে একটি সাইটের কারণে যেন অন্য সাইট ডাউন না হয়, সেজন্য <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux ওএস</a> ব্যবহার করা সবচেয়ে বুদ্ধিমানের কাজ। আপনার <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel VPS</a> সার্ভারকে শক্তিশালী করতে আমাদের <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">স্পেশাল কম্বো ডিলগুলো</a> দেখতে পারেন।</p>\n</section>\n"
+}

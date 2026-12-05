@@ -1,0 +1,61 @@
+{
+  "slug": "whm-login-hocche-na-cpanel-server-bangla",
+  "title": "WHM Login হচ্ছে না? cPanel সার্ভারের সমস্যা ও সমাধান",
+  "seo_title": "WHM Login সমস্যা ও সহজ সমাধান",
+  "description": "WHM লগইন হচ্ছে না? cPHulk ব্রুটফোর্স ব্লকিং রিমুভ, রুট পাসওয়ার্ড রিসেট, ফায়ারওয়াল আইপি ড্রপ এবং ওয়ান-টাইম সেশন লিংক তৈরির সহজ বাংলা গাইড।",
+  "excerpt": "WHM রুট লগইন সমস্যা সমাধান: cPHulk ব্লক ক্লিয়ার, টার্মিনালে রুট পাসওয়ার্ড রিসেট ও ওয়ান-টাইম লগইন সেশন লিংক তৈরির টেকনিক্যাল গাইড।",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "WHM লগইন ব্যর্থতা ও cPHulk ব্লক আনলক করার টার্মিনাল ফ্লোচার্ট",
+  "og": {
+    "headline": "WHM Login সমস্যা সমাধান",
+    "icon": "lock",
+    "subtitle": "cPHulk ও রুট এক্সেস গাইড"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel লাইসেন্স"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed লাইসেন্স"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux লাইসেন্স"
+    ]
+  ],
+  "faq": [
+    [
+      "WHM এ 'Login Failed' দেখানোর মূল কারণ কী?",
+      "প্রধান কারণ হলো cPHulk ব্রুট-ফোর্স সিকিউরিটি সিস্টেম আপনার আইপিকে সাময়িক ব্লক করেছে, অথবা রুট পাসওয়ার্ড ভুল হয়েছে, কিংবা ফায়ারওয়াল ২০৮৭ পোর্টকে ব্লক করেছে।"
+    ],
+    [
+      "টার্মিনাল থেকে কীভাবে cPHulk ব্লক রিমুভ করবেন?",
+      "SSH এ রুট ইউজার হিসেবে লগইন করে `whmapi1 flush_cphulk_logs` এবং এরপর `whmapi1 cphulk_whitelist_user_ip ip=APNAR_IP` কমান্ড দিন। এতে আইপি সাথে সাথে আনব্লক হয়ে যাবে।"
+    ],
+    [
+      "পাসওয়ার্ড ছাড়া কীভাবে জরুরি ভিত্তিতে WHM এ প্রবেশ করবেন?",
+      "SSH টার্মিনালে `whmapi1 create_user_session user=root service=whostmgrd` রান করুন। এটি সাথে সাথে একটি ওয়ান-টাইম লগইন ইউআরএল দেবে যা দিয়ে ব্রাউজারে পাসওয়ার্ড ছাড়াই সরাসরি লগইন করা যায়।"
+    ],
+    [
+      "CSF ফায়ারওয়ালে ২০৮৭ পোর্ট আনব্লক করার কমান্ড কী?",
+      "`csf -a APNAR_IP` কমান্ডের মাধ্যমে আপনার আইপিকে পার্মানেন্ট হোয়াইটলিস্টে যোগ করুন এবং `csf -r` দিয়ে ফায়ারওয়াল রিলোড করুন।"
+    ],
+    [
+      "LicenBase cPanel লাইসেন্সে কি সব অফিশিয়াল আপডেট পাওয়া যায়?",
+      "হ্যাঁ। LicenBase সরাসরি অফিশিয়াল সোর্স থেকে বাইনারি আপডেট প্রদান করে, যা সম্পূর্ণ নিরাপদ এবং নির্ভরযোগ্য।"
+    ],
+    [
+      "রুট ইউজারের জন্য কীভাবে Two-Factor Authentication (2FA) সক্রিয় করবেন?",
+      "WHM প্যানেলে গিয়ে Security Center > Two-Factor Authentication অপশনে যান। সেখানে root এর জন্য 2FA অপশন অন করে Google Authenticator দিয়ে QR কোড স্ক্যান করে সিকিউরিটি কোড সেট করুন।"
+    ],
+    [
+      "সার্ভারের সময় ভুল থাকলে কি WHM লগইনে সমস্যা হতে পারে?",
+      "হ্যাঁ। সার্ভারের টাইমজোন বা সিস্টেম ঘড়ি (NTP clock) যদি লোকাল সময়ের সাথে না মিলে তবে ক্রিপ্টোগ্রাফিক সেশন হ্যান্ডশেক ফেইল হতে পারে। টার্মিনালে `chronyc tracking` বা `timedatectl` কমান্ড দিয়ে সঠিক সময় নিশ্চিত করুন।"
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">ওয়েব হোস্টিং ব্যবসা এবং সার্ভার ব্যবস্থাপনায় WebHost Manager (WHM) প্যানেল সবচেয়ে গুরুত্বপূর্ণ নিয়ন্ত্রণ কেন্দ্র। কিন্তু ব্রাউজারে <code>https://SERVER_IP:2087</code> এ প্রবেশ করার পর যখন <strong>\"Login Failed\"</strong> বা <strong>\"The login is invalid\"</strong> নোটিশ আসে, তখন সার্ভারের সব ধরনের ব্যবস্থাপনা স্থগিত হয়ে যায়। ক্লায়েন্ট সাপোর্ট দেওয়া বা জরুরি ব্যাকআপ নেওয়ার ক্ষেত্রে এটি মারাত্মক বাধার সৃষ্টি করে। এই পূর্ণাঙ্গ টেকনিক্যাল গাইডে আমরা দেখাবো <strong>কীভাবে খুব সহজে SSH টার্মিনাল ব্যবহার করে cPHulk ব্লক রিমুভ করবেন, রুট পাসওয়ার্ড রিসেট করবেন এবং ওয়ান-টাইম সেশন লিংক তৈরি করবেন</strong>।</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">১. WHM লগইন ফেইল হওয়ার সাধারণ কারণসমূহ</h2>\n  <p>লগইন ব্যর্থতার পেছনে প্রধানত তিনটি সমস্যা থাকে:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>cPHulk ব্রুটফোর্স ব্লকিং:</strong> ব্যাকগ্রাউন্ডে কোনো ডিভাইস বা মেইল ক্লায়েন্টে ভুল পাসওয়ার্ড থাকলে cPHulk আপনার আইপিকে হ্যাকার হিসেবে শনাক্ত করে ব্লক করে দেয়।</li>\n    <li><strong>রুট পাসওয়ার্ডের মেয়াদ বা ভুল:</strong> লিনাক্স শ্যাডো ফাইলে পাসওয়ার্ড এক্সপায়ার হওয়া বা ভুল টাইপ করা।</li>\n    <li><strong>ফায়ারওয়াল ২০৮৭ পোর্ট ড্রপ:</strong> CSF বা iptables ফায়ারওয়াল ২০৮৭ পোর্ট ড্রপ করলে ব্রাউজারে সংযোগ পাওয়া যায় না।</li>\n  </ul>\n  <p>টার্মিনাল থেকে লগ দেখার কমান্ড:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>tail -f /var/log/cpanel/login_log</code></pre>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/whm-login-hocche-na-cpanel-server-bangla-1.svg\" alt=\"WHM লগইন ব্যর্থতা ও cPHulk ব্লক আনলক করার টার্মিনাল ফ্লোচার্ট\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">WHM লগইন সমস্যা সমাধান: cPHulk ফ্লাশ, আইপি হোয়াইটলিস্ট এবং ওয়ান-টাইম সেশন লিংক তৈরি।</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">২. cPHulk ব্লক রিমুভ ও আইপি হোয়াইটলিস্ট করার পদ্ধতি</h2>\n  <p>SSH টার্মিনালে রুট ইউজার হিসেবে লগইন করে এই ৩টি কমান্ড চালান:</p>\n  <p><strong>ধাপ ১: cPHulk এর ব্লক হিস্ট্রি ক্লিয়ার করুন</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>whmapi1 flush_cphulk_logs</code></pre>\n  <p><strong>ধাপ ২: আপনার নিজস্ব আইপি হোয়াইটলিস্টে যোগ করুন</strong></p>\n  <p>প্রথমে <code>curl -4 ifconfig.me</code> দিয়ে আপনার পাবলিক আইপি জেনে নিন, তারপর রান করুন:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>whmapi1 cphulk_whitelist_user_ip ip=APNAR_IP</code></pre>\n  <p>স্ক্রিনে <code>The system added the IP address to the whitelist</code> বার্তা দেখাবে।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৩. জরুরি ওয়ান-টাইম সেশন লিংক তৈরি</h2>\n  <p>পাসওয়ার্ড বা 2FA সমস্যা হলেও আপনি সরাসরি টার্মিনাল থেকে পাসওয়ার্ড ছাড়া প্রবেশের বিশেষ লিংক তৈরি করতে পারেন:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>whmapi1 create_user_session user=root service=whostmgrd app=whostmgr</code></pre>\n  <p>টার্মিনালে এমন একটি লিংক জেনারেট হবে:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>url: https://server.domain.com:2087/cpsessXXXXX/login/?session=root%3aTOKEN</code></pre>\n  <p>এই লিংকে ক্লিক করলেই ব্রাউজারে পাসওয়ার্ড ছাড়াই সরাসরি WHM ড্যাশবোর্ড খুলে যাবে।</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৪. CSF ফায়ারওয়াল ও নেটওয়ার্ক পোর্ট আনব্লক</h2>\n  <p>অনেক সময় সার্ভার সিকিউরিটির জন্য ইন্সটল করা ConfigServer Security &amp; Firewall (CSF) ভুলবশত আপনার আইপিকে সাময়িক ব্যান করে দেয়:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>অস্থায়ী ব্যান চেক ও রিমুভ:</strong> <code>csf -tr APNAR_IP</code> কমান্ড দিলে যদি আপনার আইপি কোনো অস্থায়ী ব্লকে থাকে তা সাথে সাথে কেটে যাবে।</li>\n    <li><strong>স্থায়ী হোয়াইটলিস্ট:</strong> সবসময় যাতে নিশ্চিন্তে লগইন করতে পারেন সেজন্য <code>csf -a APNAR_IP</code> দিয়ে আইপিকে <code>/etc/csf/csf.allow</code> ফাইলে যোগ করুন।</li>\n    <li><strong>ফায়ারওয়াল রিলোড:</strong> রুল কার্যকর করতে <code>csf -r</code> রান করুন।</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৫. রুট পাসওয়ার্ড রিসেট ও সার্ভিস রিস্টার্ট</h2>\n  <p>টার্মিনাল থেকে নতুন রুট পাসওয়ার্ড সেট করতে:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>passwd root</code></pre>\n  <p>তারপর cPanel ইন্টারনাল সার্ভিস রিস্টার্ট দিন:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/restartsrv_cpsrvd</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৬. সার্ভার সুরক্ষার জন্য করণীয়</h2>\n  <p>ভবিষ্যতে এমন সমস্যা এড়াতে এই বিষয়গুলো খেয়াল রাখুন:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>অফিস বা বাসার স্ট্যাটিক আইপি WHM cPHulk হোয়াইটলিস্টে স্থায়ীভাবে যোগ করে রাখুন।</li>\n    <li>রুট অ্যাকাউন্টের জন্য গুগল অথেনটিকেটর দিয়ে 2FA চালু করুন।</li>\n    <li>ডিফল্ট SSH ২২ নম্বর পোর্ট পরিবর্তন করে অপরিচিত কোনো হাই-পোর্ট ব্যবহার করুন।</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">৭. LicenBase এর সাথে সাশ্রয়ী সার্ভার ব্যবস্থাপনা</h2>\n  <p>আপনার হোস্টিং পরিকাঠামো শক্তিশালী করতে LicenBase এর হোলসেল লাইসেন্স ব্যবহার করুন:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>মাত্র $4.00/মাসে আসল <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM লাইসেন্স</a>।</li>\n    <li>সার্ভার ফাস্ট করতে যুক্ত করুন <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed লাইসেন্স</a>।</li>\n    <li>রিসোর্স লিমিট নিশ্চিত করতে ব্যবহার করুন <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux লাইসেন্স</a>।</li>\n    <li>অতিরিক্ত সাশ্রয়ের জন্য দেখুন আমাদের <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">কম্বো প্যাকেজ সমূহ</a>।</li>\n  </ul>\n  <p>আমাদের সম্পর্কে জানতে <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">পরিচিতি</a> পড়ুন, <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">লাইসেন্স নীতিমালা</a> দেখুন অথবা যেকোনো প্রয়োজনে আমাদের <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">যোগাযোগ পেজে</a> মেসেজ দিন।</p>\n</section>"
+}

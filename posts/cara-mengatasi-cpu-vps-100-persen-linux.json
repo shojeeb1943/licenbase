@@ -1,0 +1,53 @@
+{
+  "slug": "cara-mengatasi-cpu-vps-100-persen-linux",
+  "title": "Cara Mengatasi CPU VPS 100%: Tips Linux untuk Admin Server",
+  "seo_title": "Mengatasi CPU VPS 100%: Tips Linux Admin",
+  "description": "Langkah mudah mengatasi CPU VPS menyentuh 100% pada server Linux. Gunakan perintah top, htop, kill, serta optimalkan MySQL dan PHP-FPM dengan aman.",
+  "excerpt": "Temukan penyebab CPU VPS mencapai 100% dan cara memperbaikinya: diagnosa proses berat, script PHP macet, dan optimasi database Linux.",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "Cara mengatasi penggunaan CPU VPS 100 persen pada server Linux langkah diagnosa",
+  "og": {
+    "headline": "Mengatasi CPU VPS 100%",
+    "icon": "cpu",
+    "subtitle": "Tips Linux untuk Admin Server"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "Lisensi LiteSpeed Web Server"
+    ],
+    [
+      "cpanel-license",
+      "Lisensi cPanel & WHM"
+    ],
+    [
+      "cloudlinux-license",
+      "Lisensi CloudLinux"
+    ],
+    [
+      "deals",
+      "Paket Bundling Diskon"
+    ]
+  ],
+  "faq": [
+    [
+      "Perintah Linux apa yang paling cepat menemukan proses berat?",
+      "Gunakan `htop` (tekan P untuk urutkan berdasarkan CPU) atau perintah `ps aux --sort=-%cpu | head -n 11` untuk melihat 10 proses dengan penggunaan CPU tertinggi."
+    ],
+    [
+      "Mengapa proses PHP-FPM sering membuat CPU 100%?",
+      "Penyebab paling sering adalah infinite loop pada plugin WordPress, serangan brute-force pada xmlrpc.php, atau nilai `pm.max_children` yang terlalu tinggi sehingga membebani core prosesor."
+    ],
+    [
+      "Bagaimana cara mematikan proses yang macet secara aman?",
+      "Coba hentikan proses secara normal terlebih dahulu menggunakan `kill -15 <PID>`. Jika proses tidak merespons dalam 10 detik, gunakan terminasi paksa dengan `kill -9 <PID>`."
+    ],
+    [
+      "Apakah LiteSpeed membantu menurunkan beban CPU server?",
+      "Ya, sangat signifikan. Arsitektur event-driven LiteSpeed dan fitur LSCache menyajikan halaman dari memori tanpa menjalankan PHP, memangkas beban CPU hingga 60-70%."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Penggunaan CPU yang menyentuh angka 100% pada server Virtual Private Server (VPS) Linux adalah masalah kritis yang sering dihadapi oleh pengelola server dan agensi web. Ketika prosesor kewalahan, website akan mengalami perlambatan drastis, muncul pesan error 504 Gateway Timeout, antrian database menumpuk, dan akses SSH menjadi tidak responsif. Sebelum Anda memutuskan untuk menambah biaya langganan VPS yang lebih mahal di cloud provider, penting untuk menganalisis proses mana yang menjadi biang keladi dan menerapkan optimasi yang tepat. Dalam panduan lengkap ini, kami membahas langkah-langkah terstruktur untuk menuntaskan masalah lonjakan CPU pada server Linux Anda.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Toolkit Diagnosa Cepat: top, htop, dan ps</h2>\n  <p>Segera masuk ke server melalui SSH dan jalankan perintah diagnosa untuk melihat proses yang menghabiskan daya CPU secara riil:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># Tampilkan 10 proses dengan konsumsi CPU tertinggi:\nps aux --sort=-%cpu | head -n 11\n\n# Monitoring interaktif visual:\nhtop</code></pre>\n  <p>Di <code>htop</code>, amati apakah beban berasal dari <code>php-fpm</code>, <code>mysqld</code>, atau proses background lain yang tidak dikenal.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/cara-mengatasi-cpu-vps-100-persen-linux-1.svg\" alt=\"Diagram alur mengatasi penggunaan CPU VPS 100 persen di Linux\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Alur sistematis untuk mengidentifikasi dan menangani proses berat CPU di Linux VPS.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Menangani Proses PHP-FPM yang Berjalan Liar</h2>\n  <p>Pada server yang meng-hosting website WordPress atau framework PHP, proses <code>php-fpm</code> sering menjadi penyumbang terbesar tingginya CPU:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Blokir Serangan xmlrpc.php:</strong> Batasi akses ke file <code>xmlrpc.php</code> dan <code>wp-login.php</code> menggunakan rule web server atau Cloudflare WAF.</li>\n    <li><strong>Aktifkan PHP Slow Log:</strong> Tambahkan <code>request_slowlog_timeout = 5s</code> pada pool konfigurasi PHP-FPM untuk menemukan script lambat.</li>\n    <li><strong>Sesuaikan pm.max_children:</strong> Jangan menyetel nilai terlalu besar yang melebihi kapasitas core dan memori server Anda.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Mengatasi Query Database MySQL / MariaDB yang Lambat</h2>\n  <p>Jika proses <code>mysqld</code> memakan CPU tinggi, periksa query yang sedang berjalan:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># Masuk ke MySQL console:\nSHOW FULL PROCESSLIST;\n\n# Matikan query yang macet:\nKILL &lt;ID_PROSES&gt;;</code></pre>\n  <p>Aktifkan <code>slow_query_log</code> untuk mengidentifikasi query yang membutuhkan indeks agar tidak melakukan full table scan.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Mematikan Proses Zombie dan Cron Job Berat</h2>\n  <p>Script cron job yang berjalan setiap menit tanpa batas waktu eksekusi dapat menumpuk dan menghabiskan CPU. Cari proses zombie dan bersihkan:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># Cari proses zombie:\nps aux | awk '{ print $8 \" \" $2 }' | grep -w Z\n\n# Jadwalkan backup pada malam hari menggunakan nice:\nnice -n 19 ionice -c 3 backup-script.sh</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Diagnosa Disk I/O Bottleneck dengan iotop</h2>\n  <p>Seringkali CPU 100% bukan disebabkan oleh kalkulasi murni, melainkan tingginya persentase <em>%iowait</em> (CPU menunggu data dibaca dari disk SSD). Pasang dan jalankan <code>iotop -o</code> untuk melihat proses mana yang membanjiri antrian pembacaan disk hard drive.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Optimasi Swap Memory dan Nilai Swappiness Linux</h2>\n  <p>Ketika memori RAM fisik server mulai menipis, kernel Linux secara otomatis memindahkan proses yang tidak aktif ke partisi Swap di disk SSD. Namun jika nilai <em>swappiness</em> terlalu tinggi, server akan terlalu agresif menulis ke disk dan menyebabkan lonjakan CPU iowait yang melumpuhkan performa web. Anda dapat memeriksa dan menurunkan nilai swappiness dengan perintah berikut:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># Cek nilai swappiness saat ini:\ncat /proc/sys/vm/swappiness\n\n# Atur nilai optimal untuk server web (nilai default biasanya 60, ubah ke 10):\nsysctl vm.swappiness=10\n\n# Simpan permanen di /etc/sysctl.conf:\necho \"vm.swappiness = 10\" >> /etc/sysctl.conf</code></pre>\n  <p>Pengaturan ini memprioritaskan penggunaan RAM fisik yang jauh lebih cepat daripada disk drive, sehingga beban CPU tetap stabil dan responsif saat lonjakan trafik pengunjung.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Tingkatkan Performa dengan LiteSpeed dan CloudLinux</h2>\n  <p>Untuk solusi jangka panjang yang paling efektif, ganti Apache standar dengan <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">lisensi LiteSpeed</a>. LiteSpeed melayani ribuan pengunjung secara bersamaan dengan penggunaan CPU minimal berkat cache LSCache tingkat server.</p>\n  <p>Jika server Anda melayani banyak klien, tambahkan <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">lisensi CloudLinux</a> untuk membatasi kuota CPU per akun cPanel agar satu website tidak membebani seluruh server. Temukan juga <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">paket bundling murah</a> untuk melengkapi <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel VPS</a> Anda di LicenBase.</p>\n</section>\n"
+}

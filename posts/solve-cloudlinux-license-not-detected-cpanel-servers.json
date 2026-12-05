@@ -1,0 +1,49 @@
+{
+  "slug": "solve-cloudlinux-license-not-detected-cpanel-servers",
+  "title": "How to Solve \"CloudLinux License Not Detected\" on cPanel Servers",
+  "seo_title": "Solve CloudLinux License Not Detected on cPanel",
+  "description": "Solve CloudLinux license not detected errors on cPanel & WHM servers. Step-by-step guide for clnreg registration, JWT key renewal, and rhn_check sync.",
+  "excerpt": "Fix CloudLinux license not detected on cPanel. Resolve CLN registration failures, rhn_check verification drops, and IP key synchronization.",
+  "category": "How-to",
+  "date": "2026-11-12",
+  "updated": "2026-11-12",
+  "image_alt": "Troubleshooting flowchart for CloudLinux license not detected errors showing CLN server verification and clnreg commands",
+  "og": {
+    "headline": "Fix CloudLinux License Error",
+    "icon": "shield-check",
+    "subtitle": "Resolve 'License Not Detected' in cPanel & WHM"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux OS License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why does cPanel show 'CloudLinux License Not Detected' when my license is paid?",
+      "This error occurs when the local CloudLinux Network (CLN) client profile expires, the server's public IP address changes, firewall rules block outbound communication on TCP port 443 to cln.cloudlinux.com, or local SSL certificates in /etc/sysconfig/rhn are corrupted."
+    ],
+    [
+      "How do I force CloudLinux to re-check its IP-based license via SSH?",
+      "Run 'clnreg_ks --force' as root. This contacts the CloudLinux Network licensing servers, re-registers your server's primary IP, and rebuilds the local system profile automatically."
+    ],
+    [
+      "What command tests the status of CloudLinux components on cPanel?",
+      "Run 'cldiag --check-license' to verify license validity, followed by 'cldiag --all' to ensure LVE Manager, CageFS, MySQL Governor, and the CloudLinux kernel modules are functioning normally."
+    ],
+    [
+      "Will a CloudLinux license error take hosted websites offline?",
+      "No. Hosted websites will continue serving traffic. However, tenant resource limits (LVE throttling) and CageFS administration tools inside WHM will be suspended until the license re-synchronizes."
+    ],
+    [
+      "What should I do if clnreg_ks fails with an SSL certificate error?",
+      "Run 'update-ca-trust' or reinstall the ca-certificates package with 'dnf reinstall ca-certificates'. Expired local root CA bundles prevent the CLN client from validating CloudLinux API endpoints."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Seeing a persistent red warning stating <em>'CloudLinux License Not Detected'</em> inside your cPanel &amp; WHM dashboard or terminal is alarming. When this error occurs, CloudLinux stops synchronizing LVE Manager policies, suspends MySQL Governor throttling, and blocks package updates through the CloudLinux Network (CLN). Fortunately, in 95% of cases, the underlying license is valid—the issue is simply a cached token desynchronization or firewall block. This guide provides a rapid step-by-step recovery process.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/solve-cloudlinux-license-not-detected-cpanel-servers-1.svg\" alt=\"Troubleshooting flowchart for CloudLinux license not detected errors showing CLN server verification and clnreg commands\" width=\"960\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Figure 1: Troubleshooting flowchart for resolving CloudLinux license detection failures on cPanel servers.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Step 1: Diagnose License Status with cldiag</h2>\n  <p>Log into your cPanel server via SSH as the <code>root</code> user and execute the official CloudLinux diagnostics utility:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>cldiag --check-license</code></pre>\n  <p>If the output returns <code>FAILED: License not detected</code> or indicates that your registration key is invalid, continue to the network and registration verification steps below. You can also inspect the kernel status to ensure your server booted into the genuine CloudLinux hybrid kernel:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>uname -r | grep -E '(lve|cloudlinux)'</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Step 2: Verify Network Connectivity to CLN Servers</h2>\n  <p>The CloudLinux Network licensing agent requires unrestricted outbound HTTPS communication with <code>cln.cloudlinux.com</code> on TCP Port 443. Test network reachability:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>curl -I https://cln.cloudlinux.com/cln/</code></pre>\n  <p>If the connection times out or fails to resolve, check your server firewall (CSF / iptables):</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li>Ensure <code>443</code> is included in <code>TCP_OUT</code> inside <code>/etc/csf/csf.conf</code>.</li>\n    <li>Test DNS resolution for CloudLinux domains: <code>dig cln.cloudlinux.com +short</code>.</li>\n    <li>Reload the firewall: <code>csf -r</code>.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Step 3: Re-Register IP-Based License with clnreg_ks</h2>\n  <p>Most CloudLinux licenses purchased through wholesale automated providers like LicenBase are IP-based, meaning they do not require entering manual alphanumeric activation keys. Force an automated IP registration refresh:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>clnreg_ks --force</code></pre>\n  <p>If you have an automated activation key from your provider, register using:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>clnreg_ks --key=[YOUR_ACTIVATION_KEY] --force</code></pre>\n  <p>This command securely contacts CLN, verifies your server's public IP address, and regenerates <code>/etc/sysconfig/rhn/systemid</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Step 4: Synchronize System Profile with rhn_check</h2>\n  <p>Once registration completes, synchronize the local system state with upstream CloudLinux repositories:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>rhn_check</code></pre>\n  <p>If local profile files were corrupted, purge stale RHN cache files before running the synchronization:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>rm -f /etc/sysconfig/rhn/jwt.token\nrm -f /etc/sysconfig/rhn/systemid\nclnreg_ks --force\nrhn_check</code></pre>\n  <p>Then verify that the LVE Manager and cPanel interface recognize the active status:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>cldiag --all</code></pre>\n  <p>All checks for LVE, CageFS, and kernel compatibility should now report green <code>[OK]</code> flags.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Step 5: Verify CageFS and MySQL Governor Initialization</h2>\n  <p>After restoring licensing authorization, ensure that tenant protection daemons are actively enforcing resource constraints:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>cagefsctl --check\nsystemctl status db_governor</code></pre>\n  <p>If CageFS indicates skeleton mismatches or missing mount points for isolated users, update user sandboxes safely with:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>cagefsctl --remount\ncagefsctl --force-update</code></pre>\n  <p>Next, verify that MySQL Governor is actively regulating database resource consumption across hosting tenants without throttling errors:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>dbtop\ndbctl --summary-list</code></pre>\n  <p>If the database governor daemon stopped during the licensing lapse, reinitialize it cleanly with <code>systemctl restart db_governor</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Safeguard Your Server with Wholesale Automated Licensing</h2>\n  <p>Licensing errors frequently happen when using unreliable third-party resellers with manual IP provisioning or delayed renewal processing. By switching to an automated <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a> or bundling it with a <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> from LicenBase, your server benefits from 99.99% licensing uptime, instant automated renewals, and 24/7 technical support. Compare our pricing against retail rates using the interactive <a href=\"/tools/cloudlinux-license-calculator/\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux License Calculator</a> to see how much your hosting infrastructure can save.</p>\n</section>"
+}

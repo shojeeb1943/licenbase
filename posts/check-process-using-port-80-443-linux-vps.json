@@ -1,0 +1,53 @@
+{
+  "slug": "check-process-using-port-80-443-linux-vps",
+  "title": "Check Which Process Is Using Port 80 or 443 on a Linux VPS",
+  "seo_title": "Check Process on Port 80 & 443 VPS",
+  "description": "Learn how to check which process is listening on port 80 or 443 on a Linux VPS using ss, lsof, and netstat to resolve web server startup collisions.",
+  "excerpt": "Check which process is using port 80 or 443 on Linux VPS: terminal ss, lsof, and fuser commands to resolve web server binding conflicts.",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "Linux VPS network socket diagnosis diagram for port 80 and 443 process collisions",
+  "og": {
+    "headline": "Check Port 80 & 443 VPS",
+    "icon": "server",
+    "subtitle": "Resolve Socket Binding Clashes"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "virtualizor-license",
+      "Virtualizor License"
+    ]
+  ],
+  "faq": [
+    [
+      "What command identifies which process owns port 80 on Linux?",
+      "Run `ss -tulpn | grep :80` or `lsof -i :80` as root. Both commands immediately print the process name (e.g., httpd, nginx, lshttpd) and its exact Process ID (PID)."
+    ],
+    [
+      "What causes the error '(98)Address already in use: AH00072: make_sock'?",
+      "This Apache error occurs when another web daemon (such as Nginx, LiteSpeed, or a zombie Apache child process) is already bound to port 80 or 443, preventing Apache from binding to the network socket."
+    ],
+    [
+      "How do I kill all processes locking port 80 and 443 in a single command?",
+      "Run `fuser -k 80/tcp 443/tcp` as root. This immediately sends SIGKILL to any application holding open sockets on ports 80 and 443, clearing the way for your web server restart."
+    ],
+    [
+      "Why does systemctl status httpd fail after installing LiteSpeed?",
+      "LiteSpeed Web Server and Apache cannot bind to port 80 simultaneously. When you switch to LiteSpeed in WHM, Apache is stopped and LiteSpeed takes over port 80 and 443. Starting Apache manually while LiteSpeed runs triggers a port collision."
+    ],
+    [
+      "How does LicenBase ensure compatibility between web servers?",
+      "LicenBase provides authentic licenses for both cPanel and LiteSpeed Web Server, ensuring official integration modules coordinate web server switching without socket conflicts."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">When restarting Apache, Nginx, or LiteSpeed Web Server after a configuration update or migration, few errors are more frustrating than <strong>\"(98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:80\"</strong>. In Linux networking, only one primary service can bind to a given TCP socket at any time. If an orphaned child process, a rogue Python server, or an improperly uninstalled daemon is already listening on port 80 (HTTP) or port 443 (HTTPS), your primary web server will fail to start. In this tutorial, we show you <strong>how to identify which PID is listening on port 80 or 443, terminate rogue processes safely, and restore your web services</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Symptoms of Socket Binding Collisions</h2>\n  <p>When port 80 or 443 is blocked, systemctl outputs failure notices:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Job for httpd.service failed because the control process exited with error code.\n(98)Address already in use: AH00072: make_sock: could not bind to address [::]:80\n(98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:80\nno listening sockets available, shutting down</code></pre>\n  <p>To inspect the error journal in real time:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>journalctl -xeu httpd.service</code></pre>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/check-process-using-port-80-443-linux-vps-1.svg\" alt=\"Linux VPS network socket diagnosis diagram for port 80 and 443 process collisions\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Socket inspection workflow: ss/lsof diagnostics, identifying rogue daemons, and releasing ports.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Inspecting Active Sockets with ss (Socket Statistics)</h2>\n  <p>The modern, ultra-fast tool for inspecting network sockets on Linux is <code>ss</code>:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>ss -tulpn | grep -E ':80\\s|:443\\s'</code></pre>\n  <p>Sample terminal output:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>tcp   LISTEN 0 511  0.0.0.0:80   0.0.0.0:*  users:((\"nginx\",pid=14812,fd=6))\ntcp   LISTEN 0 511  0.0.0.0:443  0.0.0.0:*  users:((\"nginx\",pid=14812,fd=7))</code></pre>\n  <p>The output reveals that an <code>nginx</code> daemon with <strong>PID 14812</strong> is actively holding both ports, explaining why Apache failed to start.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Diagnosing with lsof and netstat</h2>\n  <p>Alternatively, <code>lsof</code> provides detailed process mapping:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>lsof -i :80 -i :443</code></pre>\n  <p>If you prefer <code>netstat</code>:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>netstat -tlpn | grep -E ':80|:443'</code></pre>\n  <p>Common culprits include:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Dual Web Server Conflicts:</strong> Nginx reverse proxy was left running after an uninstallation, blocking Apache.</li>\n    <li><strong>LiteSpeed vs Apache:</strong> LiteSpeed was activated without properly disabling Apache first.</li>\n    <li><strong>Zombie Processes:</strong> A parent Apache process was killed while child worker processes remain stuck in uninterruptible sleep.</li>\n    <li><strong>Custom Docker/Node/Python Containers:</strong> A containerized app was bound directly to host port 80 instead of an internal bridge port.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Safely Clearing Port Conflicts (fuser &amp; kill)</h2>\n  <p>To terminate the specific conflicting process gracefully by its PID:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>kill 14812</code></pre>\n  <p>If the process refuses to exit, forcefully terminate all sockets bound to ports 80 and 443:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>fuser -k -n tcp 80\nfuser -k -n tcp 443</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Restarting and Verifying Web Services</h2>\n  <p>Once the conflicting sockets are cleared, start your intended web server cleanly:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>systemctl restart httpd</code></pre>\n  <p>Verify that ports 80 and 443 are now properly owned by the intended service:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>ss -tulpn | grep ':80'</code></pre>\n  <p>Expected result: <code>users:((\"httpd\",pid=22104,fd=4))</code></p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Deploy High-Speed Server Stacks with LicenBase</h2>\n  <p>Run stable, conflict-free server architectures with authentic wholesale licensing from LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Deploy authentic <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM licenses</a> for VPS starting at $4.00/mo.</li>\n    <li>Upgrade your web tier to <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server</a> for seamless Apache drop-in performance.</li>\n    <li>Orchestrate multi-tenant KVM VPS environments using <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor</a>.</li>\n    <li>Save on multi-software stacks with our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages page</a>.</li>\n  </ul>\n  <p>Review our platform on our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us page</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or contact our team on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

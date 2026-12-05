@@ -1,0 +1,53 @@
+{
+  "slug": "softaculous-sitepad-license-bundle-1-click-app-setup-vps",
+  "title": "Softaculous & SitePad License Bundle: 1-Click VPS Setup Guide",
+  "seo_title": "Softaculous & SitePad Bundle: 1-Click VPS Setup",
+  "description": "Deploy the Softaculous and SitePad license bundle on cPanel VPS. Learn 1-click app installs, drag-and-drop website building, and wholesale pricing.",
+  "excerpt": "Set up the Softaculous & SitePad license bundle on VPS. Deploy 450+ 1-click web scripts, 800+ static site themes, and slash reseller churn rates.",
+  "category": "Guide",
+  "date": "2026-11-15",
+  "updated": "2026-11-15",
+  "image_alt": "Softaculous and SitePad website builder architecture showing 1-click app installer and cPanel integration",
+  "og": {
+    "headline": "Softaculous & SitePad Setup",
+    "icon": "zap",
+    "subtitle": "1-click apps & site builder for VPS"
+  },
+  "related": [
+    [
+      "softaculous-license",
+      "Softaculous License"
+    ],
+    [
+      "sitepad-license",
+      "SitePad License"
+    ]
+  ],
+  "faq": [
+    [
+      "What is the difference between Softaculous and SitePad?",
+      "Softaculous is an auto-installer that deploys over 450 dynamic web applications (such as WordPress, Joomla, Drupal, and phpBB) directly onto hosting accounts. SitePad is a visual drag-and-drop website builder with 800+ responsive themes that publishes fast, secure static HTML/CSS files directly to client web roots without database dependencies."
+    ],
+    [
+      "How does bundling Softaculous and SitePad benefit hosting resellers?",
+      "The bundle provides a complete self-service onboarding ecosystem: non-technical clients who need simple business sites use SitePad's visual editor, while developers and e-commerce merchants deploy WordPress or custom PHP frameworks via Softaculous in one click."
+    ],
+    [
+      "Can I install Softaculous and SitePad on the same cPanel VPS server?",
+      "Yes! Both software suites are developed by the same engineering team and integrate natively into cPanel & WHM, DirectAdmin, and Webuzo side-by-side without resource conflicts."
+    ],
+    [
+      "How much does a Softaculous and SitePad license cost through LicenBase?",
+      "Retail subscriptions typically cost $2.50/mo for Softaculous and $5.00/mo for SitePad per VPS. LicenBase wholesale automated licensing provides both genuine IP-based licenses at substantial discounts, lowering overhead for multi-server fleets."
+    ],
+    [
+      "Does SitePad require MySQL database connections on the hosting server?",
+      "No. SitePad builds sites in a browser-based cloud editor and publishes flat HTML, CSS, JavaScript, and optimized image files directly to the user's public_html directory via FTP/cPanel API, eliminating database vulnerabilities and SQL injection risks."
+    ],
+    [
+      "How does Softaculous automate WordPress security updates for hosting clients?",
+      "Softaculous includes an automated WordPress management engine that checks for core, theme, and plugin updates. Server administrators can configure automated nightly updates and pre-upgrade backup snapshots to prevent broken site states."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">In the competitive web hosting landscape, client acquisition and retention hinge on onboarding speed. Customers expecting an effortless setup will quickly abandon control panels that require manual MySQL database creation, FTP uploads, and PHP configuration. Combining Softaculous Auto-Installer with SitePad Website Builder transforms any standard virtual private server into a comprehensive self-service hosting platform. This guide details how to install and license the Softaculous and SitePad bundle on your VPS.</p>\n\n<figure class=\"my-8\">\n  <img src=\"/assets/img/blog/softaculous-sitepad-license-bundle-1-click-app-setup-vps-1.svg\" alt=\"Softaculous and SitePad website builder architecture showing 1-click app installer and cPanel integration\" width=\"960\" height=\"420\" class=\"w-full rounded-lg border border-gray-200 shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"mt-2 text-center text-sm text-gray-500\">Figure 1: Unified 1-click application installation and visual site building architecture on cPanel VPS.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">1. The Power of the Softaculous &amp; SitePad Combination</h2>\n  <p>Providing web hosting without automated site-building tools exposes your business to high customer churn:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><strong>Softaculous Auto-Installer:</strong> Grants tenants instant access to over 450 web applications. It automates WordPress installations, staging environments, cloning, automated backups, and automated plugin core updates.</li>\n    <li><strong>SitePad Website Builder:</strong> Empowers non-technical small business owners to build professional websites using 800+ mobile-responsive templates and 40+ drag-and-drop widgets. Because SitePad compiles to pure static HTML/CSS, published sites achieve near-perfect Google PageSpeed scores with zero database overhead.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">2. Installing Softaculous on cPanel &amp; WHM</h2>\n  <p>To deploy Softaculous on an AlmaLinux or Rocky Linux cPanel server, connect via SSH as root and run the official installer:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Download and execute the Softaculous installer script\ncd /usr/local/cpanel/whostmgr/docroot/cgi\nwget -N http://files.softaculous.com/install.php\nphp install.php\n\n# Verify IonCube loader and cron tasks\n/usr/local/cpanel/bin/register_appconfig /usr/local/softaculous/softaculous.conf</code></pre>\n  <p>Softaculous automatically adds the 1-click application suite to every tenant's cPanel dashboard and sets up nightly background cron jobs to fetch security updates for CMS packages.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">3. Installing SitePad Website Builder</h2>\n  <p>Next, install the SitePad plugin within the same WHM environment:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm my-4 font-mono\"><code># Install the SitePad cPanel module\ncd /usr/local/cpanel/whostmgr/docroot/cgi\nwget -N http://files.sitepad.com/install.php\nphp install.php</code></pre>\n  <p>Once installation finishes, SitePad will appear directly inside WHM under <em>Plugins &gt; SitePad Website Builder</em>, where you can enable template categories, customize white-label branding, and set client publishing quotas.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">4. Automated Wholesale Licensing via LicenBase</h2>\n  <p>Instead of managing individual retail licenses with varying billing dates and manual key entries, LicenBase provides automated wholesale licensing bound directly to your server's primary IP address:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li>Deploy an automated wholesale <a href=\"/softaculous-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">Softaculous license</a> to unlock all 450+ commercial scripts and WordPress manager features.</li>\n    <li>Add a wholesale <a href=\"/sitepad-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">SitePad license</a> to grant your hosting customers access to the full catalog of 800+ premium themes and drag-and-drop widgets.</li>\n    <li>Enjoy instant activation, continuous automated updates, and 99.99% licensing proxy availability.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-4\">5. Maximizing Reseller Margins with Turnkey Hosting Stacks</h2>\n  <p>For agencies and reseller hosting providers, offering a free 1-click WordPress installer and intuitive website builder justifies charging higher subscription fees ($15 to $25/mo) while slashing support ticket volume. By bundling Softaculous and SitePad with an automated <a href=\"/cpanel-license\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">cPanel license</a> on our <a href=\"/managed-vps\" class=\"text-brand-600 hover:text-brand-700 underline font-medium\">managed VPS</a> systems, your infrastructure delivers an enterprise-grade hosting experience right out of the box.</p>\n</section>"
+}

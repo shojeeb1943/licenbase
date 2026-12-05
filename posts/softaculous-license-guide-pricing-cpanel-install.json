@@ -1,0 +1,57 @@
+{
+  "slug": "softaculous-license-guide-pricing-cpanel-install",
+  "title": "Softaculous License Guide: Pricing & cPanel Setup",
+  "seo_title": "Softaculous License Guide: cPanel Setup",
+  "description": "Complete guide to Softaculous auto-installer licensing, features, pricing, and 3-step installation on cPanel/WHM servers in 2026.",
+  "excerpt": "Learn about Softaculous auto-installer features, wholesale pricing, and how to install and activate it seamlessly on cPanel WHM.",
+  "category": "How-to",
+  "date": "2026-10-10",
+  "updated": "2026-10-10",
+  "image_alt": "Softaculous cPanel installation workflow and activation diagram",
+  "og": {
+    "headline": "Softaculous License Guide",
+    "icon": "layout-grid",
+    "subtitle": "Pricing, features, and cPanel installation"
+  },
+  "related": [
+    [
+      "softaculous-license",
+      "Softaculous license"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "jetbackup-license",
+      "JetBackup license"
+    ]
+  ],
+  "faq": [
+    [
+      "How many scripts are included in Softaculous Premium?",
+      "Softaculous Premium includes over 450 one-click script installers, covering WordPress, Joomla, Drupal, phpBB, Laravel, Nextcloud, and PrestaShop."
+    ],
+    [
+      "What is the cost of a Softaculous license on LicenBase?",
+      "LicenBase offers genuine automated IP <a href=\"/softaculous-license\" class=\"text-blue-600 font-semibold hover:underline\">Softaculous licenses</a> for just $1.50/month for VPS servers."
+    ],
+    [
+      "Does Softaculous work with modern cPanel Jupiter themes?",
+      "Yes. Softaculous integrates seamlessly with both Jupiter and paper_lantern cPanel end-user interfaces."
+    ],
+    [
+      "Can Softaculous automate WordPress core and plugin updates?",
+      "Yes. Administrators and end-users can enable automated WordPress core, plugin, and theme updates with automated pre-upgrade backup snapshots."
+    ],
+    [
+      "How do I force a license refresh in Softaculous via command line?",
+      "Run <code>/usr/local/cpanel/3rdparty/bin/php /usr/local/softaculous/cron.php</code> via SSH terminal as root to refresh the license immediately."
+    ],
+    [
+      "Can administrators restrict which scripts appear in cPanel?",
+      "Yes. WHM administrators can customize the script catalog, disabling obsolete or insecure scripts across all hosted cPanel accounts."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Softaculous is the undisputed king of web application auto-installers, powering one-click script deployments on millions of cPanel, DirectAdmin, and Plesk servers worldwide. For web hosts and agencies, providing Softaculous eliminates manual database setup and zip extractions for clients. Here is a complete guide to Softaculous licensing, features, and installation on cPanel in 2026.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/softaculous-license-guide-pricing-cpanel-install-1.svg\" alt=\"Softaculous cPanel installation workflow and activation diagram\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Three-step installation workflow for Softaculous auto-installer on cPanel and WHM.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Why Hosting Clients Demand Softaculous Premium</h2>\n  <p class=\"text-gray-600\">While Softaculous provides a free edition, it is strictly capped at roughly 50 basic scripts and lacks essential management utilities. Upgrading to Softaculous Premium delivers critical features:</p>\n  <ul class=\"list-disc pl-5 text-gray-600 space-y-2\">\n    <li><strong>450+ Active Applications:</strong> One-click installers for WordPress, Magento, Laravel, Drupal, phpBB, Nextcloud, and more.</li>\n    <li><strong>1-Click WordPress Staging:</strong> Clients can clone a live production website into an isolated staging directory, test plugin updates, and push changes back to production in one click.</li>\n    <li><strong>Remote Cloud Backups:</strong> End-users can schedule automated WordPress backups to Google Drive, Dropbox, AWS S3, or WebDAV storage.</li>\n    <li><strong>Automated CVE Patching:</strong> Built-in cron daemons update outdated client installations before zero-day vulnerabilities can be exploited.</li>\n    <li><strong>WordPress Manager Integration:</strong> Administrators and end-users can manage database tables, reset admin passwords, enable maintenance mode, and toggle SSL with one click.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Prerequisites and WHM IonCube Configuration</h2>\n  <p class=\"text-gray-600\">Softaculous runs inside cPanel's internal PHP runtime (<code>cphp</code>). Before installing the application binaries, enable the IonCube loader in WHM:</p>\n  <ol class=\"list-decimal pl-5 text-gray-600 space-y-2\">\n    <li>Log into <strong>WHM</strong> as <code>root</code> (<code>https://your-server-ip:2087</code>).</li>\n    <li>Go to <strong>Server Configuration &gt; Tweak Settings</strong>.</li>\n    <li>Click on the <strong>PHP</strong> tab.</li>\n    <li>Check the <strong>ioncube</strong> option under <em>cPanel PHP loader</em> and click <strong>Save</strong>.</li>\n  </ol>\n  <p class=\"text-gray-600\">Enabling IonCube ensures the cPanel internal service daemon can decrypt and run the encrypted Softaculous administrative scripts cleanly.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Installing Softaculous via SSH in 3 Minutes</h2>\n  <p class=\"text-gray-600\">Connect to your VPS via SSH as <code>root</code> and execute the official installation commands:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>cd /tmp\nwget -N https://files.softaculous.com/install.sh\nchmod 755 install.sh\n./install.sh</code></pre>\n  <p class=\"text-gray-600\">The installer automatically registers the WHM plugin hooks, configures cron jobs in <code>/etc/cron.d/softaculous</code>, and adds the Softaculous app browser to all user cPanel dashboards.</p>\n  <p class=\"text-gray-600\">The installation process typically finishes in 2 to 3 minutes on standard broadband connections without requiring any web server restarts.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Activating Your Wholesale Softaculous License</h2>\n  <p class=\"text-gray-600\">To unlock the full 450+ script catalog without paying $3.50/month retail fees, bind your server IP to an affordable <a href=\"/softaculous-license\" class=\"text-blue-600 font-semibold hover:underline\">Softaculous license</a> on LicenBase for just $1.50/month. Then execute:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>/usr/local/cpanel/3rdparty/bin/php /usr/local/softaculous/cron.php</code></pre>\n  <p class=\"text-gray-600\">This forces an instant license sync, unlocking all premium applications with zero server reboots required. Pair this with our affordable <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> and <a href=\"/jetbackup-license\" class=\"text-blue-600 font-semibold hover:underline\">JetBackup</a> for a complete hosting deployment.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Setting Up Staging and Automatic Updates for End-Users</h2>\n  <p class=\"text-gray-600\">Inside WHM, navigate to <strong>Plugins &gt; Softaculous - Instant Installs &gt; Settings</strong>. Here you can configure server-wide defaults for client installations:</p>\n  <ul class=\"list-disc pl-5 text-gray-600 space-y-2\">\n    <li><strong>Auto Upgrade WordPress Core:</strong> Automatically upgrade minor versions to keep clients secure against zero-day exploits.</li>\n    <li><strong>Default Backup Directory:</strong> Define whether client backups are stored locally or forced to external object storage endpoints.</li>\n    <li><strong>Pre-Upgrade Snapshots:</strong> Automatically create a restore point before applying plugin updates.</li>\n  </ul>\n  <p class=\"text-gray-600\">This level of automated website maintenance eliminates routine support tickets, allowing hosting providers to scale efficiently while providing clients with agency-tier WordPress management.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Troubleshooting Common Softaculous Install Hurdles</h2>\n  <p class=\"text-gray-600\">If Softaculous throws an IonCube loader missing error, ensure WHM internal PHP loader has IonCube checked under Tweak Settings. If package downloads time out, check your CSF firewall configuration to ensure outbound TCP port 2002 is unblocked.</p>\n  <p class=\"text-gray-600\">Softaculous combined with a wholesale <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> provides an unbeatable platform for shared hosting clients.</p>\n</section>"
+}

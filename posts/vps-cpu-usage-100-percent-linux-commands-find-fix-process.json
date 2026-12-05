@@ -1,0 +1,53 @@
+{
+  "slug": "vps-cpu-usage-100-percent-linux-commands-find-fix-process",
+  "title": "VPS CPU Usage at 100%? Linux Commands to Find and Fix the Process",
+  "seo_title": "VPS CPU at 100%: Linux Commands to Find & Fix",
+  "description": "Discover top Linux commands (htop, ps, pidstat, vmstat) to identify runaway processes causing 100% CPU usage on your VPS and resolve them safely.",
+  "excerpt": "Practical terminal commands and step-by-step methods to trace CPU hogs, terminate rogue scripts, and optimize server workload.",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "Linux VPS 100 percent CPU usage diagnostic commands and process optimization flow",
+  "og": {
+    "headline": "VPS CPU at 100%",
+    "icon": "cpu",
+    "subtitle": "Linux Commands to Find & Fix Processes"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux OS License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "deals",
+      "License Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "What is the fastest Linux terminal command to see which process is using 100% CPU?",
+      "Running `top` or `htop` in your terminal gives an instant real-time view. In `top`, press `P` (capital P) to sort processes by CPU utilization percentage. In `htop`, press `F6` and choose `PERCENT_CPU`."
+    ],
+    [
+      "What is the difference between kill -15 and kill -9?",
+      "`kill -15` (SIGTERM) sends a graceful termination request, allowing the application to save state, close database connections, and flush buffers cleanly. `kill -9` (SIGKILL) forcefully terminates the process immediately at the kernel level, which should be used only if the process is unresponsive to SIGTERM."
+    ],
+    [
+      "Why does high CPU usage persist even when active processes show low percentages?",
+      "Check the `%wa` (I/O wait) metric in `top` or `vmstat 1`. If your VPS storage disk is saturated with heavy database read/writes or memory swapping, the CPU cores spend majority cycles waiting for disk I/O, driving the load average abnormally high."
+    ],
+    [
+      "How does CloudLinux prevent a single website from consuming 100% VPS CPU?",
+      "CloudLinux encapsulates each cPanel user account in an isolated Lightweight Virtual Environment (LVE). You can set strict CPU ceilings (e.g., max 100% of 1 core). If a client's script goes rogue, it throttles only that specific account, keeping the rest of the VPS completely stable."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Seeing your Linux VPS spike to 100% CPU utilization is one of the most urgent operational emergencies a system administrator can face. When compute resources are pinned at maximum capacity, websites load sluggishly or return 504 Gateway Timeout errors, SSH sessions become laggy and unresponsive, and cron tasks begin queuing indefinitely. Pinpointing the exact runaway script, rogue database query, or unauthorized cryptocurrency miner causing the spike requires a structured command-line troubleshooting approach. This hands-on guide details the essential terminal tools—including <code>top</code>, <code>htop</code>, <code>ps</code>, <code>pidstat</code>, and <code>vmstat</code>—to identify the offending process and restore normal server operations.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 1: Real-Time Process Inspection with top and htop</h2>\n  <p>The standard tool pre-installed on virtually all Linux distributions is <code>top</code>. Connect to your VPS via SSH and run:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code>top -c</code></pre>\n  <p>The <code>-c</code> flag displays the full command-line arguments and paths rather than truncated process names. While inside <code>top</code>, press <strong>Shift + P</strong> to instantly sort the process list by CPU percentage in descending order.</p>\n  <p>If installed, <code>htop</code> provides an even more intuitive, color-coded visual overview with interactive filtering:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Install htop on AlmaLinux / Rocky Linux / RHEL\ndnf install epel-release -y && dnf install htop -y\n\n# Launch htop\nhtop</code></pre>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/vps-cpu-usage-100-percent-linux-commands-find-fix-process-1.svg\" alt=\"Linux VPS 100 percent CPU usage diagnostic command pipeline\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Terminal diagnostic sequence: top/htop identification, ps investigation, I/O wait checks, and process termination.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 2: Pinpointing the Exact Process with ps aux</h2>\n  <p>When you need a clean, scriptable snapshot of the top five CPU-consuming processes on your server, use <code>ps</code> sorted by resource utilization:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code>ps aux --sort=-%cpu | head -n 6</code></pre>\n  <p>This command outputs the user owner, Process ID (PID), percentage of CPU and memory consumed, execution time, and the exact executable path. Common culprits include:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>php-fpm or lsphp processes:</strong> Typically indicates a runaway WordPress plugin loop, unoptimized database query, or brute-force POST attack hitting <code>xmlrpc.php</code> or <code>wp-login.php</code>.</li>\n    <li><strong>mysqld / mariadb:</strong> Indicates missing table indexes, runaway un-indexed <code>JOIN</code> operations, or table crashes causing full table scans.</li>\n    <li><strong>Rogue Cron Jobs or Backup Tasks:</strong> Uncompressed tarball operations or backup routines overlapping with peak daytime web traffic hours.</li>\n    <li><strong>Suspicious Hidden Binaries:</strong> Random-character executables in <code>/tmp</code> or <code>/dev/shm</code> indicating cryptocurrency mining malware.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 3: Checking I/O Wait (%wa) vs. Pure Compute</h2>\n  <p>A common pitfall is assuming high load averages always mean heavy CPU computation. Inspect the CPU summary line at the top of <code>top</code> or run <code>vmstat 1 5</code>:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code>vmstat 1 5</code></pre>\n  <p>Look at the <code>wa</code> (Wait) column under the CPU header. If <code>%wa</code> is above 15-20%, your CPU cores are not actually overloaded with calculations; they are stalled waiting for your VPS storage disk to read or write data. If this occurs, identify disk hogs using <code>iotop -oPa</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 4: Using pidstat to Track Process CPU Spikes Over Time</h2>\n  <p>If a rogue script spikes periodically and disappears before you can catch it in <code>top</code>, use <code>pidstat</code> from the <code>sysstat</code> package to record interval sampling:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Sample CPU activity every 2 seconds for 5 iterations\npidstat -u 2 5\n\n# Sample I/O activity per process to detect heavy disk writers\npidstat -d 2 5</code></pre>\n  <p>This reveals the historical behavior of short-lived worker threads that spike compute cycles during incoming web requests.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 5: Gracefully Terminating or Force Killing the Rogue Process</h2>\n  <p>Once you have identified the offending Process ID (PID), terminate it safely:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Step 1: Attempt graceful shutdown (SIGTERM)\nkill -15 &lt;PID&gt;\n\n# Step 2: If the process fails to terminate after 10 seconds, force kill (SIGKILL)\nkill -9 &lt;PID&gt;\n\n# Step 3: Kill all processes belonging to an abusive user\npkill -u abusiveusername -9</code></pre>\n  <p>Always attempt <code>kill -15</code> first to give database engines and web servers an opportunity to release shared memory locks and prevent table corruption.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Step 6: Permanent Prevention with Server Optimization Stacks</h2>\n  <p>Constantly babysitting runaway processes is unsustainable for growing hosting providers. You can permanently eliminate single-tenant CPU spikes with the right infrastructure software:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Enforce Strict User Limits:</strong> A <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a> allows you to allocate exact CPU cores, memory limits, and concurrent connection quotas per tenant. No single website can ever exhaust 100% of your VPS.</li>\n    <li><strong>Accelerate Web Traffic:</strong> Deploying a <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a> reduces PHP process execution times by up to 80% via native LiteSpeed Cache, dramatically reducing baseline CPU usage.</li>\n    <li><strong>Control Panel Management:</strong> Managing your server with an authentic <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> provides real-time Process Manager and Daily Process Log utilities in WHM.</li>\n  </ul>\n  <p>LicenBase provides automated IP licensing for all these optimization tools starting at just $4/month, keeping your VPS fast, stable, and completely protected against CPU spikes.</p>\n</section>\n"
+}

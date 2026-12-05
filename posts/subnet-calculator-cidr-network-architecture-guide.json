@@ -1,0 +1,53 @@
+{
+  "slug": "subnet-calculator-cidr-network-architecture-guide",
+  "title": "Subnet Calculator: Master CIDR & Network Architecture for VPS",
+  "seo_title": "Subnet Calculator: Master CIDR for VPS Nodes",
+  "description": "Master CIDR notation and IPv4 subnetting in 2026. Calculate usable IPs, network boundaries, configure Virtualizor KVM bridges, and test our free subnet tools.",
+  "excerpt": "Learn how to calculate CIDR subnets for VPS nodes: determine usable IPs, broadcast boundaries, configure hypervisor network bridges, and test our free subnet tool.",
+  "category": "Guide",
+  "date": "2026-10-17",
+  "updated": "2026-10-17",
+  "image_alt": "Subnet mask CIDR notation calculation and network virtualization architecture diagram",
+  "og": {
+    "headline": "Subnet & CIDR Calculator",
+    "icon": "server",
+    "subtitle": "Master Subnetting for VPS & KVM Nodes"
+  },
+  "related": [
+    [
+      "virtualizor-license",
+      "Virtualizor License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ]
+  ],
+  "faq": [
+    [
+      "What is CIDR notation in IPv4 networking?",
+      "Classless Inter-Domain Routing (CIDR) notation specifies an IP address and its associated routing prefix length using a slash followed by a bit count (e.g., 192.168.1.0/24). The prefix number indicates how many leading bits represent the network identity, with the remaining bits allocated for host addresses."
+    ],
+    [
+      "Why do subnets lose two IP addresses from total capacity?",
+      "Every standard IPv4 subnet reserves the very first address as the Network Identifier (e.g., 192.168.1.0) and the very last address as the Broadcast Address (e.g., 192.168.1.255). Neither can be assigned to an individual server or virtual machine."
+    ],
+    [
+      "How many usable IP addresses are in a /29, /28, and /27 subnet?",
+      "A /29 subnet has 8 total IPs (6 usable hosts). A /28 subnet has 16 total IPs (14 usable hosts). A /27 subnet has 32 total IPs (30 usable hosts)."
+    ],
+    [
+      "Where can I calculate IPv4 subnets and CIDR blocks online for free?",
+      "Use our free interactive <a href=\"/tools/subnet-calculator/\" class=\"text-blue-600 font-semibold hover:underline\">Subnet Calculator</a> and reference routing masks with our <a href=\"/tools/cidr-reference/\" class=\"text-blue-600 font-semibold hover:underline\">CIDR Reference Table</a>."
+    ],
+    [
+      "How are subnets assigned to virtual machines in Virtualizor?",
+      "Virtualizor uses bridge interfaces (such as viifbr0) to route public CIDR subnets to guest KVM instances. Admins define the IP pool with its gateway and netmask, and Virtualizor automatically assigns and binds IPs during VM provisioning."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Whether you are deploying private server clusters in a data center, provisioning virtual machines on a hypervisor node, or configuring isolated VLANs for multi-tenant web hosting, <strong>IPv4 subnetting and CIDR notation</strong> are fundamental network engineering skills. When a hosting provider allocates an IP block—such as a <code>/29</code> or a <code>/28</code> subnet—how many individual virtual machines can you actually spin up? Where does the default gateway reside, and which IP acts as the broadcast address? Misconfiguring network masks can cause routing loops, split-brain network failures, or unrouteable virtual instances. In this network architecture guide, we explain <strong>how CIDR subnets work, how to calculate usable host addresses, and how to utilize our free subnet calculator tools</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Deconstructing CIDR Prefixes and Host Allocations</h2>\n  <p>An IPv4 address consists of 32 binary bits divided into four 8-bit octets. CIDR notation indicates how many bits are locked for the network prefix:</p>\n  <div class=\"overflow-x-auto rounded-xl border border-gray-200\">\n    <table class=\"w-full text-left text-sm text-gray-600\">\n      <thead class=\"bg-gray-50 text-xs font-bold uppercase text-gray-700\">\n        <tr>\n          <th class=\"p-3\">CIDR Block</th>\n          <th class=\"p-3\">Subnet Mask</th>\n          <th class=\"p-3\">Total IP Addresses</th>\n          <th class=\"p-3\">Usable Host Nodes</th>\n          <th class=\"p-3\">Common Hosting Role</th>\n        </tr>\n      </thead>\n      <tbody class=\"divide-y divide-gray-100\">\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">/29</td>\n          <td class=\"p-3 font-mono\">255.255.255.248</td>\n          <td class=\"p-3\">8</td>\n          <td class=\"p-3 text-blue-600 font-bold\">6</td>\n          <td class=\"p-3\">Small VPS cluster, Router Uplink</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">/28</td>\n          <td class=\"p-3 font-mono\">255.255.255.240</td>\n          <td class=\"p-3\">16</td>\n          <td class=\"p-3 text-blue-600 font-bold\">14</td>\n          <td class=\"p-3\">Mid-sized hypervisor node pool</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">/27</td>\n          <td class=\"p-3 font-mono\">255.255.255.224</td>\n          <td class=\"p-3\">32</td>\n          <td class=\"p-3 text-blue-600 font-bold\">30</td>\n          <td class=\"p-3\">High-density KVM virtualization</td>\n        </tr>\n        <tr>\n          <td class=\"p-3 font-semibold text-gray-900\">/24</td>\n          <td class=\"p-3 font-mono\">255.255.255.0</td>\n          <td class=\"p-3\">256</td>\n          <td class=\"p-3 text-blue-600 font-bold\">254</td>\n          <td class=\"p-3\">Entire Data Center Rack / VLAN</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <p>Calculate subnet boundaries instantly with our free online <a href=\"/tools/subnet-calculator/\" class=\"text-blue-600 font-semibold hover:underline\">Subnet Calculator</a> and reference bit masks using the <a href=\"/tools/cidr-reference/\" class=\"text-blue-600 font-semibold hover:underline\">CIDR Reference Table</a>.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/subnet-calculator-cidr-network-architecture-guide-1.svg\" alt=\"Subnet mask CIDR notation calculation and network virtualization architecture diagram\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Calculating network prefixes, usable IP ranges, broadcast boundaries, and VLANs.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Configuring IP Pools in Virtualizor KVM Hypervisors</h2>\n  <p>When running a virtualization node with <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor</a>, assigning subnets properly ensures newly created guest instances receive network connectivity automatically:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Log into Virtualizor Admin Panel &raquo; IP Pool &raquo; Create IP Pool.</li>\n    <li>Specify your Gateway IP (usually the first usable host, e.g., <code>.1</code>), Netmask, and Primary Nameservers.</li>\n    <li>Input your IP ranges, and Virtualizor will automatically generate bridge routes and inject static IP configurations into guest KVM OS images upon deployment.</li>\n  </ol>\n  <p>Learn how to calculate hypervisor RAM and core density in our companion <a href=\"/blog/virtualizor-license-calculator-node-capacity-guide\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor Capacity &amp; Node Sizing Guide</a>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Private Cluster Networking and VLAN Segmentation</h2>\n  <p>In addition to allocating public IPv4 subnets, production hosting environments utilize private RFC 1918 subnets (such as <code>10.0.0.0/24</code> or <code>172.16.0.0/24</code>) on secondary internal network interfaces. This establishes unmetered, high-speed, secure communication channels between your front-end LiteSpeed web nodes and back-end MySQL or Redis database clusters without exposing database ports to the public internet.</p>\n  <p>Once your IP addresses are assigned to virtual hosts, ensure your authoritative reverse DNS (PTR) and domain A records resolve properly. Test global propagation and DNSSEC status using our <a href=\"/blog/dns-resolver-checker-troubleshoot-records-guide\" class=\"text-blue-600 font-semibold hover:underline\">DNS Resolver &amp; Troubleshooting Guide</a>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Deploying Enterprise Virtualization with LicenBase</h2>\n  <p>Build and scale your virtual server hosting infrastructure with wholesale licensing from LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Deploy automated KVM virtualization with an authentic <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor license</a> for $5.00/mo.</li>\n    <li>Empower customer control panels with an official <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a>.</li>\n    <li>Isolate tenant resources and prevent noisy neighbor lag with <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux OS</a>.</li>\n    <li>Automate client billing and VM provisioning via <a href=\"/whmcs-license\" class=\"text-blue-600 font-semibold hover:underline\">WHMCS</a>.</li>\n  </ul>\n  <p>Explore our discounted <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages</a>, read our company background <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or connect with our support specialists on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "identify-process-using-port-80-443-linux-vps",
+  "title": "How to Check Which Process Is Using Port 80 and 443 on Linux VPS",
+  "seo_title": "Check Processes Using Port 80 & 443 on Linux VPS",
+  "description": "Identify which process is binding to Port 80 and 443 on your Linux VPS. Step-by-step troubleshooting with netstat, ss, lsof, and resolving web server conflicts.",
+  "excerpt": "Find which process is using Port 80 and 443 on Linux. Use lsof, ss, and netstat to resolve Nginx, Apache, and LiteSpeed port conflicts.",
+  "category": "How-to",
+  "date": "2026-11-12",
+  "updated": "2026-11-12",
+  "image_alt": "Diagnostic command workflow using ss, lsof, and netstat to inspect PID listeners on HTTP Port 80 and HTTPS Port 443",
+  "og": {
+    "headline": "Check Port 80 & 443 Usage",
+    "icon": "server",
+    "subtitle": "Identify PIDs & resolve web server conflicts"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed Web Server"
+    ]
+  ],
+  "faq": [
+    [
+      "Why does Apache or LiteSpeed fail to start with 'Address already in use: make_sock: could not bind to address'?",
+      "This error occurs when another process or conflicting web server daemon (such as Nginx, an orphaned Apache thread, or a Docker container) is already bound to Port 80 (HTTP) or Port 443 (HTTPS)."
+    ],
+    [
+      "What is the fastest CLI command to find the process using Port 80?",
+      "Run 'ss -tlpn sport = :80' or 'lsof -i :80'. Both commands immediately return the active process name, user ownership, and Process ID (PID) bound to the port."
+    ],
+    [
+      "How do I terminate a stubborn process holding Port 80 or 443?",
+      "Identify the PID with 'lsof -i :80' and terminate it gracefully with 'kill [PID]'. If the process refuses to stop, force termination using 'kill -9 [PID]'."
+    ],
+    [
+      "Can Apache and Nginx run on the same VPS simultaneously?",
+      "Yes, but they cannot both bind to the exact same IP and port combination. The standard architecture is configuring Nginx as a front-end reverse proxy on ports 80/443, which forwards dynamic requests to Apache on internal ports 8080/8443."
+    ],
+    [
+      "How do I prevent web server port binding conflicts after server reboots?",
+      "Ensure only one web server service is enabled in systemd. If switching from Apache to LiteSpeed, disable Apache with 'systemctl disable httpd' and enable LiteSpeed with 'systemctl enable lsws'."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Attempting to start or restart Apache, LiteSpeed, or Nginx only to be greeted by <code>Address already in use: make_sock: could not bind to address 0.0.0.0:80</code> is a classic Linux systems administration challenge. When two web daemons collide over the standard HTTP (80) and HTTPS (443) network ports, your web server halts and visitor websites go offline immediately. This guide walks you through the fastest CLI diagnostic commands to identify, inspect, and terminate rogue processes locking these critical ports.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/identify-process-using-port-80-443-linux-vps-1.svg\" alt=\"Diagnostic command workflow using ss, lsof, and netstat to inspect PID listeners on HTTP Port 80 and HTTPS Port 443\" width=\"960\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Figure 1: Diagnostic command workflow using ss, lsof, and netstat to inspect PID listeners on HTTP Port 80 and HTTPS Port 443.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Method 1: Using the Modern ss Utility (Recommended)</h2>\n  <p>The <code>ss</code> (socket statistics) utility is built into modern Linux distributions (AlmaLinux, Ubuntu, Debian, Rocky Linux) and queries socket information directly from the Linux kernel without performance overhead:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>ss -tlpn '( sport = :80 or sport = :443 )'</code></pre>\n  <p>The flags mean:</p>\n  <ul class=\"list-disc pl-6 space-y-2 text-gray-700\">\n    <li><code>-t</code>: Display TCP sockets only.</li>\n    <li><code>-l</code>: Filter for listening sockets.</li>\n    <li><code>-p</code>: Show the process name and PID holding the socket.</li>\n    <li><code>-n</code>: Show raw numerical port numbers rather than protocol names.</li>\n  </ul>\n  <p>The output will display the exact daemon name (such as <code>nginx</code>, <code>httpd</code>, <code>lsws</code>, or <code>docker-proxy</code>) along with its specific PID.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Method 2: Using lsof for Comprehensive Process Details</h2>\n  <p>If <code>ss</code> indicates an unfamiliar process or you need the absolute binary path of the daemon holding the port, use <code>lsof</code> (list open files):</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>lsof -i :80 -i :443</code></pre>\n  <p>This command prints the user account running the binary, the file descriptor type, and the PID. If <code>lsof</code> is not installed on your system, install it in seconds:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>dnf install lsof   # AlmaLinux / RHEL / CentOS\napt install lsof   # Ubuntu / Debian</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Method 3: Legacy netstat Command</h2>\n  <p>If you are working on legacy systems, <code>netstat</code> remains widely available:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>netstat -tulpen | grep -E ':(80|443)\\s'</code></pre>\n  <p>Verify that the listener state is <code>LISTEN</code> and note the process identifier in the rightmost column.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Step-by-Step Conflict Resolution Workflow</h2>\n  <p>Once you know which application is occupying Port 80 or 443, apply the appropriate remediation:</p>\n  <ol class=\"list-decimal pl-6 space-y-2 text-gray-700\">\n    <li><strong>Conflicting Rival Web Server (e.g., Nginx holding port while starting Apache):</strong>\n      <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>systemctl stop nginx\nsystemctl disable nginx</code></pre>\n    </li>\n    <li><strong>Orphaned Zombie Apache or LiteSpeed Thread:</strong>\n      <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>killall -9 httpd lsphp litespeed</code></pre>\n    </li>\n    <li><strong>Docker Container Binding Ports:</strong>\n      <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>docker ps --filter \"publish=80\"\ndocker stop [container_id]</code></pre>\n    </li>\n    <li><strong>Restart Your Primary Web Server Cleanly:</strong>\n      <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>systemctl start httpd     # For Apache\nsystemctl start lsws      # For LiteSpeed</code></pre>\n    </li>\n  </ol>\n  <p>On servers managed with a <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a>, you can also trigger the official cPanel service restarter to ensure all internal hooks initialize properly:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>/scripts/restartsrv_httpd</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Preventing Systemd Service Conflicts on Boot</h2>\n  <p>To ensure that competing daemons do not attempt to bind port 80 simultaneously during server reboots, inspect your active systemd service units:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>systemctl list-unit-files --state=enabled | grep -E '(httpd|nginx|lsws|cpanel)'</code></pre>\n  <p>If both <code>nginx.service</code> and <code>httpd.service</code> are enabled, disable the unwanted daemon permanently. If you operate an automated hosting environment, consider deploying a high-performance <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a> on our <a href=\"/managed-vps\" class=\"text-blue-600 font-semibold hover:underline\">managed VPS</a> systems, where service states and port bindings are proactively monitored 24/7 by Linux sysadmins.</p>\n</section>"
+}

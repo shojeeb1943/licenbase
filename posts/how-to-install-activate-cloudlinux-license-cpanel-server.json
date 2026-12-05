@@ -1,0 +1,61 @@
+{
+  "slug": "how-to-install-activate-cloudlinux-license-cpanel-server",
+  "title": "Install & Activate CloudLinux on cPanel Server: Guide",
+  "seo_title": "Install CloudLinux on cPanel Server Guide",
+  "description": "Step-by-step tutorial to convert an AlmaLinux/CentOS cPanel server to CloudLinux OS using cldeploy, activate IP licenses, and configure CageFS.",
+  "excerpt": "Complete guide to upgrading a cPanel VPS to CloudLinux OS via cldeploy, activating wholesale IP licenses, and initializing CageFS.",
+  "category": "How-to",
+  "date": "2026-10-11",
+  "updated": "2026-10-11",
+  "image_alt": "CloudLinux deployment workflow on cPanel server via cldeploy script",
+  "og": {
+    "headline": "Install CloudLinux cPanel",
+    "icon": "shield-check",
+    "subtitle": "Complete setup and activation guide"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux license"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed license"
+    ]
+  ],
+  "faq": [
+    [
+      "Will installing CloudLinux delete my existing cPanel websites?",
+      "No. The official <code>cldeploy</code> script performs a non-destructive in-place conversion, upgrading kernel packages and system libraries without altering client accounts or MySQL databases."
+    ],
+    [
+      "How long does the CloudLinux conversion process take?",
+      "On a typical Linux VPS with high-speed NVMe storage, the conversion script takes between 10 and 15 minutes to compile and replace packages."
+    ],
+    [
+      "How do I activate my CloudLinux license after conversion?",
+      "With LicenBase wholesale IP licensing, the license activates automatically based on your server's registered IP address. Run <code>cldeploy -k IP</code> or <code>rhn_check</code> to verify."
+    ],
+    [
+      "What command initializes CageFS on a fresh CloudLinux server?",
+      "Run <code>cagefsctl --init</code> followed by <code>cagefsctl --enable-all</code> via root SSH terminal."
+    ],
+    [
+      "How do I check if my server is running the CloudLinux kernel?",
+      "Execute <code>uname -r</code> in your terminal. You should see <code>.lve.</code> in the kernel version string."
+    ],
+    [
+      "Can CloudLinux limit MySQL database resource usage per user?",
+      "Yes. CloudLinux includes MySQL Governor, which monitors database queries in real time and automatically throttles abusive accounts that exceed CPU or I/O limits."
+    ],
+    [
+      "Can I revert back to AlmaLinux if needed?",
+      "Yes. CloudLinux provides a restoration command <code>cldeploy -c</code> to cleanly unregister and restore original AlmaLinux distribution repositories without losing customer account data."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Upgrading your cPanel VPS from standard Linux to CloudLinux OS is the single most effective way to eliminate server crashes caused by abusive client websites. Thanks to CloudLinux's automated conversion tool, you can upgrade a live, production server in under 15 minutes with zero data loss and minimal downtime. Here is the complete step-by-step installation and activation guide in 2026.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/how-to-install-activate-cloudlinux-license-cpanel-server-1.svg\" alt=\"CloudLinux deployment workflow on cPanel server via cldeploy script\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Three-stage deployment workflow: cldeploy script execution, kernel swap reboot, and CageFS initialization.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Step 1: Pre-Installation Checklist and System Verification</h2>\n  <p class=\"text-gray-600\">Before initiating the conversion, ensure your virtual private server meets the fundamental system requirements:</p>\n  <ul class=\"list-disc pl-5 text-gray-600 space-y-2\">\n    <li>An active <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM server</a> running AlmaLinux 8 or 9, CentOS 7, or Rocky Linux.</li>\n    <li>Root SSH terminal access with sudo administrative privileges.</li>\n    <li>At least 4 GB of free disk space on the root filesystem (<code>/</code>) to accommodate new kernel RPMs and CageFS skeleton directories.</li>\n    <li>A registered IP-bound <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a> active on your LicenBase account ($7.00/mo).</li>\n  </ul>\n  <p class=\"text-gray-600\">It is recommended to take a full server snapshot or run an automated JetBackup cycle before starting major operating system conversions.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Step 2: Download and Run the cldeploy Script</h2>\n  <p class=\"text-gray-600\">Connect to your VPS via SSH as <code>root</code> and download the official CloudLinux conversion utility:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>cd /tmp\nwget https://repo.cloudlinux.com/cloudlinux/sources/cln/cldeploy\nsh cldeploy -i</code></pre>\n  <p class=\"text-gray-600\">The script automatically registers your server IP with CloudLinux Network (CLN), replaces standard distribution packages with CloudLinux equivalents, and compiles the LVE-enabled kernel without touching client data or databases. During the conversion process, standard Apache modules, MariaDB libraries, and system utilities are smoothly linked to CloudLinux repositories. The installation log is mirrored to <code>/var/log/cldeploy.log</code> for real-time monitoring and verification.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Step 3: Reboot and Verify the LVE Kernel</h2>\n  <p class=\"text-gray-600\">Once the installer completes with <em>\"Complete! System converted successfully\"</em>, reboot your VPS:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>reboot</code></pre>\n  <p class=\"text-gray-600\">After the server restarts, verify that the CloudLinux kernel is active:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>uname -r</code></pre>\n  <p class=\"text-gray-600\">The output will contain <code>.lve.</code>, confirming that kernel-level resource boundaries are active.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Step 4: Initialize CageFS Virtual Sandboxes</h2>\n  <p class=\"text-gray-600\">To isolate users and eliminate cross-account symlink traversal attacks, initialize CageFS:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono\"><code>cagefsctl --init\ncagefsctl --enable-all</code></pre>\n  <p class=\"text-gray-600\">CageFS encapsulates each cPanel user in their own virtualized file system, preventing users from seeing other accounts, system configuration files, or server processes.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Step 5: Configure LVE Manager Resource Limits and MySQL Governor</h2>\n  <p class=\"text-gray-600\">Log into WHM as root and open the <strong>LVE Manager</strong> interface. Set baseline resource limits across your hosting packages:</p>\n  <ul class=\"list-disc pl-5 text-gray-600 space-y-2\">\n    <li><strong>SPEED:</strong> 100% (1 vCPU core). Prevents single sites from saturating multi-core CPUs.</li>\n    <li><strong>PMEM (Physical Memory):</strong> 1024 MB. Restricts memory usage per account.</li>\n    <li><strong>IO / IOPS:</strong> 20 MB/s and 1024 IOPS. Prevents disk bottlenecks.</li>\n    <li><strong>EP (Entry Processes):</strong> 20 concurrent connections. Stops slow script attacks.</li>\n  </ul>\n  <p class=\"text-gray-600\">To monitor and throttle runaway database queries, initialize MySQL Governor with <code>governor-mysql --install</code> via terminal. MySQL Governor prevents slow, poorly indexed database queries from monopolizing system input/output threads, maintaining sub-second query response times even during heavy concurrent traffic surges across dynamic WordPress e-commerce websites.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Summary: Enterprise Multi-Tenant Stability</h2>\n  <p class=\"text-gray-600\">CloudLinux OS transforms fragile shared hosting servers into robust, multi-tenant cloud platforms. Pair your wholesale <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a> with <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server</a> to deliver lightning-fast page loading speeds with 99.99% server stability.</p>\n</section>"
+}

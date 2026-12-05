@@ -1,0 +1,53 @@
+{
+  "slug": "como-resolver-alto-uso-cpu-ram-vps-linux",
+  "title": "Como Resolver Alto Uso de CPU e RAM em Servidor VPS Linux",
+  "seo_title": "Resolver Alto Uso CPU e RAM VPS Linux",
+  "description": "Aprenda como identificar e resolver gargalos de alto uso de CPU e memória RAM em servidores VPS Linux. Otimize MySQL, PHP-FPM, Apache e processos zumbis.",
+  "excerpt": "Técnicas essenciais para diagnosticar sobrecarga de CPU e RAM no Linux: comandos top e htop, ajuste do MariaDB e otimização do PHP.",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "Diagnóstico de alto uso de CPU e memória RAM em servidor VPS Linux comandos",
+  "og": {
+    "headline": "Alto Uso de CPU e RAM",
+    "icon": "cpu",
+    "subtitle": "Como otimizar seu servidor VPS Linux"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "Licença LiteSpeed Web Server"
+    ],
+    [
+      "cpanel-license",
+      "Licença cPanel & WHM"
+    ],
+    [
+      "cloudlinux-license",
+      "Licença CloudLinux"
+    ],
+    [
+      "deals",
+      "Combos de Licenças"
+    ]
+  ],
+  "faq": [
+    [
+      "Quais os melhores comandos no Linux para monitorar CPU e RAM?",
+      "Os comandos mais recomendados são `htop` (painel visual interativo), `top` (padrão em qualquer distribuição), `free -h` (para visualizar memória RAM livre e swap) e `ps aux --sort=-%mem | head -n 10` (lista os processos que mais consomem memória)."
+    ],
+    [
+      "O que significa 'Swap' e por que ele deixa o servidor lento?",
+      "O swap é um espaço no disco rígido utilizado como memória virtual de emergência quando a memória RAM física acaba. Como os discos (mesmo SSDs) são ordens de magnitude mais lentos que a RAM, o uso intenso de swap causa travamentos no sistema operacional."
+    ],
+    [
+      "Como saber se o banco de dados MariaDB/MySQL está sobrecarregando a CPU?",
+      "Acesse o console do MySQL como root e rode o comando `SHOW FULL PROCESSLIST;`. Ele exibirá em tempo real todas as consultas em execução, permitindo identificar consultas demoradas ou sem índices adequados."
+    ],
+    [
+      "O LiteSpeed ajuda a reduzir o consumo de memória RAM do VPS?",
+      "Sim. O LiteSpeed substitui os processos volumosos do Apache por um modelo orientado a eventos leve, liberando centenas de megabytes de memória RAM para os bancos de dados."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Manter um servidor VPS Linux funcionando de forma estável e ágil exige monitoramento constante dos recursos de hardware. Quando o uso de CPU chega a 100% ou a memória RAM física se esgota completamente, o sistema operacional começa a usar a memória swap do disco, os sites apresentam lentidão extrema e o banco de dados MariaDB pode ser subitamente finalizado pelo mecanismo <em>OOM Killer (Out Of Memory)</em>. Antes de gastar dinheiro contratando planos de VPS mais caros na nuvem, é essencial diagnosticar a origem do gargalo e aplicar otimizações nos serviços. Neste guia prático, apresentamos os comandos, técnicas de análise e procedimentos essenciais para solucionar problemas de sobrecarga de CPU e RAM no Linux.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Comandos de Diagnóstico Rápido: top, htop e free</h2>\n  <p>O primeiro passo ao notar lentidão é acessar o terminal SSH e inspecionar os recursos em tempo real com ferramentas nativas do sistema:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># Verificar o consumo de memória física e swap:\nfree -h\n\n# Identificar os 10 processos que mais consomem memória RAM:\nps aux --sort=-%mem | head -n 11\n\n# Monitoramento interativo:\nhtop</code></pre>\n  <p>No <code>htop</code>, verifique a barra de <em>Load Average</em> e a coluna <em>MEM%</em> para descobrir se o gargalo é provocado por processos do PHP, do MariaDB/MySQL ou do servidor web Apache.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/como-resolver-alto-uso-cpu-ram-vps-linux-1.svg\" alt=\"Fluxo de diagnóstico e mitigação de alto uso de CPU e RAM no Linux\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Fluxo de diagnóstico para identificar e otimizar processos pesados de CPU e RAM em servidores VPS.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Otimizando os Pools de Processos do PHP-FPM</h2>\n  <p>Se você hospeda múltiplos sites em WordPress, os processos do <code>php-fpm</code> costumam ser os maiores consumidores de memória. Se o parâmetro <code>pm.max_children</code> for configurado em um valor muito alto, dezenas de workers serão criados simultaneamente sob picos de tráfego, esgotando toda a RAM:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Calcule a Memória Disponível:</strong> Se cada processo PHP consome cerca de 60 MB e você possui 2 GB livres para o PHP, o valor máximo seguro de <code>pm.max_children</code> deve ser por volta de 30 a 35 workers.</li>\n    <li><strong>Defina o Gerenciamento Dinâmico ou OnDemand:</strong> Configure <code>pm = ondemand</code> para servidores com poucos acessos para liberar memória RAM quando os sites estiverem ociosos.</li>\n    <li><strong>Defina o limite de requisições:</strong> Defina <code>pm.max_requests = 500</code> para reiniciar workers periodicamente e eliminar vazamentos de memória (memory leaks) de scripts PHP mal desenvolvidos.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Reduzindo o Consumo de Memória do MySQL / MariaDB</h2>\n  <p>O MariaDB aloca grandes blocos de memória para buffers de tabelas. Ajustar o arquivo de configuração <code>/etc/my.cnf</code> pode evitar o esgotamento prematuro da memória RAM:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Ajuste do innodb_buffer_pool_size:</strong> Em servidores compartilhados, configure o buffer pool para cerca de 40% a 50% da memória RAM total, evitando que o banco concorra com o servidor web.</li>\n    <li><strong>Controle de Conexões Concorrentes:</strong> Reduza o <code>max_connections</code> para 100 ou 150, impedindo que centenas de conexões ociosas consumam RAM desnecessária.</li>\n    <li><strong>Log de Consultas Lentas (Slow Query Log):</strong> Ative o <code>slow_query_log = 1</code> e <code>long_query_time = 2</code> para registrar consultas que demoram mais de dois segundos e precisam de índices.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Controlar Tarefas Cron e Backups em Horários de Pico</h2>\n  <p>Rotinas automatizadas de backup e cron jobs pesados de plugins como o WooCommerce ou backups do cPanel podem consumir 100% da CPU se forem executados durante o dia:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Agendamento Noturno:</strong> Transfira todos os backups automáticos para a madrugada (entre 02:00 e 05:00), quando o tráfego de visitantes é mínimo.</li>\n    <li><strong>Prioridade de Processos com nice e ionice:</strong> Execute scripts de manutenção com prioridade baixa (<code>nice -n 19 ionice -c 3 backup-script.sh</code>) para que eles não travem as requisições web.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Acelerando o Servidor com LiteSpeed e CloudLinux</h2>\n  <p>Para servidores com grande volume de acessos diários, substituir o Apache tradicional por uma <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">licença LiteSpeed</a> reduz o consumo de CPU em até 70% graças ao cache LSCache a nível de servidor.</p>\n  <p>Além disso, a implementação de uma <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">licença CloudLinux</a> impede que qualquer conta de cliente monopolize a CPU ou a memória física, isolando cada usuário em gaiolas virtuais seguras. Conheça também nossos <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combos promocionais</a> para turbinar seu <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel VPS</a> com custos mínimos e estabilidade absoluta.</p>\n</section>\n"
+}

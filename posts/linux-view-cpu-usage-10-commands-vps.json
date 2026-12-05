@@ -1,0 +1,53 @@
+{
+  "slug": "linux-view-cpu-usage-10-commands-vps",
+  "title": "Linux View CPU Usage: 10 Commands to Find High-CPU Processes",
+  "seo_title": "Linux View CPU Usage: 10 Commands for VPS",
+  "description": "Master 10 Linux commands to view CPU usage on a VPS. Learn how top, htop, ps, mpstat, vmstat, and sar diagnose runaway processes and server bottlenecks.",
+  "excerpt": "Diagnose high CPU usage on your Linux VPS: 10 commands including top, htop, ps, and mpstat to find runaway processes and solve server lag fast.",
+  "category": "How-to",
+  "date": "2026-10-17",
+  "updated": "2026-10-17",
+  "image_alt": "10 Linux commands to monitor and analyze CPU usage on VPS servers diagram",
+  "og": {
+    "headline": "Linux View CPU Usage",
+    "icon": "cpu",
+    "subtitle": "10 Commands to Find High CPU"
+  },
+  "related": [
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ]
+  ],
+  "faq": [
+    [
+      "What is the difference between CPU Usage percentage and Load Average in Linux?",
+      "CPU Usage reflects the instantaneous percentage of processing cycles utilized by active tasks. Load Average measures the average number of processes in a runnable or uninterruptible state (waiting for CPU or disk I/O) over 1, 5, and 15-minute intervals. A load average higher than your total CPU cores indicates a bottleneck."
+    ],
+    [
+      "Which Linux command is best for real-time interactive CPU monitoring?",
+      "htop is widely regarded as the best interactive CLI tool. It provides a color-coded per-core utilization bar, process tree view, and allows sorting by CPU% or memory with a single keystroke."
+    ],
+    [
+      "How do I quickly find the top 5 CPU-consuming processes in Linux?",
+      "Run ps aux --sort=-%cpu | head -n 6. This outputs the top 5 processes ordered by CPU consumption along with their PID, user, and execution path."
+    ],
+    [
+      "What does high %wa (iowait) mean in top or mpstat?",
+      "High %wa indicates that your CPU is idling while waiting for slow disk read/write operations to finish. On a VPS, this is often caused by heavy database queries, unoptimized backups, or noisy neighbors on shared storage nodes."
+    ],
+    [
+      "How does CloudLinux prevent a single user from maxing out server CPU?",
+      "CloudLinux uses Lightweight Virtualized Environments (LVE) to enforce hardware CPU quotas per cPanel account. If an account attempts to exceed its allocated CPU limit, the OS throttles that specific tenant without affecting the rest of the server."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">You log into your Linux VPS or dedicated server and notice that website pages take ten seconds to load, SSH shell keystrokes lag noticeably, and monitoring dashboards display an alarming 100% CPU utilization. High CPU load on a web server is an urgent emergency: it degrades user experience, hurts search engine crawl budgets, and can trigger automated host restarts. But how do you pinpoint exactly which process, tenant account, or rogue background script is responsible? In this technical sysadmin guide, we examine <strong>10 essential Linux commands to view CPU usage</strong>, identify runaway processes, and restore server stability.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Real-Time Interactive Monitors: top, htop, and atop</h2>\n  <p>For immediate interactive visibility into processor utilization, these real-time tools are your primary defense:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong><code>top</code> (Native Standard):</strong> Available on every Linux distribution. Press <code>P</code> to sort processes by CPU usage, <code>1</code> to display individual CPU cores, and <code>c</code> to show full command arguments.</li>\n    <li><strong><code>htop</code> (Enhanced Visual Tool):</strong> Provides color-coded CPU bar graphs per core, interactive mouse support, and horizontal scrolling for long command lines. Install via <code>yum install htop</code> or <code>apt install htop</code>.</li>\n    <li><strong><code>atop</code> (Advanced System Monitor):</strong> Highlights saturated system resources in red and records historical resource snapshots, enabling post-mortem diagnosis after a crash.</li>\n  </ul>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/linux-view-cpu-usage-10-commands-vps-1.svg\" alt=\"10 Linux commands to monitor and analyze CPU usage on VPS servers diagram\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Overview of top Linux commands for diagnosing CPU bottlenecks on VPS instances.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Scriptable Process Snapshot Commands: ps, pgrep, and pidstat</h2>\n  <p>When writing automated diagnostic scripts or needing non-interactive terminal output:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong><code>ps aux --sort=-%cpu | head -n 11</code>:</strong> Instantly prints the top 10 CPU-consuming processes on the server.</li>\n    <li><strong><code>ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu | head</code>:</strong> Clean, custom-formatted table showing PID, parent PID, command, memory%, and CPU%.</li>\n    <li><strong><code>pidstat 1 5</code>:</strong> Part of the <code>sysstat</code> package. Reports CPU usage for individual tasks at 1-second intervals, distinguishing between user space (<code>%usr</code>) and kernel system time (<code>%system</code>).</li>\n    <li><strong><code>pgrep -l -u &lt;username&gt;</code>:</strong> Lists all active processes owned by a specific cPanel user account.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. System Bottleneck and Historical Analysis: mpstat, vmstat, and sar</h2>\n  <p>To determine whether high CPU load is caused by user execution (<code>%usr</code>), system kernel waits (<code>%sys</code>), or IO bottlenecks (<code>%wa</code>):</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong><code>mpstat -P ALL 1</code>:</strong> Breaks down CPU distribution across every individual core. If Core 0 is at 100% while Core 1 is at 5%, your workload is single-threaded.</li>\n    <li><strong><code>vmstat 1 5</code>:</strong> Displays system run-queue length (column <code>r</code>). If the run-queue exceeds your total vCPU count, tasks are bottlenecked waiting for processor time.</li>\n    <li><strong><code>sar -u</code> (Historical Audit):</strong> Part of the <code>sysstat</code> suite. Reviews hourly CPU statistics over the past 24 hours, letting you pinpoint when a traffic spike occurred.</li>\n  </ul>\n  <p>When you encounter a runaway process, you can immediately deprioritize it using <code>renice +10 -p &lt;PID&gt;</code> or gracefully terminate it using <code>kill -15 &lt;PID&gt;</code>.</p>\n  <p>Eliminate noisy neighbor CPU spikes permanently by isolating cPanel tenant resources with <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux OS</a>, streamline server control via an authentic <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a>, and accelerate execution with <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed</a>.</p>\n  <p>Explore our discounted <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages</a>, read more <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us</a>, review our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or contact our team via our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

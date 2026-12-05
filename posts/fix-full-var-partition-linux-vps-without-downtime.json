@@ -1,0 +1,49 @@
+{
+  "slug": "fix-full-var-partition-linux-vps-without-downtime",
+  "title": "How to Fix Full /var Partition on Linux VPS Without Downtime",
+  "seo_title": "Fix Full /var Partition on Linux VPS Safely",
+  "description": "Resolve a 100% full /var partition on your Linux VPS without server downtime. Step-by-step cleanup for journal logs, cPanel backups, and MySQL logs.",
+  "excerpt": "Clear a 100% full /var partition on Linux VPS without rebooting. Safe cleanup commands for journal logs, Exim queues, and MySQL logs.",
+  "category": "How-to",
+  "date": "2026-11-10",
+  "updated": "2026-11-10",
+  "image_alt": "Disk usage breakdown of Linux /var partition showing systemd journal logs, cPanel backup archives, MySQL ibdata1, and spool",
+  "og": {
+    "headline": "Fix Full /var Partition",
+    "icon": "database",
+    "subtitle": "Zero-downtime Linux VPS disk recovery"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "virtualizor-license",
+      "Virtualizor License"
+    ]
+  ],
+  "faq": [
+    [
+      "Why is my Linux VPS /var partition at 100% disk usage?",
+      "The /var directory stores dynamic, variable system data. The most common disk hogs are unpruned systemd journal logs (/var/log/journal), runaway web server error logs, unpurged MySQL binary logs (/var/lib/mysql), frozen Exim mail queues (/var/spool/exim), or aborted backup dumps."
+    ],
+    [
+      "Will deleting files from /var cause server downtime or data loss?",
+      "Deleting critical database directories or active PID files will break services. However, following targeted vacuuming commands for systemd journals, purging expired MySQL binary logs via SQL, and clearing mail queues can safely reclaim tens of gigabytes without stopping live web services."
+    ],
+    [
+      "How do I instantly free up disk space from systemd logs in /var/log?",
+      "Run 'journalctl --vacuum-time=3d' to remove journal logs older than 3 days, or 'journalctl --vacuum-size=500M' to clamp total journal disk usage to 500 MB. This reclaims gigabytes of disk space instantaneously."
+    ],
+    [
+      "What should I do if MySQL won't start because /var is full?",
+      "When /var hits 100%, MySQL halts to prevent database corruption. First vacuum systemd journals to free up 500 MB to 2 GB. Once free space is available, start MySQL and purge old binary logs properly."
+    ],
+    [
+      "Why does 'df -h' still show 100% full after deleting large log files?",
+      "If an active process (like Apache, Nginx, or Exim) still holds an open file handle to a deleted log file, the Linux kernel retains the disk blocks until the process releases the handle. Run 'lsof +L1 /var' to find these processes and reload them."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">A 100% full <code>/var</code> partition is one of the most urgent operational emergencies a Linux systems administrator can face. Because <code>/var</code> houses active database tables, mail queues, systemd journals, and runtime lock files, total disk exhaustion causes MySQL to crash, stops incoming email processing, and locks control panel sessions. Fortunately, you can safely diagnose and reclaim gigabytes of storage across your Linux VPS without rebooting or incurring service downtime.</p>\n\n<figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/fix-full-var-partition-linux-vps-without-downtime-1.svg\" alt=\"Disk usage breakdown of Linux /var partition showing systemd journal logs, cPanel backup archives, MySQL ibdata1, and spool\" width=\"960\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Figure 1: Storage consumption hotspots in the Linux /var partition and safe zero-downtime cleanup remedies.</figcaption>\n</figure>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Step 1: Diagnose Which /var Subdirectory Is Full</h2>\n  <p>Before executing cleanup commands, verify disk utilization using the <code>df</code> and <code>du</code> utilities:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>df -h /var</code></pre>\n  <p>To identify the specific directory consuming the most storage, execute a ranked top-10 disk inspection:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>du -sh /var/* 2&gt;/dev/null | sort -rh | head -n 10</code></pre>\n  <p>In 90% of Linux VPS environments, the culprits reside in <code>/var/log</code>, <code>/var/lib/mysql</code>, <code>/var/spool</code>, or <code>/var/cpanel</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Step 2: Vacuum Systemd Journal Logs (Instant Reclaim)</h2>\n  <p>Modern Linux distributions (AlmaLinux, Rocky Linux, Ubuntu, Debian) run <code>systemd-journald</code>, which logs kernel and service activity indefinitely if left unconfigured. In active production servers, <code>/var/log/journal</code> routinely swells to 15 GB or more.</p>\n  <p>Vacuum expired journal logs immediately without stopping logging services:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>journalctl --vacuum-time=3d\njournalctl --vacuum-size=500M</code></pre>\n  <p>To prevent future journal bloat permanently, edit <code>/etc/systemd/journald.conf</code> and set <code>SystemMaxUse=500M</code>, then restart the journal daemon with <code>systemctl restart systemd-journald</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Step 3: Purge MySQL Binary Logs Safely</h2>\n  <p>If <code>/var/lib/mysql</code> is consuming massive space, check for an accumulation of MySQL binary logs (named <code>binlog.000001</code>, <code>mysql-bin.000002</code>, etc.). <strong>Never delete active database tables or ibdata files directly from the command line!</strong></p>\n  <p>Instead, log into MySQL as root and purge expired binary logs through the database engine:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>mysql -u root -p\nPURGE BINARY LOGS BEFORE NOW() - INTERVAL 3 DAY;\nEXIT;</code></pre>\n  <p>This safely removes historical transaction logs that are no longer needed for replication while preserving database transactional integrity.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Step 4: Clear Frozen Exim Mail Queues</h2>\n  <p>If a WordPress website or contact form on your server was compromised and attempted to blast outbound spam, thousands of undeliverable messages will accumulate in <code>/var/spool/exim</code>. Inspect the queue size:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>exim -bpc</code></pre>\n  <p>If you see thousands of stuck or frozen messages, delete all frozen emails with a single command:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>exiqgrep -z -i | xargs exim -Mrm</code></pre>\n  <p>This immediately frees up disk blocks and inodes, restoring mail processing without requiring an Exim restart.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Step 5: Identify Open Deleted Files with lsof</h2>\n  <p>A common pitfall occurs when an administrator runs <code>rm access_log</code>, but <code>df -h</code> continues reporting 100% disk usage. In Linux, if a running daemon (such as Apache or Nginx) still holds the file open, the disk space is not released. Run this diagnostic command to find open unlinked files:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>lsof +L1 /var</code></pre>\n  <p>Locate the service holding the deleted file and reload the service gracefully (e.g., <code>systemctl reload httpd</code>) to release the allocated blocks without dropping visitor connections.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Step 6: Clean Orphaned cPanel Backups &amp; Setup Logrotate</h2>\n  <p>On servers managed via a <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a>, interrupted automated backup tasks can leave multi-gigabyte staging archives in <code>/var/cpanel/backups</code>. Remove orphaned staging files older than 7 days:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>find /var/cpanel/backups/ -type f -name \"*.tar.gz\" -mtime +7 -delete</code></pre>\n  <p>Additionally, clean package manager cache archives:</p>\n  <pre class=\"bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-sm overflow-x-auto\"><code>dnf clean all   # On RHEL/AlmaLinux\napt-get clean   # On Debian/Ubuntu</code></pre>\n  <p>If your VPS node requires flexible live partition resizing and automated storage expansion, deploying a virtual environment managed with a <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor license</a> or upgrading to an elastic <a href=\"/managed-vps\" class=\"text-blue-600 font-semibold hover:underline\">managed VPS</a> ensures your production applications never hit storage limits unexpectedly.</p>\n</section>"
+}

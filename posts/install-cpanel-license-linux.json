@@ -1,0 +1,53 @@
+{
+  "slug": "install-cpanel-license-linux",
+  "title": "How to Install and Activate a cPanel License on a Linux Server",
+  "seo_title": "Install & Activate cPanel on Linux Server",
+  "description": "Step-by-step guide to installing cPanel & WHM on AlmaLinux, Rocky Linux, and Ubuntu, followed by automated IP license activation and verification.",
+  "excerpt": "Complete walkthrough for installing cPanel & WHM on Linux distributions with instant IP licensing activation and troubleshooting.",
+  "category": "How-to",
+  "date": "2026-10-01",
+  "updated": "2026-10-01",
+  "image_alt": "Step-by-step flowchart for installing and activating cPanel on a Linux server",
+  "og": {
+    "headline": "Install cPanel on Linux",
+    "icon": "server",
+    "subtitle": "Step-by-step installation & activation"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 license"
+    ],
+    [
+      "jetbackup-license",
+      "JetBackup license"
+    ]
+  ],
+  "faq": [
+    [
+      "Which Linux distributions are supported by cPanel in 2026?",
+      "cPanel & WHM supports AlmaLinux 8 and 9, Rocky Linux 8 and 9, CloudLinux 8 and 9, and Ubuntu 20.04/22.04 LTS. AlmaLinux 9 and CloudLinux 9 are recommended for new deployments."
+    ],
+    [
+      "Do I need to copy license key files to my server?",
+      "No. cPanel licenses are authorized automatically by your server's public IP address. Once your IP is registered with LicenBase, running the license check command syncs your key instantly."
+    ],
+    [
+      "How do I force cPanel to re-verify my license key?",
+      "Log in to your server via SSH as root and execute the command: /usr/local/cpanel/cpkeyclt. It will contact the licensing gateway and refresh your server license status in seconds."
+    ],
+    [
+      "Can I install cPanel on a server that has Apache or NGINX already installed?",
+      "No. cPanel requires a completely fresh, minimal operating system install. Existing web servers or database daemons will cause the installer to abort."
+    ],
+    [
+      "What port do I use to access WHM after installation?",
+      "WHM uses secure port 2087 (https://YOUR_SERVER_IP:2087). You log in with your root Linux credentials to complete initial server configuration."
+    ]
+  ],
+  "body": "\n<p class=\"text-lg text-gray-600\">Installing cPanel &amp; WHM on a fresh Linux server provides an automated, enterprise-grade hosting platform in less than an hour. Because modern cPanel licensing is tied directly to your server's public IPv4 address, the activation process is entirely hands-free. This comprehensive tutorial covers prerequisite setup, clean OS preparation, installer execution, and automated IP license verification.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">System Requirements &amp; Supported Operating Systems</h2>\n  <figure class=\"my-2\"><img src=\"/assets/img/blog/install-cpanel-license-linux-1.svg\" alt=\"Six step installation and activation process for cPanel on Linux\" width=\"960\" height=\"420\" loading=\"lazy\" decoding=\"async\" class=\"w-full rounded-2xl border border-gray-200\" /><figcaption class=\"mt-2 text-center text-xs text-gray-500\">cPanel Linux deployment flow from clean OS to WHM access.</figcaption></figure>\n  <p>Before initiating the installation script, verify that your server meets the official baseline requirements:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Supported Operating System:</strong> AlmaLinux 8/9, Rocky Linux 8/9, CloudLinux 8/9, or Ubuntu 22.04 LTS (Minimal install recommended).</li>\n    <li><strong>Hardware:</strong> Minimum 2 GB RAM (4 GB+ strongly recommended for production), 1.1 GHz CPU, and at least 20 GB disk space (40 GB+ recommended).</li>\n    <li><strong>Networking:</strong> A dedicated, static public IPv4 address (cPanel does not support dynamic DHCP addresses or NAT-only servers without proper 1:1 public routing).</li>\n    <li><strong>Clean System:</strong> Zero pre-existing web server, mail, or database packages.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 1: Set a Fully Qualified Domain Name (FQDN) Hostname</h2>\n  <p>cPanel requires a valid FQDN hostname that does not match any domain you plan to host as a customer account. Connect via SSH as <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">root</code> and set the hostname:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>hostnamectl set-hostname server1.yourdomain.com</code></pre>\n  <p>Create a matching DNS <code class=\"rounded bg-navy/80 px-1 py-0.5 text-xs text-amber-300\">A Record</code> pointing <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">server1.yourdomain.com</code> to your server's public IP address at your DNS registrar or Cloudflare.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 2: Update System Packages and Install Utilities</h2>\n  <p>Ensure all operating system libraries are current and install essential network utilities:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code># On AlmaLinux / Rocky Linux / CloudLinux:\ndnf update -y\ndnf install -y perl curl wget screen tmux\n\n# On Ubuntu:\napt update && apt upgrade -y\napt install -y perl curl wget screen tmux</code></pre>\n  <p>If a kernel update was installed during this process, reboot your server with <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">reboot</code> before proceeding.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 3: Run the cPanel Installation Script</h2>\n  <p>Because the installation takes between 25 and 50 minutes depending on your server's disk I/O and network throughput, always launch a <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">screen</code> or <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">tmux</code> session. This ensures the install continues uninterrupted even if your SSH session disconnects:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>screen -S cpanel-install\ncd /home\ncurl -o latest -L https://securedownloads.cpanel.net/latest\nsh latest</code></pre>\n  <p>The installer will automatically download, compile, and configure the cPanel software stack, including MySQL/MariaDB, EasyApache, BIND DNS, and Exim mail transfer agents.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 4: Activate Your cPanel License by IP</h2>\n  <p>Once installation concludes, bind your server's public IP address to an active license. Order your genuine <a href=\"/cpanel-license\" class=\"font-semibold text-brand hover:underline\">cPanel license</a> through LicenBase. Once provisioned, execute the license synchronization utility:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>/usr/local/cpanel/cpkeyclt</code></pre>\n  <p>You should see confirmation output: <code class=\"rounded bg-navy/80 px-1 py-0.5 text-xs text-emerald-400\">Updating cPanel license...Done. Update succeeded.</code></p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 5: Log in to WHM and Finish Setup</h2>\n  <p>Open your browser and navigate to WHM on port 2087:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code>https://YOUR_SERVER_IP:2087</code></pre>\n  <p>Log in with the username <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">root</code> and your server's root SSH password. Complete the initial setup wizard by entering your server administrator contact email and primary/secondary nameservers.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Recommended Post-Install Security Hardening</h2>\n  <p>After completing your initial WHM setup, protect your server against attacks and data loss:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Install <a href=\"/imunify360-license\" class=\"font-semibold text-brand hover:underline\">Imunify360</a> for automated brute force defense, real-time file scanning, and web application firewall protection.</li>\n    <li>Configure off-site cloud backups using <a href=\"/jetbackup-license\" class=\"font-semibold text-brand hover:underline\">JetBackup</a> to protect against hardware disasters.</li>\n    <li>Convert your base OS to <a href=\"/cloudlinux-license\" class=\"font-semibold text-brand hover:underline\">CloudLinux</a> if you plan to offer shared hosting to multiple clients.</li>\n  </ul>\n</section>\n"
+}

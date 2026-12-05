@@ -1,0 +1,53 @@
+{
+  "slug": "how-to-fix-autossl-validation-failed-cpanel",
+  "title": "How to Fix AutoSSL Certificate Validation Failed in cPanel",
+  "seo_title": "Fix AutoSSL Validation in cPanel",
+  "description": "Fix AutoSSL certificate validation failed errors in cPanel. Troubleshoot HTTP-01 DCV challenges, .htaccess rewrite blocks, and Let's Encrypt limits.",
+  "excerpt": "Fix AutoSSL validation failed errors in cPanel: solve HTTP-01 DCV check blocks, .htaccess redirect loops, and Let's Encrypt rate limits.",
+  "category": "How-to",
+  "date": "2026-10-19",
+  "updated": "2026-10-19",
+  "image_alt": "AutoSSL and DCV domain control validation troubleshooting flowchart for cPanel and WHM",
+  "og": {
+    "headline": "Fix AutoSSL Validation",
+    "icon": "lock",
+    "subtitle": "DCV & .htaccess Troubleshooting"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 License"
+    ]
+  ],
+  "faq": [
+    [
+      "What does 'DCV failed: The system queried for an SOA record but was unable to find one' mean?",
+      "This indicates that the domain's nameservers or public DNS A record do not point to this cPanel server, or the local DNS resolver cannot resolve the domain externally, preventing the certificate authority from verifying ownership."
+    ],
+    [
+      "Why does WordPress .htaccess cause AutoSSL to fail?",
+      "Aggressive rewrite rules that force all HTTP requests to HTTPS before checking for the `/.well-known/pki-validation/` directory break the HTTP-01 challenge, causing the Certificate Authority's verification bot to encounter a redirect loop."
+    ],
+    [
+      "How do I run an immediate AutoSSL check for a single user via CLI?",
+      "Execute `/usr/local/cpanel/bin/autossl_check --user=USERNAME` as root via SSH. The terminal will output the real-time DCV verification log and certificate issuance status."
+    ],
+    [
+      "How can I switch AutoSSL provider to Let's Encrypt in WHM?",
+      "Install the official provider plugin via `/scripts/install_lets_encrypt_autossl_provider`. Then log into WHM > Manage AutoSSL and select 'Let's Encrypt' as your active provider to bypass Sectigo rate limits."
+    ],
+    [
+      "Does LicenBase cPanel licensing include full AutoSSL capabilities?",
+      "Yes. LicenBase provides 100% genuine wholesale cPanel licenses that connect directly to upstream cPanel mirrors, enabling unlimited automated SSL issuance for all customer domains."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Free, automated SSL encryption through <strong>AutoSSL</strong> is one of cPanel's greatest operational triumphs. It completely eliminates manual certificate purchases, CSR generation, and renewal ticketing for hosting providers. However, when AutoSSL checks return <strong>\"Validation Failed\"</strong> or <strong>\"DCV error: The certificate authority was unable to verify ownership\"</strong>, browsers immediately display alarming \"Not Secure\" warnings to site visitors. In this tutorial, we examine <strong>why AutoSSL Domain Control Validation (DCV) fails and how to fix it via terminal and WHM</strong>.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. How Domain Control Validation (DCV) Works</h2>\n  <p>Before issuing a free SSL certificate, the Certificate Authority (Let's Encrypt or Sectigo) must verify that the requesting server controls the domain. AutoSSL uses the <strong>HTTP-01 DCV Challenge</strong>:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>AutoSSL generates a temporary cryptographic text token inside <code>/home/user/public_html/.well-known/pki-validation/</code>.</li>\n    <li>The CA sends an automated HTTP GET request to <code>http://example.com/.well-known/pki-validation/TOKEN.txt</code>.</li>\n    <li>If the server returns <code>200 OK</code> with the exact matching token, validation succeeds and the certificate is issued.</li>\n    <li>If the request returns <code>403 Forbidden</code>, <code>301 Redirect Loop</code>, or times out, validation fails.</li>\n  </ol>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/how-to-fix-autossl-validation-failed-cpanel-1.svg\" alt=\"AutoSSL and DCV domain control validation troubleshooting flowchart for cPanel and WHM\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">AutoSSL HTTP-01 challenge pipeline: resolving .htaccess rewrites, DNS records, and CA provider switching.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Fixing .htaccess Forced HTTPS Rewrite Blocks</h2>\n  <p>The most common cause of failed DCV checks is a WordPress or Laravel <code>.htaccess</code> rule that forces all HTTP requests to HTTPS before AutoSSL has issued a valid certificate. To prevent this, add an explicit DCV exception before your rewrite rules:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>RewriteEngine On\nRewriteCond %{REQUEST_URI} !^/\\.well-known/pki-validation/\nRewriteCond %{REQUEST_URI} !^/\\.well-known/acme-challenge/\nRewriteCond %{HTTPS} off\nRewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</code></pre>\n  <p>This allows the CA verification crawler to access the token directly over plain HTTP port 80 without being bounced into an unencrypted redirect loop.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Diagnosing DNS A-Record &amp; Proxy Conflicts (Cloudflare)</h2>\n  <p>AutoSSL cannot validate domains whose DNS A records point to a different IP address, or whose traffic is proxied through an orange-clouded Cloudflare proxy with \"Strict (SSL-Only)\" enabled on the origin:</p>\n  <p><strong>Verify public DNS resolution:</strong></p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>dig +short example.com @8.8.8.8\ncurl -4 ifconfig.me</code></pre>\n  <p>If the public IP from <code>dig</code> does not match your server's outbound IP, the domain is pointed to an external host, and AutoSSL will fail with:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>WARN The domain “example.com” resolved to an IP address “198.51.100.1” that does not refer to this server.</code></pre>\n  <p>Instruct the client to update their DNS A record to your server's public IP address before re-running AutoSSL.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Triggering AutoSSL via Command Line</h2>\n  <p>Instead of waiting 24 hours for the scheduled background cron job, trigger an immediate AutoSSL validation run for the specific user via SSH:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/usr/local/cpanel/bin/autossl_check --user=USERNAME</code></pre>\n  <p>Terminal output will show real-time progress:</p>\n  <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>Checking “example.com” ...\nNormalized: “example.com”\nDCV status: OK\nRequesting certificate from provider ...\nThe certificate has been installed for “example.com”!</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Switching Provider to Let's Encrypt in WHM</h2>\n  <p>If cPanel's default provider (cPanel powered by Sectigo) hits rate limits or experiences temporary maintenance, switch to <strong>Let's Encrypt</strong>:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>Install the official Let's Encrypt RPM via SSH:\n      <pre class=\"bg-gray-900 text-gray-100 p-3 rounded-lg text-xs overflow-x-auto my-2\"><code>/scripts/install_lets_encrypt_autossl_provider</code></pre>\n    </li>\n    <li>Log into WHM at <code>https://YOUR_SERVER_IP:2087</code>.</li>\n    <li>Navigate to <strong>SSL/TLS &gt; Manage AutoSSL</strong>.</li>\n    <li>Select the <strong>Let's Encrypt</strong> radio button and click <strong>Save</strong>.</li>\n    <li>Click <strong>Run AutoSSL For All Users</strong> to reissue pending certificates with wildcard SAN support.</li>\n  </ol>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">6. Enterprise Server Software with LicenBase</h2>\n  <p>Power your hosting servers with authentic, high-speed software licensing from LicenBase:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li>Deploy official <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM licenses</a> starting at just $4.00/mo.</li>\n    <li>Combine with <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed Web Server</a> for instant HTTP/3 QUIC SSL handshakes.</li>\n    <li>Protect sites from malicious bot crawlers using <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360</a>.</li>\n    <li>Explore complete server software stacks on our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo packages page</a>.</li>\n  </ul>\n  <p>Review our company details on our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us page</a>, check our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">license policy</a>, or contact our support team on our <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact page</a>.</p>\n</section>"
+}

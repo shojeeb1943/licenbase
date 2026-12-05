@@ -1,0 +1,53 @@
+{
+  "slug": "how-to-fix-high-cpu-usage-linux-vps-tricks",
+  "title": "How to Fix High CPU Usage on a Linux VPS: Commands, Tips, and Tricks",
+  "seo_title": "Fix High CPU Usage on Linux VPS: Tips",
+  "description": "Learn how to diagnose and fix high CPU usage on a Linux VPS using top, htop, iotop, and kill commands. Optimize Apache, MySQL, PHP-FPM, and cron jobs.",
+  "excerpt": "Identify CPU-heavy Linux processes, troubleshoot runaway PHP-FPM scripts and MySQL queries, and stabilize your Linux VPS performance.",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "Linux terminal commands and debugging workflow for fixing high CPU usage on VPS",
+  "og": {
+    "headline": "Fix High VPS CPU Usage",
+    "icon": "cpu",
+    "subtitle": "Essential Linux Commands & Tricks"
+  },
+  "related": [
+    [
+      "litespeed-license",
+      "LiteSpeed License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux OS"
+    ],
+    [
+      "deals",
+      "License Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "Which Linux commands best identify high CPU usage?",
+      "The most effective tools are `htop` (for interactive process inspection), `top` (standard across all distros), `iotop` (identifies disk I/O wait causing CPU stalls), and `ps aux --sort=-%cpu | head -n 10` (lists the top 10 CPU-consuming processes)."
+    ],
+    [
+      "Why does PHP-FPM consume 100% CPU on my VPS?",
+      "Runaway PHP-FPM processes are usually caused by infinite loops in custom code, unoptimized database queries in WordPress plugins, brute-force attacks hitting xmlrpc.php or wp-login.php, or an excessively high `pm.max_children` setting exhausting server cores."
+    ],
+    [
+      "How can I kill a frozen CPU-heavy process safely?",
+      "First attempt a graceful termination using `kill -15 <PID>`. If the process fails to terminate within 10 seconds, force termination with `kill -9 <PID>`."
+    ],
+    [
+      "Does installing LiteSpeed reduce VPS CPU usage?",
+      "Yes, dramatically. LiteSpeed Enterprise replaces Apache's process-heavy model with event-driven I/O and server-level caching. On busy WordPress servers, switching to LiteSpeed frequently slashes CPU utilization by 50% to 70%."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">A sudden CPU usage spike to 100% on a Linux Virtual Private Server (VPS) can grind web applications to a dead halt. Visitors experience agonizingly slow load times or 504 Gateway Timeout errors, database queries queue up indefinitely, and SSH sessions become laggy or unresponsive. While cloud hosting providers make it tempting to simply upgrade your server to an expensive higher-tier plan, adding more CPU cores rarely cures the root cause of runaway processes. In this practical guide, we cover the essential Linux diagnostic commands, real-world troubleshooting steps, and performance optimizations to locate the culprit and restore your VPS to rock-solid stability.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. The Fast-Response Command Toolkit: top, htop, and ps</h2>\n  <p>When CPU usage spikes, connect immediately via SSH and run these diagnostic commands to identify which process is saturating the CPU cores:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># Sort top processes by CPU consumption:\nps aux --sort=-%cpu | head -n 11\n\n# Interactive visual monitoring (install htop if not present):\nhtop</code></pre>\n  <p>In <code>htop</code>, press <strong>P</strong> to sort tasks by CPU utilization. Pay close attention to the process command names: are they <code>php-fpm</code>, <code>mysqld</code>, <code>httpd</code>, or unknown background binaries?</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/how-to-fix-high-cpu-usage-linux-vps-tricks-1.svg\" alt=\"Linux CPU troubleshooting command pipeline and process isolation\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Pipeline for identifying and mitigating CPU-heavy processes on Linux VPS environments.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Diagnosing and Taming Runaway PHP-FPM Processes</h2>\n  <p>On servers hosting WordPress, Magento, or Laravel sites, PHP-FPM workers are the most common source of high CPU spikes. Common culprits include heavy plugins, un-cached search queries, and XML-RPC brute force attacks:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Inspect PHP Slow Logs:</strong> Enable <code>slowlog</code> in your PHP-FPM pool configuration (<code>request_slowlog_timeout = 5s</code>) to capture the exact script line executing when CPU throttles.</li>\n    <li><strong>Block XML-RPC &amp; Login Floods:</strong> Add rate-limiting in your web server configuration or Cloudflare WAF to drop malicious requests hammering <code>/xmlrpc.php</code>.</li>\n    <li><strong>Tune <code>pm.max_children</code>:</strong> Avoid setting <code>pm.max_children</code> higher than your available RAM. If too many workers spawn simultaneously, the CPU wastes cycles on memory swapping.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Optimizing MySQL / MariaDB CPU Spikes</h2>\n  <p>When <code>mysqld</code> tops CPU utilization, it usually indicates missing database indexes or inefficient queries executing repeatedly:</p>\n  <pre class=\"rounded-xl bg-gray-900 p-4 text-sm text-emerald-400 overflow-x-auto\"><code># Log in to MySQL root and check active processes:\nSHOW FULL PROCESSLIST;\n\n# Identify long-running queries:\nSELECT * FROM information_schema.processlist WHERE command != 'Sleep' AND time > 5;</code></pre>\n  <p>Kill stalling queries with <code>KILL &lt;ID&gt;;</code> and enable MySQL's <code>slow_query_log</code> to pinpoint queries requiring indexing or caching.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Eliminate CPU Spikes by Upgrading to LiteSpeed Enterprise</h2>\n  <p>Standard Apache web servers spawn a new worker process for incoming connections, producing intense CPU overhead during traffic surges. Upgrading to a genuine <a href=\"/litespeed-license\" class=\"text-blue-600 font-semibold hover:underline\">LiteSpeed license</a> completely transforms server performance:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Event-Driven Architecture:</strong> Handles thousands of concurrent HTTP/3 requests on minimal CPU cycles.</li>\n    <li><strong>Native Server-Level Caching:</strong> Serves dynamic WordPress pages directly from memory cache, completely bypassing PHP and MySQL execution for cached visitors.</li>\n    <li><strong>Drop-in Apache Replacement:</strong> Fully compatible with <code>.htaccess</code> and cPanel EasyApache configurations with zero rewrite adjustments needed.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Multi-Tenant CPU Isolation with CloudLinux</h2>\n  <p>If your VPS hosts multiple websites or clients, a single misconfigured site can monopolize 100% of your server CPU cores and crash all other sites. Deploying a <a href=\"/cloudlinux-license\" class=\"text-blue-600 font-semibold hover:underline\">CloudLinux license</a> provides Lightweight Virtual Environment (LVE) isolation:</p>\n  <p>Each tenant is allocated a strict percentage of CPU (e.g., 50% of 1 core). If an account experiences a traffic flood or executes bad code, only that specific account slows down while the rest of your server remains unaffected.</p>\n  <p>Pair your server optimization with reliable wholesale licensing from LicenBase starting at just $4/month on our <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel license</a> page and <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">stack deals</a>.</p>\n</section>\n"
+}

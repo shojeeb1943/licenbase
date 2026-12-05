@@ -1,0 +1,53 @@
+{
+  "slug": "linux-vps-disk-full-find-hidden-large-files",
+  "title": "Linux VPS Disk Almost Full? Find Hidden Large Files & Logs",
+  "seo_title": "Linux VPS Disk Full? Find Large Files & Logs",
+  "description": "Is your Linux VPS disk 90% or 100% full? Find and delete massive log files, abandoned backups, systemd journals, and hidden deleted files.",
+  "excerpt": "Recover disk space on Linux VPS: find large files with du and find, clear systemd journals, and unbind deleted open file descriptors.",
+  "category": "How-to",
+  "date": "2026-10-14",
+  "updated": "2026-10-14",
+  "image_alt": "Linux VPS disk storage cleanup and large file discovery workflow",
+  "og": {
+    "headline": "VPS Disk Full?",
+    "icon": "database",
+    "subtitle": "Find hidden large files and reclaim storage"
+  },
+  "related": [
+    [
+      "jetbackup-license",
+      "JetBackup License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "virtualizor-license",
+      "Virtualizor License"
+    ]
+  ],
+  "faq": [
+    [
+      "What happens when a Linux VPS disk reaches 100% capacity?",
+      "When disk storage is exhausted, MySQL/MariaDB crashes because it cannot write transactional redo logs, cPanel sessions refuse to save, AutoSSL stops issuing certificates, and SSH key authentication may fail due to unwritable temporary files."
+    ],
+    [
+      "Why does `df -h` show 100% full even after I deleted large files?",
+      "If an active process (such as Nginx, Apache, or MySQL) still holds an open file handle to a deleted file, the operating system marks the directory entry deleted but does not free disk blocks. Run `lsof +L1` to find and restart the locking process."
+    ],
+    [
+      "How much space do systemd journal logs typically consume and how do I trim them?",
+      "Systemd journal logs can easily balloon to several gigabytes. You can safely reclaim space immediately by executing `journalctl --vacuum-size=200M` or `journalctl --vacuum-time=7d`."
+    ],
+    [
+      "Where are the most common hidden large files on cPanel servers?",
+      "Common culprits include `/var/log/journal/`, bloated MySQL binary logs in `/var/lib/mysql/`, orphaned account backup archives in `/home/cpeasyapache/` or `/backup/`, and core dump files in `/tmp/`."
+    ],
+    [
+      "How does JetBackup prevent local disk storage exhaustion?",
+      "JetBackup 5 supports incremental block-level snapshots offloaded directly to remote cloud storage (AWS S3, Wasabi, Backblaze B2) without storing bloated tarball archives locally on your VPS root partition."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Few server crises escalate as rapidly as running out of hard drive space. When a Linux Virtual Private Server (VPS) reaches 99% or 100% disk capacity, the operating system enters an emergency state: MariaDB/MySQL immediately halts to protect database integrity, web servers reject incoming client sessions, mail delivery bounces, and system logging freezes. Even worse, administrators often delete several gigabytes of files, only to find that <code>df -h</code> stubbornly reports zero reclaimed space due to hidden open file descriptors. Recovering disk space safely without deleting critical operating system binaries requires a proven forensic methodology. Here is how to find hidden large files, vacuum runaway logs, and reclaim storage on your Linux VPS.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">1. Check Real Disk Usage and Inodes with `df`</h2>\n  <p>The first step is confirming whether you have exhausted physical storage space or filesystem inodes:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Check partition capacity in human-readable gigabytes\ndf -h\n\n# Check inode utilization (file count limit)\ndf -i</code></pre>\n  <p>If <code>df -h</code> shows available space but <code>df -i</code> shows 100% inode usage, millions of tiny files (such as PHP session files in <code>/var/cpanel/php/sessions/</code>) are choking the filesystem.</p>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n    <img src=\"/assets/img/blog/linux-vps-disk-full-find-hidden-large-files-1.svg\" alt=\"Linux VPS disk storage cleanup and large file discovery workflow\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n    <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Four-stage protocol to identify large files, purge bloated logs, and reclaim phantom storage.</figcaption>\n  </figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">2. Scan for Massive Files with `find` and `du`</h2>\n  <p>Quickly locate files larger than 500MB across your root filesystem without traversing mounted network shares:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Find files exceeding 500 Megabytes\nfind / -xdev -type f -size +500M -exec ls -lh {} + | awk '{ print $9 \": \" $5 }'\n\n# Identify the top 15 largest directories on the root partition\ndu -ahx / | sort -rh | head -n 15</code></pre>\n  <p>For an interactive visual terminal explorer, install <code>ncdu</code> (NCurses Disk Usage):</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Install and run ncdu\ndnf install -y ncdu || apt install -y ncdu\nncdu -x /</code></pre>\n  <p>Use arrow keys to browse directories and press <strong>d</strong> to delete unnecessary archives safely.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">3. Vacuum Systemd Journals and Clear Archived Logs</h2>\n  <p>Systemd journal logging can accumulate years of debug entries, silently occupying 5GB to 20GB of disk space in <code>/var/log/journal/</code>:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Check current journal disk usage\njournalctl --disk-usage\n\n# Retain only the last 200MB of logs\njournalctl --vacuum-size=200M\n\n# Safely delete rotated compressed gzip logs\nrm -f /var/log/*.gz /var/log/*.[0-9]</code></pre>\n  <p>Never delete active log files directly with <code>rm</code>; instead, truncate them to zero bytes: <code>&gt; /var/log/nginx/error.log</code>.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">4. Uncover Ghost Files: Deleted Files Held Open by Active Processes</h2>\n  <p>If you deleted a 10GB log file with <code>rm</code> but <code>df -h</code> does not release the space, an active daemon still has the file descriptor open:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Identify processes holding deleted unlinked files in memory\nlsof +L1\n\n# Look for processes labeled (deleted) with large file sizes\n# Restart the responsible service to release the disk blocks:\nsystemctl restart httpd || systemctl restart nginx</code></pre>\n  <p>Once the daemon reloads, the Linux kernel immediately frees the allocated blocks back to the free storage pool.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">5. Purge Package Manager Caches and Core Dumps</h2>\n  <p>Package managers retain hundreds of cached RPM or DEB installation files:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># RHEL / AlmaLinux / Rocky Linux\ndnf clean all\n\n# Ubuntu / Debian\napt clean\n\n# Remove crashed application core dumps in /tmp\nrm -f /tmp/core.* /var/tmp/core.*</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Eliminate Local Backup Bloat with JetBackup and LicenBase</h2>\n  <p>Storing local backups on your primary VPS disk partition is the primary reason servers experience sudden storage failure. Deploying a <a href=\"/jetbackup-license\" class=\"text-blue-600 font-semibold hover:underline\">JetBackup license</a> enables incremental point-in-time snapshots shipped directly to remote S3 or Wasabi cloud buckets, keeping your local NVMe storage 100% clean for website workloads.</p>\n  <p>LicenBase delivers automated wholesale IP licensing for JetBackup, <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel &amp; WHM</a>, and <a href=\"/virtualizor-license\" class=\"text-blue-600 font-semibold hover:underline\">Virtualizor</a>. Explore our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">combo discount bundles</a>, check our <a href=\"/about\" class=\"text-blue-600 font-semibold hover:underline\">about us page</a>, review our <a href=\"/license-policy\" class=\"text-blue-600 font-semibold hover:underline\">licensing terms</a>, or <a href=\"/contact\" class=\"text-blue-600 font-semibold hover:underline\">contact our 24/7 technical team</a> for server storage optimization guidance.</p>\n</section>"
+}

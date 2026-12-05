@@ -1,0 +1,49 @@
+{
+  "slug": "how-to-install-cpanel-on-vps",
+  "title": "How to Install cPanel on a VPS: Requirements, License & Setup Guide",
+  "seo_title": "How to Install cPanel on a VPS Guide",
+  "description": "Step-by-step tutorial on installing cPanel and WHM on a fresh Linux VPS, including OS prerequisites, networking setup, license activation, and initial config.",
+  "excerpt": "Learn the exact requirements and step-by-step installation commands to deploy cPanel & WHM on a Linux virtual private server.",
+  "category": "How-to",
+  "date": "2026-10-04",
+  "updated": "2026-10-04",
+  "image_alt": "Step-by-step pipeline for installing cPanel and WHM on a Linux VPS server",
+  "og": {
+    "headline": "Install cPanel on VPS",
+    "icon": "server",
+    "subtitle": "Prerequisites, license & setup guide"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux OS license"
+    ],
+    [
+      "litespeed-license",
+      "LiteSpeed Web Server"
+    ]
+  ],
+  "faq": [
+    [
+      "Can I install cPanel on an existing server that already hosts websites?",
+      "No. cPanel & WHM must be installed on a fresh, clean minimal operating system install. Installing cPanel on a machine with existing Apache, PHP, or MySQL installations will cause package conflicts and fail the installation script."
+    ],
+    [
+      "Which operating systems are officially supported for cPanel installation in 2026?",
+      "cPanel officially supports enterprise Linux distributions including AlmaLinux 8/9, Rocky Linux 8/9, CloudLinux 8/9, and Ubuntu 20.04/22.04 LTS."
+    ],
+    [
+      "How long does the automated cPanel VPS installation take?",
+      "Depending on your VPS CPU core speed and network download bandwidth, the installation script typically takes between 15 and 45 minutes to compile and configure all system packages."
+    ],
+    [
+      "How do I activate my cPanel license after installation finishes?",
+      "If you ordered an automated IP license from LicenBase, simply run our one-line activation command in SSH. To verify status with official servers, execute /usr/local/cpanel/cpkeyclt."
+    ]
+  ],
+  "body": "\n<p class=\"text-lg text-gray-600\">Deploying cPanel &amp; WHM on a Virtual Private Server transforms a raw Linux virtual machine into a fully automated web hosting platform. However, because cPanel installs customized Apache, MySQL, PHP, and mail servers at the root system level, strict adherence to prerequisites and installation procedures is required. This step-by-step tutorial walks you through prerequisites, automated script execution, license activation, and post-installation tuning.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">cPanel VPS Installation Pipeline Overview</h2>\n  <p>The installation workflow consists of three primary phases: preparing the base operating system, executing the automated cPanel installer, and verifying software licenses and initial WHM configurations.</p>\n  <figure class=\"my-2\"><img src=\"/assets/img/blog/how-to-install-cpanel-on-vps-1.svg\" alt=\"Step-by-step pipeline for installing cPanel and WHM on a Linux VPS server\" width=\"960\" height=\"420\" loading=\"lazy\" decoding=\"async\" class=\"w-full rounded-2xl border border-gray-200\" /><figcaption class=\"mt-2 text-center text-xs text-gray-500\">End-to-end installation pipeline for cPanel & WHM on a Linux virtual machine.</figcaption></figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 1: Verify Hardware &amp; OS Prerequisites</h2>\n  <p>Before launching the installer, confirm that your VPS satisfies the official cPanel minimum hardware requirements:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>CPU &amp; Memory:</strong> Minimum 1 vCPU and 2 GB RAM (4 GB RAM recommended for multi-site hosting).</li>\n    <li><strong>Disk Space:</strong> Minimum 20 GB of free storage (40 GB+ NVMe SSD recommended).</li>\n    <li><strong>Operating System:</strong> Clean, minimal install of AlmaLinux 8 or 9, Rocky Linux 8 or 9, or Ubuntu 22.04 LTS.</li>\n    <li><strong>Static Public IP:</strong> A dedicated, publicly reachable IPv4 address with valid reverse DNS (PTR).</li>\n    <li><strong>Fully Qualified Domain Name (FQDN):</strong> Set a valid hostname such as <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">server1.yourdomain.com</code>.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 2: Prepare the Base Operating System</h2>\n  <p>Log in to your VPS via SSH as the root user and execute the following preparatory commands to disable OS firewalls during setup, update packages, and set your server hostname:</p>\n  <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code># 1. Update system packages\ndnf update -y\n\n# 2. Set the Fully Qualified Domain Name (FQDN) hostname\nhostnamectl set-hostname server1.yourdomain.com\n\n# 3. Disable OS default firewalld to prevent port blocks during setup\nsystemctl stop firewalld\nsystemctl disable firewalld\n\n# 4. Install screen or tmux to prevent SSH session disconnects\ndnf install screen perl curl wget -y</code></pre></div>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 3: Run the Official cPanel &amp; WHM Installer</h2>\n  <p>Launch a screen session and execute the official cPanel installation script. Screen ensures that if your SSH connection drops, the installation continues unhindered in the background:</p>\n  <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code># Start a persistent screen session\nscreen -S cpanel-install\n\n# Download and run the automated installation script\ncd /home &amp;&amp; curl -o latest -L https://securedownloads.cpanel.net/latest &amp;&amp; sh latest</code></pre></div>\n  <p>The installer will automatically download, compile, and configure the cPanel core binaries, Perl dependencies, Apache web server, and database daemons. This process usually completes within 20 to 45 minutes.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 4: Activate Your cPanel License &amp; Complete WHM Setup</h2>\n  <p>Once installation finishes, the terminal will display your direct WHM login URL (e.g., <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">https://YOUR-SERVER-IP:2087</code>). To activate your <a href=\"/cpanel-license\" class=\"font-semibold text-brand hover:underline\">cPanel license</a>, run the official license synchronization command:</p>\n  <div class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><pre><code>/usr/local/cpanel/cpkeyclt</code></pre></div>\n  <p>If you are utilizing an automated wholesale IP license from LicenBase, execute your one-step licensing script provided in your client dashboard to bind your server IP instantly.</p>\n  <p>Next, open your browser and navigate to <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">https://YOUR-SERVER-IP:2087</code>. Log in with your root credentials, accept the End User License Agreement (EULA), configure your nameservers (e.g. <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">ns1.yourdomain.com</code> and <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">ns2.yourdomain.com</code>), and enter your contact email address.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">Step 5: Post-Installation Server Stack Upgrades</h2>\n  <p>After your base cPanel &amp; WHM setup is running, upgrade your VPS stack for high performance and tenant security:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Deploy LiteSpeed Web Server:</strong> Install a <a href=\"/litespeed-license\" class=\"font-semibold text-brand hover:underline\">LiteSpeed license</a> to replace standard Apache for high-speed HTTP/3 delivery and WordPress caching.</li>\n    <li><strong>Convert to CloudLinux:</strong> Run <code class=\"rounded bg-mist px-1.5 py-0.5 text-[0.85em] text-navy\">cldeploy -k YOUR_KEY</code> with a <a href=\"/cloudlinux-license\" class=\"font-semibold text-brand hover:underline\">CloudLinux OS license</a> to convert your OS seamlessly without reinstalling cPanel.</li>\n    <li><strong>Configure Automated Backups:</strong> Deploy <a href=\"/jetbackup-license\" class=\"font-semibold text-brand hover:underline\">JetBackup</a> for scheduled offsite backups.</li>\n  </ul>\n  <p>Explore our <a href=\"/deals\" class=\"font-semibold text-brand hover:underline\">discounted software stacks</a> and review our <a href=\"/license-policy\" class=\"font-semibold text-brand hover:underline\">transparent licensing policies</a> to power your cPanel VPS servers reliably.</p>\n</section>\n"
+}

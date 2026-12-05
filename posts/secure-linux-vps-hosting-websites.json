@@ -1,0 +1,61 @@
+{
+  "slug": "secure-linux-vps-hosting-websites",
+  "title": "How to Secure a Linux VPS Before Hosting: Hardening Steps",
+  "seo_title": "How to Secure a Linux VPS Before Hosting",
+  "description": "Essential Linux VPS hardening checklist before hosting production websites. Configure SSH keys, disable root login, set up UFW/CSF, and install WAF.",
+  "excerpt": "Follow this security hardening checklist for new Linux VPS nodes: SSH hardening, firewall setup, Fail2ban, automatic updates, and malware defense.",
+  "category": "Security & Licensing",
+  "date": "2026-10-01",
+  "updated": "2026-10-01",
+  "image_alt": "Security hardening checklist and defense layers for a Linux VPS",
+  "og": {
+    "headline": "Secure Your Linux VPS",
+    "icon": "lock",
+    "subtitle": "Essential Hardening Checklist for Hosting"
+  },
+  "related": [
+    [
+      "imunify360-license",
+      "Imunify360 license"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux OS license"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM license"
+    ]
+  ],
+  "faq": [
+    [
+      "Why should I disable root password login over SSH?",
+      "Automated botnets scan public IP ranges 24/7 executing brute-force attacks against root passwords. Disabling password authentication and using Ed25519 or RSA-4096 SSH keys completely eliminates brute-force vulnerabilities."
+    ],
+    [
+      "What is the difference between firewalld and CSF (ConfigServer Security & Firewall)?",
+      "Firewalld is a basic port-filtering firewall included in Linux. CSF is an advanced security suite tailored for hosting servers, featuring automated brute-force IP banning, port scan detection, and cPanel/DirectAdmin UI integration."
+    ],
+    [
+      "How do I protect my VPS from shared memory /tmp exploits?",
+      "Mount /tmp as a separate tmpfs partition with the noexec, nosuid, and nodev flags set in /etc/fstab to prevent malicious scripts from executing out of temporary directories."
+    ],
+    [
+      "Does LicenBase provide automated security software licensing?",
+      "Yes. LicenBase provides genuine wholesale licenses for Imunify360 (AI WAF and automated malware removal) and CloudLinux OS (kernel isolation) starting at $1.50/month."
+    ],
+    [
+      "How often should I run malware scans on a production VPS?",
+      "Automated daily background malware scans using Imunify360 or ClamAV ensure newly injected backdoors and webshells are quarantined immediately."
+    ],
+    [
+      "How can I block dangerous PHP functions across all hosted websites?",
+      "Edit php.ini or your control panel PHP template to disable dangerous functions including: exec, passthru, shell_exec, system, proc_open, and popen."
+    ],
+    [
+      "Why is disabling unused network services important?",
+      "Every running background daemon (like unused RPC or FTP ports) expands the server attack surface. Stopping unused services minimizes potential zero-day entry points."
+    ]
+  ],
+  "body": "\n<p class=\"text-lg text-gray-600\">Deploying a new Linux Virtual Private Server (VPS) takes only seconds, but deploying websites on an unhardened server invites immediate brute-force scans, malware injection, and unauthorized intrusion. Before configuring domains or installing a control panel, executing a systematic security hardening routine is mandatory. Here is the essential step-by-step security checklist for any production Linux VPS.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">1. SSH Hardening: Keys and Non-Default Ports</h2>\n  <p>SSH is the primary target of automated credential stuffing. Harden SSH configuration in <code>/etc/ssh/sshd_config</code>:</p>\n  <figure class=\"my-2\"><img src=\"/assets/img/blog/secure-linux-vps-hosting-websites-1.svg\" alt=\"Linux VPS hardening and multi-layer security stack\" width=\"960\" height=\"420\" loading=\"lazy\" decoding=\"async\" class=\"w-full rounded-2xl border border-gray-200\" /><figcaption class=\"mt-2 text-center text-xs text-gray-500\">Multi-layer security architecture: SSH hardening, firewalls, kernel isolation, and AI WAF.</figcaption></figure>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Create a Sudo User:</strong> Create a non-root administrator account: <code>adduser adminuser &amp;&amp; usermod -aG wheel adminuser</code>.</li>\n    <li><strong>Deploy Ed25519 SSH Keys:</strong> Copy your public key to <code>~/.ssh/authorized_keys</code> and disable password login.</li>\n    <li><strong>Disable Root Password Login:</strong> Set <code>PermitRootLogin prohibit-password</code> and <code>PasswordAuthentication no</code>.</li>\n    <li><strong>Change the SSH Port:</strong> Change port 22 to a custom high port (e.g. <code>Port 22220</code>) to filter 99% of automated mass scanners.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">2. Firewall and Intrusion Prevention</h2>\n  <p>Never expose unneeded ports to the public internet. Deploy a robust firewall and intrusion prevention system:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>Configure UFW or CSF:</strong> Restrict open inbound ports strictly to HTTP (80), HTTPS (443), DNS (53), and your custom SSH port.</li>\n    <li><strong>Install Fail2ban:</strong> Monitor system authentication logs and automatically ban IP addresses after 3 failed login attempts.</li>\n    <li><strong>Enable SYN Flood Protection:</strong> Tune TCP stack parameters in <code>/etc/sysctl.conf</code> (e.g. <code>net.ipv4.tcp_syncookies = 1</code>).</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">3. Partition Hardening and Kernel Protections</h2>\n  <p>Secure vulnerable shared memory directories where attackers typically attempt to compile unauthorized binaries:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-navy p-4 text-sm leading-relaxed text-gray-100\"><code># Add to /etc/fstab\ntmpfs /tmp tmpfs defaults,noexec,nosuid,nodev 0 0\ntmpfs /var/tmp tmpfs defaults,noexec,nosuid,nodev 0 0</code></pre>\n  <p>Enable automatic security updates so critical kernel and package vulnerabilities patch automatically without manual intervention.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">4. Multi-Tenant Kernel Isolation with CloudLinux</h2>\n  <p>If you plan to host multiple client websites or resell hosting packages, operating system virtualization is essential. Deploying <a href=\"/cloudlinux-license\" class=\"font-semibold text-brand hover:underline\">CloudLinux OS</a> converts your standard Linux kernel into a multi-tenant bastion:</p>\n  <ul class=\"list-disc space-y-2 pl-6\">\n    <li><strong>CageFS:</strong> Encapsulates each client in an isolated file system, preventing cross-account data leaks.</li>\n    <li><strong>LVE Limits:</strong> Restricts runaway PHP processes from exhausting RAM or crashing MySQL.</li>\n  </ul>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">5. Deploying an AI Web Application Firewall</h2>\n  <p>Traditional firewalls protect network ports, but web applications (WordPress, Joomla, Magento) require application-layer defense. Installing <a href=\"/imunify360-license\" class=\"font-semibold text-brand hover:underline\">Imunify360</a> provides real-time AI web application firewall protection, automated malware scanning, and proactive PHP immunity against zero-day exploits.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">6. Configuring Automated Offsite Backups</h2>\n  <p>Even the most fortified server requires an offsite disaster recovery mechanism. Pair your server with a <a href=\"/jetbackup-license\" class=\"font-semibold text-brand hover:underline\">JetBackup license</a> to automate incremental, encrypted backups to external Wasabi, Amazon S3, or remote storage nodes.</p>\n  <p>Stack your hardened VPS with a genuine <a href=\"/cpanel-license\" class=\"font-semibold text-brand hover:underline\">cPanel license</a> using our <a href=\"/deals\" class=\"font-semibold text-brand hover:underline\">combo discount stacks</a> for complete peace of mind.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"font-display text-2xl font-bold tracking-tight text-navy\">7. Ongoing Security Auditing and Monitoring</h2>\n  <p>Security is a continuous practice. Schedule weekly rootkit checks with <code>rkhunter</code>, enable <code>logwatch</code> daily digest emails to monitor auth anomalies, and establish a recurring audit schedule to review sudo users and active SSH keys.</p>\n</section>\n"
+}

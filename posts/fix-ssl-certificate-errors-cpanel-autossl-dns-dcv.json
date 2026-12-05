@@ -1,0 +1,53 @@
+{
+  "slug": "fix-ssl-certificate-errors-cpanel-autossl-dns-dcv",
+  "title": "How to Fix SSL Certificate Errors on cPanel: AutoSSL & DCV Guide",
+  "seo_title": "Fix cPanel SSL Errors: AutoSSL & DCV Guide",
+  "description": "Solve cPanel AutoSSL errors, DCV domain control pre-flight check failures, CAA record blocks, and proxy misconfigurations preventing SSL renewal.",
+  "excerpt": "Troubleshoot AutoSSL failures, DCV validation errors, Cloudflare proxy conflicts, and force certificate renewals in WHM.",
+  "category": "How-to",
+  "date": "2026-10-12",
+  "updated": "2026-10-12",
+  "image_alt": "cPanel AutoSSL Domain Control Validation DCV troubleshooting flowchart",
+  "og": {
+    "headline": "Fix cPanel SSL Errors",
+    "icon": "lock",
+    "subtitle": "AutoSSL, DNS & DCV Troubleshooting"
+  },
+  "related": [
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "imunify360-license",
+      "Imunify360 License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux License"
+    ],
+    [
+      "deals",
+      "License Discount Stacks"
+    ]
+  ],
+  "faq": [
+    [
+      "What causes AutoSSL to fail DCV (Domain Control Validation) checks?",
+      "DCV failures typically occur when DNS 'A' records point to an external proxy or CDN rather than your server IP, when restrictive `.htaccess` rewrite rules block the `/.well-known/pki-validation/` directory, or when a DNS CAA record explicitly blocks Let's Encrypt or Sectigo from issuing certificates."
+    ],
+    [
+      "How do I force AutoSSL to run immediately for a specific cPanel account?",
+      "In WHM, navigate to `Manage AutoSSL`. Under the `Manage Users` tab, search for the client username and click `Check \"username\"`. AutoSSL immediately initiates pre-flight DCV checks and queues certificate generation."
+    ],
+    [
+      "How can I fix Cloudflare proxy conflicts that prevent cPanel AutoSSL renewal?",
+      "If your domain uses Cloudflare proxying (orange cloud), ensure your Cloudflare SSL/TLS encryption mode is set to 'Full' or 'Full (strict)' rather than 'Flexible'. Alternatively, temporarily pause Cloudflare, run AutoSSL, and re-enable proxying once the certificate is installed."
+    ],
+    [
+      "Where can I view real-time AutoSSL execution logs in WHM?",
+      "In WHM, navigate to `Manage AutoSSL` and click the `Logs` tab. Select the most recent log file from the dropdown to review line-by-line DCV HTTP request attempts and CA response codes."
+    ]
+  ],
+  "body": "<p class=\"text-lg text-gray-600\">Transport Layer Security (TLS/SSL) is universally mandatory on the modern web. Browsers display prominent \"Not Secure\" warnings on unencrypted websites, search engines penalize sites lacking HTTPS, and online payment gateways refuse transactions over plain HTTP. In cPanel &amp; WHM, the automated <strong>AutoSSL</strong> engine is designed to seamlessly issue and renew free SSL certificates for every hosted domain, subdomain, and email alias. However, when an AutoSSL cycle fails due to Domain Control Validation (DCV) errors, expired intermediate chains, or Cloudflare routing conflicts, sites suddenly throw security warnings. This comprehensive guide breaks down how DCV pre-flight checks work and provides actionable solutions to restore your green padlocks.</p>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">How cPanel AutoSSL and DCV Pre-Flight Checks Work</h2>\n  <p>Before a Certificate Authority (such as Let's Encrypt or Sectigo) issues a trusted TLS certificate, it must cryptographically verify that the server requesting the certificate genuinely controls the domain. This process is known as <strong>Domain Control Validation (DCV)</strong>.</p>\n  <p>AutoSSL performs an HTTP-based validation check through the following automated sequence:</p>\n  <ol class=\"list-decimal space-y-2 pl-6\">\n    <li>AutoSSL places a unique cryptographic token file into the domain's document root at:\n      <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code>/home/username/public_html/.well-known/pki-validation/&lt;TOKEN&gt;.txt</code></pre>\n    </li>\n    <li>cPanel runs a local pre-flight check by querying that URL publicly over HTTP port 80.</li>\n    <li>If the token matches, cPanel submits the order to the Certificate Authority, which queries the same URL to complete validation and issue the certificate.</li>\n  </ol>\n  <figure class=\"my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2\">\n  <img src=\"/assets/img/blog/fix-ssl-certificate-errors-cpanel-autossl-dns-dcv-1.svg\" alt=\"cPanel AutoSSL Domain Control Validation DCV diagnostic flow\" width=\"800\" height=\"420\" class=\"w-full h-auto rounded-lg shadow-sm\" loading=\"lazy\">\n  <figcaption class=\"text-xs text-gray-500 text-center mt-2 px-2\">Decision tree covering HTTP token verification, CAA DNS records, and WHM AutoSSL queue management.</figcaption>\n</figure>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Common Cause 1: .htaccess Redirect Loops and File Access Blocks</h2>\n  <p>The most common culprit behind DCV failures is custom rewrite directives in <code>.htaccess</code>. WordPress security plugins, custom canonical redirects, or forced HTTPS rules often intercept requests to the <code>.well-known</code> directory, returning 403 Forbidden or 301 redirect loops.</p>\n  <p>To fix this, ensure your <code>.htaccess</code> file contains an explicit exemption rule above all other rewrite directives:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Exclude DCV validation paths from HTTPS rewrites\nRewriteEngine On\nRewriteCond %{REQUEST_URI} ^/\\.well-known/pki-validation/ [NC]\nRewriteRule .* - [L]</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Common Cause 2: DNS Misconfigurations and Missing CAA Records</h2>\n  <p>AutoSSL requires that all domains and subdomains included in the certificate order resolve directly to your cPanel server's IP address. If a customer created subdomains (such as <code>cpanel.domain.com</code>, <code>webmail.domain.com</code>, or <code>mail.domain.com</code>) without corresponding DNS 'A' records, the entire certificate order will fail.</p>\n  <p>Additionally, check for <strong>CAA (Certification Authority Authorization)</strong> DNS records. CAA records specify which CAs are permitted to issue certificates for your domain. If your DNS has a CAA record that only permits DigiCert, Let's Encrypt will be blocked:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Query existing CAA records via terminal\ndig CAA yourdomain.com +short\n\n# If CAA is used, add permission for Let's Encrypt:\n# yourdomain.com. IN CAA 0 issue \"letsencrypt.org\"</code></pre>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Common Cause 3: Cloudflare Proxy Conflicts</h2>\n  <p>When a domain is routed through Cloudflare's proxy network (orange-clouded), incoming requests to <code>/.well-known/pki-validation/</code> pass through Cloudflare's edge servers before reaching your cPanel VPS.</p>\n  <p>If Cloudflare's SSL mode is set to <em>Flexible</em>, Cloudflare communicates with your origin server over plain HTTP port 80. If cPanel attempts to redirect to HTTPS, an infinite redirect loop triggers, causing DCV to time out. Always set Cloudflare's SSL/TLS mode to <strong>Full</strong> or <strong>Full (strict)</strong> to ensure smooth AutoSSL validation.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Verifying Intermediate Certificate Bundles and SNI</h2>\n  <p>Occasionally, an SSL certificate is successfully installed, but mobile browsers or external curl scripts report certificate authority validation errors. This occurs when the intermediate CA certificate bundle (CA-bundle) is missing from Apache's virtual host configuration:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Test full certificate trust chain and SNI negotiation via OpenSSL\nopenssl s_client -connect yourdomain.com:443 -servername yourdomain.com -showcerts\n\n# Reinstall missing CA bundle via WHM API\nwhmapi1 install_ssl domain=yourdomain.com cert=... key=... cabundle=...</code></pre>\n  <p>Running this verification ensures that older mobile operating systems and strict API clients receive the full certificate hierarchy without triggering security trust warnings.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">How to Force AutoSSL Renewal via WHM and Terminal</h2>\n  <p>Once you have corrected DNS records or <code>.htaccess</code> rules, force AutoSSL to re-check the account immediately:</p>\n  <pre class=\"overflow-x-auto rounded-xl bg-gray-900 p-4 text-sm text-gray-100 font-mono\"><code># Force AutoSSL check for a specific cPanel user via terminal\n/usr/local/cpanel/bin/autossl_check --user=clientusername\n\n# Force AutoSSL check for ALL users on the server\n/usr/local/cpanel/bin/autossl_check --all\n\n# View the real-time AutoSSL log output\ntail -f /var/cpanel/logs/autossl/*</code></pre>\n  <p>Within 60 to 90 seconds, AutoSSL will complete validation, download the signed certificate, and activate the secure padlock across all customer domains.</p>\n</section>\n\n<section class=\"space-y-4\">\n  <h2 class=\"text-2xl font-bold text-gray-900 mt-8 mb-3\">Maintain Seamless Security with LicenBase</h2>\n  <p>Running a dependable hosting environment requires reliable control panel automation and proactive security monitoring. LicenBase delivers genuine automated IP <a href=\"/cpanel-license\" class=\"text-blue-600 font-semibold hover:underline\">cPanel licenses</a> starting from just $4/month, ensuring your server enjoys uninterrupted AutoSSL renewals and official security updates.</p>\n  <p>Pair cPanel with an <a href=\"/imunify360-license\" class=\"text-blue-600 font-semibold hover:underline\">Imunify360 license</a> or explore our <a href=\"/deals\" class=\"text-blue-600 font-semibold hover:underline\">discount bundles</a> to protect your servers against SSL stripping, rogue botnets, and malware intrusions at wholesale prices.</p>\n</section>\n"
+}
