@@ -37,7 +37,8 @@ jobs:
           tar czf - \
             --exclude='.git' --exclude='.github' --exclude='.agents' --exclude='.freebuff' \
             --exclude='.playwright-mcp' --exclude='graphify-out' --exclude='__pycache__' \
-            --exclude='scratch' --exclude='docs' --exclude='*.py' --exclude='*.md' \
+            --exclude='scratch' --exclude='docs' --exclude='drafts' --exclude='posts' \
+            --exclude='*.py' --exclude='*.md' \
             --exclude='all_toolkit_tools.json' --exclude='licenbase design guide.txt' "${SRC[@]}" \
           | ssh -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
               "tar xzf - -C '${{ secrets.DEPLOY_PATH }}'"

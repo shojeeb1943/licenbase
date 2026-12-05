@@ -19,3 +19,9 @@ graphify-out/
 .graphify/
 .agents/rules/graphify.md
 .agents/workflows/graphify.md
+
+# Local blog drafts & one-off WHMCS scripts
+drafts/
+scripts/pending_*.json
+scripts/whmcs_deploy_*.py
+scripts/whmcs_execute_*.py
