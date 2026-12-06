@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="VPS hosting cost audit breakdown across compute and licensing">
+  <defs>
+    <linearGradient id="bg-audit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bg-audit)"/>
+  <text x="40" y="48" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">VPS Hosting Cost Audit: 4-Layer Savings Map</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Measure real utilization before resizing vCPU, RAM, disk, and IP-based licenses</text>
+
+  <rect x="40" y="102" width="165" height="272" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="58" y="134" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. COMPUTE &amp; CPU</text>
+  <text x="58" y="168" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">mpstat / sar</text>
+  <text x="58" y="194" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Check %idle &amp; %steal</text>
+  <text x="58" y="232" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Action:</text>
+  <text x="58" y="252" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">Downsize nodes under</text>
+  <text x="58" y="270" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">25% peak vCPU load</text>
+  <text x="58" y="344" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11">Save 20%–35% compute</text>
+
+  <rect x="225" y="102" width="165" height="272" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="243" y="134" fill="#34d399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. RAM &amp; PHP-FPM</text>
+  <text x="243" y="168" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">free -h / ps</text>
+  <text x="243" y="194" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Trim bloated workers</text>
+  <text x="243" y="232" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Action:</text>
+  <text x="243" y="252" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">Cap max_children &amp;</text>
+  <text x="243" y="270" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">tune InnoDB buffer</text>
+  <text x="243" y="344" fill="#34d399" font-family="system-ui, sans-serif" font-size="11">Fit more sites per GB</text>
+
+  <rect x="410" y="102" width="165" height="272" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="428" y="134" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3. LICENSE STACK</text>
+  <text x="428" y="168" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">IP Licensing</text>
+  <text x="428" y="194" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Match active accounts</text>
+  <text x="428" y="232" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Action:</text>
+  <text x="428" y="252" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">Eliminate unused seats</text>
+  <text x="428" y="270" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">&amp; bundle combo deals</text>
+  <text x="428" y="344" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11">Save 30%–60% software</text>
+
+  <rect x="595" y="102" width="165" height="272" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="613" y="134" fill="#c4b5fd" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4. STORAGE &amp; S3</text>
+  <text x="613" y="168" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">ncdu / df -h</text>
+  <text x="613" y="194" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Prune logs &amp; backups</text>
+  <text x="613" y="232" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Action:</text>
+  <text x="613" y="252" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">Cap journald &amp; move</text>
+  <text x="613" y="270" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">cold backups to S3</text>
+  <text x="613" y="344" fill="#c4b5fd" font-family="system-ui, sans-serif" font-size="11">Avoid costly NVMe tiers</text>
+</svg>
