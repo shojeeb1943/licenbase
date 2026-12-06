@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="CloudLinux OS Solo vs Admin vs Shared edition comparison">
+  <defs>
+    <linearGradient id="bg-cl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bg-cl)"/>
+  <text x="40" y="50" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">CloudLinux OS Editions: Solo vs Admin vs Shared</text>
+  <text x="40" y="74" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Match account count and multi-tenant LVE isolation requirements to your VPS</text>
+
+  <rect x="40" y="106" width="224" height="270" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="60" y="140" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CLOUDLINUX SOLO</text>
+  <text x="60" y="176" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">1 Account</text>
+  <text x="60" y="200" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Single-site / high-traffic VPS</text>
+  <text x="60" y="242" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">• PHP Selector &amp; HardenedPHP</text>
+  <text x="60" y="264" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">• PHP X-Ray &amp; AccelerateWP</text>
+  <text x="60" y="286" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">• No multi-tenant LVE needed</text>
+  <text x="60" y="346" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11">Best for: Dedicated Woo/WP VPS</text>
+
+  <rect x="288" y="106" width="224" height="270" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="308" y="140" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CLOUDLINUX ADMIN</text>
+  <text x="308" y="176" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Up to 5</text>
+  <text x="308" y="200" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Multi-tenant agency VPS</text>
+  <text x="308" y="242" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">• Full LVE CPU/RAM/IO limits</text>
+  <text x="308" y="264" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">• CageFS filesystem isolation</text>
+  <text x="308" y="286" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">• MySQL Governor + X-Ray</text>
+  <text x="308" y="346" fill="#34d399" font-family="system-ui, sans-serif" font-size="11">Best for: cPanel Admin (5 accts)</text>
+
+  <rect x="536" y="106" width="224" height="270" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="556" y="140" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CLOUDLINUX SHARED</text>
+  <text x="556" y="176" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Unlimited</text>
+  <text x="556" y="200" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Shared &amp; reseller nodes</text>
+  <text x="556" y="242" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">• Unlimited CageFS &amp; LVE</text>
+  <text x="556" y="264" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">• Full Reseller Limits support</text>
+  <text x="556" y="286" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12">• Built for 30–500+ tenants</text>
+  <text x="556" y="346" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11">Best for: cPanel Pro/Plus/Premier</text>
+</svg>
