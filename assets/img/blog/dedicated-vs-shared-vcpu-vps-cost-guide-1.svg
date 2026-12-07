@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="800" height="420" fill="#0f172a" rx="12"/>
+  <text x="400" y="38" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">Dedicated vs Shared vCPU: Performance &amp; VPS Cost Impact</text>
+  <text x="400" y="60" text-anchor="middle" fill="#94a3b8" font-size="13">How CPU steal (%st) and license density change your true monthly hosting cost</text>
+
+  <!-- Left Box: Shared vCPU -->
+  <rect x="35" y="88" width="350" height="285" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="35" y="88" width="350" height="42" rx="10" fill="#b45309"/>
+  <text x="210" y="115" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">Shared vCPU Cloud VPS</text>
+  <text x="55" y="155" fill="#fde68a" font-size="13" font-weight="600">Lower Base Price ($6-$24/mo)</text>
+  <text x="55" y="184" fill="#cbd5e1" font-size="12">- Hypervisor time-slices physical cores</text>
+  <text x="55" y="208" fill="#cbd5e1" font-size="12">- Risk of CPU steal (%st &gt; 5-15%)</text>
+  <text x="55" y="232" fill="#cbd5e1" font-size="12">- Slower PHP/MySQL under noisy neighbors</text>
+  <text x="55" y="256" fill="#cbd5e1" font-size="12">- Needs more nodes to hold same clients</text>
+  <rect x="55" y="285" width="310" height="68" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="210" y="310" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="600">Hidden License Multiplier:</text>
+  <text x="210" y="330" text-anchor="middle" fill="#94a3b8" font-size="11">2x smaller shared VPS = 2x cPanel/CloudLinux licenses</text>
+
+  <!-- Right Box: Dedicated vCPU -->
+  <rect x="415" y="88" width="350" height="285" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <rect x="415" y="88" width="350" height="42" rx="10" fill="#059669"/>
+  <text x="590" y="115" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">Dedicated vCPU Cloud VPS</text>
+  <text x="435" y="155" fill="#6ee7b7" font-size="13" font-weight="600">Higher Base Price ($24-$80/mo)</text>
+  <text x="435" y="184" fill="#cbd5e1" font-size="12">- Pinned physical cores/threads (0% steal)</text>
+  <text x="435" y="208" fill="#cbd5e1" font-size="12">- Consistent PHP-FPM &amp; LSAPI latency</text>
+  <text x="435" y="232" fill="#cbd5e1" font-size="12">- Higher client density per licensed node</text>
+  <text x="435" y="256" fill="#cbd5e1" font-size="12">- Predictable p95 response times</text>
+  <rect x="435" y="285" width="310" height="68" rx="6" fill="#064e3b" stroke="#10b981"/>
+  <text x="590" y="310" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">Lower Total Cost of Ownership:</text>
+  <text x="590" y="330" text-anchor="middle" fill="#d1fae5" font-size="11">1x dedicated node consolidates 2x workload = 1 license</text>
+
+  <text x="400" y="404" text-anchor="middle" fill="#64748b" font-size="11">LicenBase Infrastructure Guide | licenbase.com/tools/vps-cost-calculator/</text>
+</svg>
