@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="800" height="420" fill="#0f172a" rx="12"/>
+  <text x="400" y="38" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">LiteSpeed Web Server License Tiers: Capacity &amp; Limits</text>
+  <text x="400" y="60" text-anchor="middle" fill="#94a3b8" font-size="13">Choosing between Free Starter, Site Owner, and Web Host on Linux VPS</text>
+
+  <!-- Card 1: Free Starter -->
+  <rect x="30" y="85" width="230" height="295" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="30" y="85" width="230" height="42" rx="10" fill="#334155"/>
+  <text x="145" y="112" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Free Starter</text>
+  <text x="145" y="155" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="600">1 Domain | 2 GB RAM Cap</text>
+  <text x="48" y="188" fill="#cbd5e1" font-size="12">- 1 LSWS Worker Process</text>
+  <text x="48" y="212" fill="#cbd5e1" font-size="12">- 1 hosted domain only</text>
+  <text x="48" y="236" fill="#cbd5e1" font-size="12">- LSCache included</text>
+  <text x="48" y="260" fill="#f87171" font-size="12">- No multi-tenant hosting</text>
+  <text x="48" y="284" fill="#f87171" font-size="12">- Hard 2 GB memory ceiling</text>
+  <rect x="48" y="320" width="194" height="40" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="145" y="345" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600">Best: Single test/dev site</text>
+
+  <!-- Card 2: Site Owner -->
+  <rect x="285" y="85" width="230" height="295" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="285" y="85" width="230" height="42" rx="10" fill="#2563eb"/>
+  <text x="400" y="112" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">Site Owner / Plus</text>
+  <text x="400" y="155" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="600">5 Domains | 8 GB RAM Cap</text>
+  <text x="303" y="188" fill="#cbd5e1" font-size="12">- 1 LSWS Worker Process</text>
+  <text x="303" y="212" fill="#cbd5e1" font-size="12">- Up to 5 domains (no limit</text>
+  <text x="311" y="228" fill="#cbd5e1" font-size="12">on subdomains/aliases)</text>
+  <text x="303" y="254" fill="#cbd5e1" font-size="12">- Full HTTP/3 &amp; LSCache</text>
+  <text x="303" y="278" fill="#34d399" font-size="12">- cPanel / Plesk compatible</text>
+  <rect x="303" y="320" width="194" height="40" rx="6" fill="#172554" stroke="#3b82f6"/>
+  <text x="400" y="345" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="600">Best: Agency 1-5 client sites</text>
+
+  <!-- Card 3: Web Host -->
+  <rect x="540" y="85" width="230" height="295" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <rect x="540" y="85" width="230" height="42" rx="10" fill="#059669"/>
+  <text x="655" y="112" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">Web Host (1-8+ Workers)</text>
+  <text x="655" y="155" text-anchor="middle" fill="#34d399" font-size="13" font-weight="600">Unlimited Domains &amp; RAM</text>
+  <text x="558" y="188" fill="#cbd5e1" font-size="12">- 1, 2, 4, or 8+ Workers</text>
+  <text x="558" y="212" fill="#cbd5e1" font-size="12">- Unlimited domains/accounts</text>
+  <text x="558" y="236" fill="#cbd5e1" font-size="12">- Zero RAM ceiling</text>
+  <text x="558" y="260" fill="#34d399" font-size="12">- Full CloudLinux LVE &amp; cage</text>
+  <text x="558" y="284" fill="#34d399" font-size="12">- ESI + Page Cache for scale</text>
+  <rect x="558" y="320" width="194" height="40" rx="6" fill="#064e3b" stroke="#10b981"/>
+  <text x="655" y="345" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">Best: Shared &amp; Reseller Nodes</text>
+
+  <text x="400" y="404" text-anchor="middle" fill="#64748b" font-size="11">LicenBase Independent Automated IP-Based Licensing | licenbase.com/litespeed-license</text>
+</svg>
