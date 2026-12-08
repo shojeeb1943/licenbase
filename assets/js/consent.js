@@ -44,7 +44,7 @@
     d.setAttribute('aria-label', 'Cookie consent');
     d.innerHTML =
       '<p>We use cookies for analytics to improve LicenBase. You can accept or reject non-essential cookies. ' +
-      '<a href="/privacy-policy#cookies">Learn more</a></p>' +
+      '<a href="https://licenbase.com/privacy-policy#cookies">Learn more</a></p>' +
       '<div class="lb-c-row"><button type="button" class="lb-c-no">Reject</button>' +
       '<button type="button" class="lb-c-yes">Accept</button></div>';
     d.querySelector('.lb-c-yes').onclick = function () { choose('granted'); };
