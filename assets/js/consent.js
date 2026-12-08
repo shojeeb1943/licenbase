@@ -43,7 +43,8 @@
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Cookie consent');
     d.innerHTML =
-      '<p>We use cookies for analytics to improve LicenBase. You can accept or reject non-essential cookies. ' +
+      '<p>We use cookies for analytics and advertising: to improve LicenBase, measure our ads and show you relevant ones. ' +
+      'You can accept or reject non-essential cookies. ' +
       '<a href="https://licenbase.com/privacy-policy#cookies">Learn more</a></p>' +
       '<div class="lb-c-row"><button type="button" class="lb-c-no">Reject</button>' +
       '<button type="button" class="lb-c-yes">Accept</button></div>';
