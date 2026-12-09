@@ -1,0 +1,49 @@
+{
+  "slug": "jetbackup-5-license-cpanel-plesk-directadmin",
+  "title": "JetBackup 5 Licensing on cPanel, Plesk & DirectAdmin VPS",
+  "seo_title": "JetBackup 5 License Guide for cPanel & Plesk VPS",
+  "description": "Compare JetBackup 5 license options for cPanel, Plesk, and DirectAdmin VPS. Learn incremental backup sizing, S3 destinations, and IP-based licensing.",
+  "excerpt": "Choose the right JetBackup 5 license for cPanel, Plesk, or DirectAdmin VPS nodes with incremental snapshots, S3 storage, and automated IP reissues.",
+  "category": "Guide",
+  "date": "2026-12-09",
+  "updated": "2026-12-09",
+  "image_alt": "JetBackup 5 license architecture across cPanel, Plesk, and DirectAdmin VPS nodes with S3 destinations.",
+  "og": {
+    "headline": "JetBackup 5 License Guide",
+    "icon": "server",
+    "subtitle": "cPanel, Plesk & DirectAdmin VPS backups"
+  },
+  "related": [
+    [
+      "jetbackup-license",
+      "JetBackup 5 License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "plesk-license",
+      "Plesk Control Panel License"
+    ]
+  ],
+  "faq": [
+    [
+      "Does one JetBackup 5 license cover cPanel, Plesk, and DirectAdmin?",
+      "Each JetBackup 5 license binds to a single server IP address and integrates with the control panel installed on that node, including cPanel & WHM, Plesk, and DirectAdmin."
+    ],
+    [
+      "Why use JetBackup 5 instead of built-in cPanel or Plesk backups?",
+      "JetBackup 5 uses incremental, deduplicated snapshots that reduce disk I/O and bandwidth, supports self-service client restores inside the panel, and streams directly to S3-compatible object storage."
+    ],
+    [
+      "Does LicenBase provide official vendor partnership licenses?",
+      "No. LicenBase provides independent automated IP-based licensing for server software such as JetBackup 5, cPanel, and Plesk, with no vendor lock-in and flexible IP reissues."
+    ],
+    [
+      "Can I move my JetBackup 5 license if I migrate to a new VPS IP?",
+      "Yes. Automated IP-based licenses can be reissued to your new server IP from the LicenBase Client Area without reinstalling your backup jobs or losing existing S3 snapshots."
+    ]
+  ],
+  "body": "<p>Running reliable backups on a multi-tenant VPS requires far more than nightly tarballs. Built-in panel backup tools often spike disk I/O, consume excessive local storage, and force administrators to restore entire accounts when a client only deleted one database table or email folder. A <a href=\"/jetbackup-license\">JetBackup 5 license</a> solves these bottlenecks across cPanel &amp; WHM, Plesk, and DirectAdmin with incremental snapshots, block-level deduplication, and self-service client restores.</p>\n\n<figure>\n  <img src=\"/assets/img/blog/jetbackup-5-license-cpanel-plesk-directadmin-1.svg\" alt=\"JetBackup 5 license architecture across cPanel, Plesk, and DirectAdmin VPS nodes with S3 destinations.\" width=\"800\" height=\"420\" loading=\"lazy\" />\n  <figcaption>JetBackup 5 connects your control panel to incremental, deduplicated off-site storage on one IP-based license.</figcaption>\n</figure>\n\n<h2 id=\"sec-1\">Why JetBackup 5 Outperforms Native Panel Backups</h2>\n<p>Native backup scripts in <a href=\"/cpanel-license\">cPanel &amp; WHM</a> and <a href=\"/plesk-license\">Plesk</a> frequently compress full account archives on every run or rely on heavy local staging directories. On a busy NVMe VPS hosting 30 to 150 websites, that staging step can saturate I/O wait, slow down MariaDB queries, and trigger 502 or 504 timeouts for live visitors.</p>\n<p>JetBackup 5 replaces full-archive staging with an incremental indexing engine designed for production hosting nodes:</p>\n<ul>\n  <li><strong>Changed-file efficiency:</strong> Only modified files and database dumps are transferred after the initial seed backup, cutting daily network egress by 70% to 90% on typical WordPress and WooCommerce sites.</li>\n  <li><strong>Granular client restores:</strong> End users can restore individual files, MySQL/MariaDB databases, cron jobs, DNS zones, or single email accounts directly from their panel without opening a support ticket.</li>\n  <li><strong>Direct S3 streaming:</strong> Backups stream straight to S3-compatible object storage (Wasabi, Backblaze B2, Cloudflare R2, or AWS S3) without eating up local VPS disk space.</li>\n  <li><strong>Multi-destination redundancy:</strong> You can pair a fast local or regional SSH/SFTP target for instant rollbacks with an immutable S3 bucket for ransomware and disaster recovery.</li>\n</ul>\n\n<h2 id=\"sec-2\">How JetBackup 5 Licensing Works on VPS Nodes</h2>\n<p>JetBackup 5 is licensed per server IP address rather than per hosted account. Whether your VPS runs 10 high-traffic WooCommerce sites or 120 shared hosting accounts, a single <a href=\"/jetbackup-license\">JetBackup 5 license</a> covers the entire node, including all control panel accounts, databases, and email boxes on that server.</p>\n<p>Before provisioning your license, verify that your Linux VPS meets the baseline requirements and check the daemon status after installation:</p>\n<pre><code># Check OS version and available RAM (minimum 2 GB recommended)\ncat /etc/os-release | grep -E \"NAME=|VERSION=\"\nfree -h\n\n# Verify JetBackup 5 service status after installation\nsystemctl status jetbackup5d\n\n# Check active JetBackup 5 license status from CLI\njetbackup5api -F getLicenseInfo</code></pre>\n<p><em>Note on licensing:</em> LicenBase is an independent provider of automated IP-based server software licenses, not an official vendor partner. That independence lets you pair JetBackup 5 with <a href=\"/deals\">LicenBase bundle deals</a> and reissue your license IP in seconds whenever you migrate hardware or upgrade to a larger VPS.</p>\n\n<h2 id=\"sec-3\">Panel-Specific Setup Tips: cPanel, Plesk &amp; DirectAdmin</h2>\n<h3>1. cPanel &amp; WHM</h3>\n<p>On cPanel servers, install JetBackup 5 via the official installer and assign it to a dedicated off-site destination. Enable <strong>CloudLinux CageFS</strong> compatibility if you run <a href=\"/cloudlinux-license\">CloudLinux OS</a> so backup workers respect LVE I/O limits during peak hours. You can also expose the JetBackup 5 icon inside cPanel Feature Manager only for paid hosting tiers.</p>\n\n<h3>2. Plesk Obsidian</h3>\n<p>On Plesk VPS nodes, JetBackup 5 integrates as a native extension inside the Tools &amp; Settings menu. Configure <strong>Download &amp; Restore</strong> permissions per service plan so agency clients can self-restore staging sites without exposing server-wide destination credentials or S3 keys.</p>\n\n<h3>3. DirectAdmin</h3>\n<p>DirectAdmin hosts often run leaner 4 GB to 8 GB VPS nodes. Set JetBackup's <strong>Concurrent Tasks</strong> to <code>1</code> or <code>2</code> and cap <code>ionice</code> priority so nightly backups never compete with MariaDB or <a href=\"/litespeed-license\">LiteSpeed Web Server</a> worker processes. Exclude temporary cache folders like <code>wp-content/cache/</code> and <code>lscache/</code> to keep snapshots compact.</p>\n\n<h2 id=\"sec-4\">Sizing Your Backup Storage, Bandwidth &amp; Retention</h2>\n<p>Even with block-level deduplication, unmanaged retention schedules can bloat S3 bills. A practical starting policy for most VPS hosts is a <strong>7 / 4 / 3</strong> schedule:</p>\n<ul>\n  <li><strong>Daily backups:</strong> Retain 7 to 14 days for rapid rollback after bad plugin updates or accidental file deletions.</li>\n  <li><strong>Weekly backups:</strong> Retain 4 weeks for compliance, agency sign-offs, and billing disputes.</li>\n  <li><strong>Monthly backups:</strong> Retain 3 months in cold or infrequent-access buckets for long-term archival.</li>\n</ul>\n<p>To estimate exact monthly transfer and bucket capacity before buying object storage, use the <a href=\"/backup-bandwidth-calculator\">Backup Bandwidth Calculator</a> and <a href=\"/server-capacity-calculator\">Server Capacity Calculator</a>. Always review our <a href=\"/license-policy\">License Policy</a> and <a href=\"/refund-policy\">Refund Policy</a> before deploying new nodes, or reach out via <a href=\"/contact\">Contact Support</a> if you need help sizing a multi-node cluster.</p>"
+}
