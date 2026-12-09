@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="CloudLinux LVE 508 error diagnostic flow for EP and PMEM faults">
+  <defs>
+    <linearGradient id="bg-lve" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bg-lve)"/>
+  <text x="40" y="48" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Fixing CloudLinux LVE 508 &amp; PMEM Faults</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Step-by-step SSH diagnostics with lveinfo, lvetop, and lvectl</text>
+  <rect x="40" y="105" width="210" height="255" rx="12" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="60" y="138" fill="#ef4444" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1. IDENTIFY FAULTS</text>
+  <text x="60" y="168" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">lvetop (live usage)</text>
+  <text x="60" y="194" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">lveinfo --by-fault=ep</text>
+  <text x="60" y="220" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">lveinfo --by-fault=pmem</text>
+  <text x="60" y="258" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Pinpoint exact user</text>
+  <text x="60" y="276" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">&amp; fault timestamp</text>
+  <rect x="295" y="105" width="210" height="255" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="315" y="138" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2. ROOT CAUSE</text>
+  <text x="315" y="168" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Bot / XML-RPC floods</text>
+  <text x="315" y="194" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Slow MySQL queries</text>
+  <text x="315" y="220" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">PHP-FPM / LSAPI bloat</text>
+  <text x="315" y="258" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Fix traffic &amp; PHP</text>
+  <text x="315" y="276" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">before raising caps</text>
+  <rect x="550" y="105" width="210" height="255" rx="12" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="570" y="138" fill="#22c55e" font-family="system-ui, sans-serif" font-size="13" font-weight="700">3. TUNE LVE CAPS</text>
+  <text x="570" y="168" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">lvectl set &lt;user&gt;</text>
+  <text x="570" y="194" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Enable OPcache / Redis</text>
+  <text x="570" y="220" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Use LiteSpeed LSAPI</text>
+  <text x="570" y="258" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Zero 508 errors &amp;</text>
+  <text x="570" y="276" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">stable node RAM</text>
+</svg>

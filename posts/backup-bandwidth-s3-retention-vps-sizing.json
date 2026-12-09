@@ -1,0 +1,49 @@
+{
+  "slug": "backup-bandwidth-s3-retention-vps-sizing",
+  "title": "Backup Bandwidth & S3 Retention Sizing for Multi-Tenant VPS",
+  "seo_title": "Backup Bandwidth Calculator & S3 Retention Guide",
+  "description": "Use a backup bandwidth calculator approach to size S3 storage, daily incremental transfer, and retention tiers for multi-tenant Linux VPS nodes.",
+  "excerpt": "Calculate daily backup bandwidth, S3 egress/ingress costs, and retention tiers for multi-tenant cPanel and Plesk VPS nodes.",
+  "category": "Guide",
+  "date": "2026-12-09",
+  "updated": "2026-12-09",
+  "image_alt": "Backup bandwidth calculator and S3 retention sizing model for multi-tenant VPS hosting.",
+  "og": {
+    "headline": "Backup Bandwidth & S3 Sizing",
+    "subtitle": "Plan VPS transfer & retention tiers",
+    "icon": "server"
+  },
+  "related": [
+    [
+      "jetbackup-license",
+      "JetBackup 5 License"
+    ],
+    [
+      "cpanel-license",
+      "cPanel & WHM License"
+    ],
+    [
+      "cloudlinux-license",
+      "CloudLinux OS License"
+    ]
+  ],
+  "faq": [
+    [
+      "How do I calculate monthly backup bandwidth for a VPS?",
+      "Multiply your total used disk space by your daily change rate (typically 2% to 8% for web hosting) and multiply by 30 days, then add one initial full seed transfer."
+    ],
+    [
+      "Does incremental backup reduce S3 storage costs?",
+      "Yes. Incremental deduplicated backups store only changed blocks after the first full snapshot, reducing total S3 storage by 60% to 80% compared to full daily archives."
+    ],
+    [
+      "What S3 retention schedule works best for agency VPS nodes?",
+      "A 7-daily, 4-weekly, 3-monthly (7/4/3) retention schedule balances fast rollback recovery with predictable object storage billing."
+    ],
+    [
+      "Which backup tool works best with S3 on cPanel and Plesk?",
+      "JetBackup 5 streams incremental snapshots directly to S3-compatible buckets and is available with automated IP-based licensing on LicenBase."
+    ]
+  ],
+  "body": "<p>Unexpected bandwidth overages and bloated S3 storage bills catch many VPS operators off guard. When you manage 20 to 200 client accounts on <a href=\"/cpanel-license\">cPanel &amp; WHM</a> or <a href=\"/plesk-license\">Plesk</a>, guessing your backup footprint leads to either truncated retention or surprise cloud invoices. Using a structured <strong>backup bandwidth calculator</strong> model lets you size both monthly transfer and S3 object storage accurately before you provision a bucket.</p>\n\n<figure>\n  <img src=\"/assets/img/blog/backup-bandwidth-s3-retention-vps-sizing-1.svg\" alt=\"Backup bandwidth calculator and S3 retention sizing model for multi-tenant VPS hosting.\" width=\"800\" height=\"420\" loading=\"lazy\" />\n  <figcaption>Size daily incremental delta, 7/4/3 retention, and S3 bandwidth guardrails for multi-tenant VPS nodes.</figcaption>\n</figure>\n\n<h2 id=\"sec-9\">The Core Backup Bandwidth Formula</h2>\n<p>For incremental backups powered by <a href=\"/jetbackup-license\">JetBackup 5</a>, your monthly outbound transfer depends on three numbers: <strong>Used Disk Space (GB)</strong>, <strong>Daily Change Rate (%)</strong>, and <strong>Compression Ratio</strong>.</p>\n<pre><code>Monthly Transfer (GB) = Initial Seed (GB) + (Used Disk x Daily Delta % x 30)</code></pre>\n<p>For a typical 500 GB multi-tenant WordPress VPS with a 5% daily change rate (logs, databases, media uploads), your daily incremental transfer is roughly <strong>25 GB/day</strong>, or <strong>750 GB/month</strong>. Most 4 TB to 8 TB VPS plans absorb that easily\u2014provided you do not run full un-deduplicated archives every night.</p>\n<p>You can plug your exact node numbers into our interactive <a href=\"/backup-bandwidth-calculator\">Backup Bandwidth Calculator</a> to test different change rates before choosing a bucket provider.</p>\n\n<h2 id=\"sec-10\">Sizing S3 Retention Without Overpaying</h2>\n<p>Storage cost is driven by how many restore points you keep. A balanced <strong>7 / 4 / 3 retention policy</strong> (7 daily, 4 weekly, 3 monthly snapshots) gives agencies fast recovery from plugin failures while keeping older compliance checkpoints.</p>\n<ul>\n  <li><strong>Without deduplication:</strong> 14 full copies of a 500 GB node would consume <strong>7 TB</strong> of S3 storage.</li>\n  <li><strong>With JetBackup 5 incremental deduplication:</strong> Unchanged blocks are referenced rather than duplicated, keeping total bucket usage around <strong>1.5x to 2x</strong> your base data (~750 GB to 1 TB).</li>\n  <li><strong>Database-heavy nodes:</strong> SQL dumps change daily even when static files do not, so compress database dumps separately and prune staging databases regularly.</li>\n</ul>\n\n<h2 id=\"sec-11\">Three Quick Wins to Cut Backup Transfer by 30%</h2>\n<ol>\n  <li><strong>Exclude cache and temp directories:</strong> Skip <code>wp-content/cache/</code>, <code>lscache/</code>, <code>node_modules/</code>, and old <code>error_log</code> files in your backup job filters.</li>\n  <li><strong>Throttle upload speed:</strong> Cap backup transfer at <code>50 Mbps</code> to <code>100 Mbps</code> during off-peak hours so nightly snapshots never saturate your VPS network port.</li>\n  <li><strong>Pick zero-egress S3 providers:</strong> If you restore accounts frequently, providers like Cloudflare R2 or Backblaze B2 (with free egress tiers) prevent costly restore fees.</li>\n</ol>\n\n<h2 id=\"sec-12\">Verify Actual Disk &amp; Network Usage</h2>\n<p>Before finalizing your S3 budget, measure your real disk footprint and daily log growth on the VPS:</p>\n<pre><code># Check used disk space on /home\ndf -h /home\n\n# Find the largest cache or log directories to exclude\ndu -sh /home/*/public_html/wp-content/cache 2>/dev/null | sort -hr | head -n 10</code></pre>\n<p>Pair your backup sizing with our <a href=\"/server-capacity-calculator\">Server Capacity Calculator</a> and <a href=\"/deals\">LicenBase Deals</a> for automated IP-based licensing across JetBackup 5, cPanel, and <a href=\"/cloudlinux-license\">CloudLinux OS</a>. Review our <a href=\"/license-policy\">License Policy</a> and <a href=\"/refund-policy\">Refund Policy</a>, or reach out via <a href=\"/contact\">Contact Support</a> for multi-node planning.</p>"
+}

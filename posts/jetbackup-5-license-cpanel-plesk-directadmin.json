@@ -10,8 +10,8 @@
   "image_alt": "JetBackup 5 license architecture across cPanel, Plesk, and DirectAdmin VPS nodes with S3 destinations.",
   "og": {
     "headline": "JetBackup 5 License Guide",
-    "icon": "server",
-    "subtitle": "cPanel, Plesk & DirectAdmin VPS backups"
+    "subtitle": "cPanel, Plesk & DirectAdmin VPS backups",
+    "icon": "server"
   },
   "related": [
     [
