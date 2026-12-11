@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="WHMCS Starter vs Plus vs Business scaling tiers and automated provisioning flow">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bgGrad)"/>
+  <text x="40" y="44" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">WHMCS Tier Scaling: Client Limits &amp; Automated Provisioning</text>
+  <text x="40" y="68" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Match active client count, branding needs, and IP-based WHMCS licensing to your hosting growth stage</text>
+
+  <!-- Tier 1: Starter -->
+  <rect x="40" y="96" width="224" height="175" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="40" y="96" width="224" height="36" rx="12" fill="#0284c7"/>
+  <text x="152" y="119" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">WHMCS Starter</text>
+  <text x="58" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Up to 250 Active Clients</text>
+  <text x="58" y="180" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Core billing &amp; invoicing</text>
+  <text x="58" y="200" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• cPanel &amp; Virtualizor modules</text>
+  <text x="58" y="220" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Powered-by footer shown</text>
+  <text x="58" y="250" fill="#38bdf8" font-family="monospace" font-size="11">Stage: Launch &amp; Resellers</text>
+
+  <!-- Tier 2: Plus -->
+  <rect x="288" y="96" width="224" height="175" rx="12" fill="url(#cardBlue)" stroke="#60a5fa" stroke-width="2"/>
+  <rect x="288" y="96" width="224" height="36" rx="12" fill="#2563eb"/>
+  <text x="400" y="119" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">WHMCS Plus</text>
+  <text x="306" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Up to 250 Clients (White-Label)</text>
+  <text x="306" y="180" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">• Removes WHMCS branding</text>
+  <text x="306" y="200" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">• Full API &amp; automation hooks</text>
+  <text x="306" y="220" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">• Multi-currency &amp; tax rules</text>
+  <text x="306" y="250" fill="#93c5fd" font-family="monospace" font-size="11">Stage: Growing Branded Hosts</text>
+
+  <!-- Tier 3: Business -->
+  <rect x="536" y="96" width="224" height="175" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="536" y="96" width="224" height="36" rx="12" fill="#059669"/>
+  <text x="648" y="119" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">WHMCS Business</text>
+  <text x="554" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">1,000+ to Unlimited Clients</text>
+  <text x="554" y="180" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• High-volume cron &amp; queue</text>
+  <text x="554" y="200" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Multi-node provisioning</text>
+  <text x="554" y="220" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Priority scaling headroom</text>
+  <text x="554" y="250" fill="#34d399" font-family="monospace" font-size="11">Stage: Multi-Node Fleet</text>
+
+  <!-- Bottom Provisioning Bar -->
+  <rect x="40" y="298" width="720" height="88" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="60" y="324" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Automated IP-Based Licensing &amp; Provisioning Pipeline</text>
+  <rect x="60" y="338" width="190" height="32" rx="6" fill="#1e293b" stroke="#475569"/>
+  <text x="155" y="358" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">1. WHMCS Cron (5 min)</text>
+  <path d="M256 354 L284 354" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="290" y="338" width="210" height="32" rx="6" fill="#1e293b" stroke="#475569"/>
+  <text x="395" y="358" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">2. cPanel / Virtualizor API</text>
+  <path d="M506 354 L534 354" stroke="#34d399" stroke-width="2"/>
+  <rect x="540" y="338" width="200" height="32" rx="6" fill="#1e293b" stroke="#475569"/>
+  <text x="640" y="358" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="11">3. LicenBase IP Reissue</text>
+</svg>
