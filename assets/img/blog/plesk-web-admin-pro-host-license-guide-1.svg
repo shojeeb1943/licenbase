@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Plesk Web Admin, Web Pro, and Web Host license tiers with domain limits, WP Toolkit, and agency stages">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 1 L6 4 L0 7" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bgGrad)"/>
+  <text x="40" y="44" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Plesk License Tiers: Web Admin vs Web Pro vs Web Host</text>
+  <text x="40" y="68" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Domain limits and WP Toolkit builds mapped to the agency stage each edition fits</text>
+
+  <!-- Tier 1: Web Admin -->
+  <rect x="40" y="96" width="224" height="175" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="40" y="96" width="224" height="36" rx="12" fill="#0284c7"/>
+  <text x="152" y="119" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Plesk Web Admin</text>
+  <text x="58" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Up to 10 Domains</text>
+  <text x="58" y="180" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• WP Toolkit SE</text>
+  <text x="58" y="200" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Solo admins &amp; business sites</text>
+  <text x="58" y="220" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Lowest monthly cost</text>
+  <text x="58" y="250" fill="#38bdf8" font-family="monospace" font-size="11">Stage: Internal Tools</text>
+
+  <!-- Tier 2: Web Pro (highlighted) -->
+  <rect x="288" y="96" width="224" height="175" rx="12" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+  <rect x="288" y="96" width="224" height="36" rx="12" fill="#2563eb"/>
+  <text x="400" y="119" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Plesk Web Pro</text>
+  <text x="306" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Up to 30 Domains</text>
+  <text x="306" y="180" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">• Full WP Toolkit</text>
+  <text x="306" y="200" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">• Cloning &amp; staging workflows</text>
+  <text x="306" y="220" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">• Agency sweet spot</text>
+  <text x="306" y="250" fill="#93c5fd" font-family="monospace" font-size="11">Stage: Client Portfolios</text>
+
+  <!-- Tier 3: Web Host -->
+  <rect x="536" y="96" width="224" height="175" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="536" y="96" width="224" height="36" rx="12" fill="#059669"/>
+  <text x="648" y="119" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Plesk Web Host</text>
+  <text x="554" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Unlimited Domains</text>
+  <text x="554" y="180" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Full WP Toolkit</text>
+  <text x="554" y="200" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Reseller subscriptions</text>
+  <text x="554" y="220" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Customer-facing hosting</text>
+  <text x="554" y="250" fill="#34d399" font-family="monospace" font-size="11">Stage: Hosting Business</text>
+
+  <!-- Bottom licensing bar -->
+  <rect x="40" y="298" width="720" height="88" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="60" y="324" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Independent IP-Based Licensing: Audit, Choose, Reissue</text>
+  <rect x="60" y="338" width="190" height="32" rx="6" fill="#1e293b" stroke="#475569"/>
+  <text x="155" y="358" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">1. plesk bin domain --list</text>
+  <path d="M256 354 L284 354" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="290" y="338" width="210" height="32" rx="6" fill="#1e293b" stroke="#475569"/>
+  <text x="395" y="358" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">2. Match tier to domain count</text>
+  <path d="M506 354 L534 354" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="540" y="338" width="200" height="32" rx="6" fill="#1e293b" stroke="#475569"/>
+  <text x="640" y="358" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="11">3. LicenBase IP reissue</text>
+</svg>

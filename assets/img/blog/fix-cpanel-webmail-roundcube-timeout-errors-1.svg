@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Diagnostic flow for Roundcube webmail 500 errors and login timeouts on cPanel ports 2095 and 2096">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 1 L6 4 L0 7" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bgGrad)"/>
+  <text x="40" y="44" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Roundcube Webmail 500 &amp; Login Timeout: Diagnostic Flow</text>
+  <text x="40" y="68" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Symptoms on ports 2095/2096 traced through Apache logs to PHP, IMAP, and firewall fixes</text>
+
+  <!-- Symptom cards -->
+  <rect x="40" y="92" width="350" height="58" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
+  <text x="58" y="116" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Symptom A: HTTP 500 on login</text>
+  <text x="58" y="138" fill="#94a3b8" font-family="monospace" font-size="11">POST to :2096 fails immediately</text>
+
+  <rect x="410" y="92" width="350" height="58" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="428" y="116" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Symptom B: Login timeout / session loop</text>
+  <text x="428" y="138" fill="#94a3b8" font-family="monospace" font-size="11">spinner then &quot;session expired&quot;</text>
+
+  <!-- Arrow down to log step -->
+  <path d="M215 150 L215 176" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M585 150 L585 176" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Log step -->
+  <rect x="40" y="182" width="720" height="46" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+  <text x="400" y="210" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="13">tail -100 /usr/local/apache/logs/error_log | grep -iE 'roundcube|webmail'</text>
+
+  <!-- Arrows to causes -->
+  <path d="M155 228 L155 252" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M400 228 L400 252" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M645 228 L645 252" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Cause cards -->
+  <rect x="40" y="258" width="224" height="88" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="58" y="282" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">PHP layer</text>
+  <text x="58" y="304" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">memory_limit exhausted or</text>
+  <text x="58" y="320" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">session dir / full /tmp</text>
+  <text x="58" y="338" fill="#38bdf8" font-family="monospace" font-size="10">fix: df, session.save_path</text>
+
+  <rect x="288" y="258" width="224" height="88" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="306" y="282" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">IMAP layer</text>
+  <text x="306" y="304" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Dovecot stopped, slow, or</text>
+  <text x="306" y="320" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">not listening on 143/993</text>
+  <text x="306" y="338" fill="#34d399" font-family="monospace" font-size="10">fix: systemctl restart dovecot</text>
+
+  <rect x="536" y="258" width="224" height="88" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="554" y="282" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Network layer</text>
+  <text x="554" y="304" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">2095/2096 dropped by CSF,</text>
+  <text x="554" y="320" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">iptables or security group</text>
+  <text x="554" y="338" fill="#fbbf24" font-family="monospace" font-size="10">fix: ss -tlnp + nc -vz</text>
+
+  <!-- Bottom verify bar -->
+  <rect x="40" y="360" width="720" height="38" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="400" y="384" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="12">Verify: curl -kI https://127.0.0.1:2096/  →  HTTP 200  ·  /scripts/restartapache</text>
+</svg>
