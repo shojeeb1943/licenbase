@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="RAM budget breakdown of an 8 GB VPS showing how many WordPress sites fit">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f172a">8 GB VPS RAM Budget for WordPress Sites</text>
+
+  <rect x="60" y="80" width="680" height="70" rx="10" fill="#e2e8f0"/>
+  <rect x="60" y="80" width="110" height="70" rx="10" fill="#64748b"/>
+  <rect x="170" y="80" width="95" height="70" fill="#94a3b8"/>
+  <rect x="265" y="80" width="140" height="70" fill="#2563eb"/>
+  <rect x="405" y="80" width="120" height="70" fill="#38bdf8"/>
+  <rect x="525" y="80" width="215" height="70" rx="10" fill="#bbf7d0"/>
+  <text x="115" y="112" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">OS + agents</text>
+  <text x="115" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#ffffff">0.5–1 GB</text>
+  <text x="217" y="112" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Panel</text>
+  <text x="217" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#ffffff">0.3–0.7 GB</text>
+  <text x="335" y="112" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">MariaDB buffer</text>
+  <text x="335" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#ffffff">1–2 GB</text>
+  <text x="465" y="112" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Cache</text>
+  <text x="465" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#0f172a">0.5–1 GB</text>
+  <text x="632" y="112" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#14532d">PHP-FPM for your sites</text>
+  <text x="632" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#14532d">~2.5–4 GB left</text>
+
+  <text x="60" y="188" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Site profiles competing for the PHP slice</text>
+
+  <rect x="60" y="206" width="680" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="78" y="230" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#334155">Brochure / small blog</text>
+  <text x="78" y="248" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748b">low concurrency, mostly cached pages</text>
+  <text x="722" y="238" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#16a34a">many fit</text>
+
+  <rect x="60" y="266" width="680" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="78" y="290" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#334155">Busy blog with page builder</text>
+  <text x="78" y="308" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748b">heavier workers, frequent admin sessions</text>
+  <text x="722" y="298" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#d97706">moderate</text>
+
+  <rect x="60" y="326" width="680" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="78" y="350" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#334155">WooCommerce / membership</text>
+  <text x="78" y="368" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748b">uncached cart, sessions, constant queries</text>
+  <text x="722" y="358" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#dc2626">few only</text>
+
+  <text x="400" y="406" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748b">Density is decided by peak-hour measurements — pm.max_children × worker RSS, not a guess.</text>
+</svg>

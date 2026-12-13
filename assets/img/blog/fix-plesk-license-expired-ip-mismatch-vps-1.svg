@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Five step flow to fix Plesk license expired and IP mismatch errors on a VPS">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Fixing Plesk License Errors on a Linux VPS</text>
+
+  <rect x="40" y="80" width="130" height="110" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="105" y="118" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#991b1b">1. READ THE</text>
+  <text x="105" y="140" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#991b1b">EXACT ERROR</text>
+  <text x="105" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#7f1d1d">journalctl -u pleskad</text>
+
+  <rect x="195" y="80" width="130" height="110" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="260" y="118" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">2. CHECK THE</text>
+  <text x="260" y="140" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">PUBLIC IP</text>
+  <text x="260" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#475569">curl -4 ifconfig.me</text>
+
+  <rect x="350" y="80" width="130" height="110" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="415" y="118" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">3. REISSUE</text>
+  <text x="415" y="140" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">THE LICENSE IP</text>
+  <text x="415" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#475569">client portal</text>
+
+  <rect x="505" y="80" width="130" height="110" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="570" y="118" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">4. REPAIR THE</text>
+  <text x="570" y="140" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">PANEL STATE</text>
+  <text x="570" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#475569">plesk repair all</text>
+
+  <rect x="660" y="80" width="110" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="715" y="122" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#14532d">5. PANEL</text>
+  <text x="715" y="144" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#14532d">HEALTHY</text>
+  <text x="715" y="172" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#166534">8443 listening</text>
+
+  <g stroke="#94a3b8" stroke-width="3" fill="none">
+    <path d="M172 135 L193 135"/>
+    <path d="M327 135 L348 135"/>
+    <path d="M482 135 L503 135"/>
+    <path d="M637 135 L658 135"/>
+  </g>
+  <g fill="#94a3b8">
+    <path d="M193 135 l-9 -6 v12 z"/>
+    <path d="M348 135 l-9 -6 v12 z"/>
+    <path d="M503 135 l-9 -6 v12 z"/>
+    <path d="M658 135 l-9 -6 v12 z"/>
+  </g>
+
+  <rect x="40" y="230" width="350" height="150" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+  <text x="60" y="262" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#991b1b">IP mismatch (after migration)</text>
+  <text x="60" y="292" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#7f1d1d">• Server egress IP changed</text>
+  <text x="60" y="318" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#7f1d1d">• NAT / firewall sends traffic out another IP</text>
+  <text x="60" y="344" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#7f1d1d">• Fix: reissue license, restart pleskad</text>
+
+  <rect x="410" y="230" width="350" height="150" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="430" y="262" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1e40af">Expired / failed update</text>
+  <text x="430" y="292" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1e3a8a">• Wrong system clock or lost connectivity</text>
+  <text x="430" y="318" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1e3a8a">• Half-finished autoinstaller transaction</text>
+  <text x="430" y="344" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1e3a8a">• Fix: timedatectl, installer log, plesk repair</text>
+</svg>
