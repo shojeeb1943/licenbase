@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="40" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0f172a">Reseller Margin: One Node, Worked Example</text>
+
+  <text x="60" y="80" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#334155">Monthly cost (fixed)</text>
+  <rect x="60" y="95" width="170" height="46" fill="#ef4444"/>
+  <rect x="230" y="95" width="170" height="46" fill="#f59e0b"/>
+  <rect x="400" y="95" width="92" height="46" fill="#8b5cf6"/>
+  <text x="145" y="124" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">$16.00 hardware</text>
+  <text x="315" y="124" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">$10.75 licenses</text>
+  <text x="446" y="124" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">$4.58</text>
+  <text x="60" y="165" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#64748b">cPanel + CloudLinux + Imunify360 + JetBackup at wholesale · SitePad $55/yr · total $31.33/mo</text>
+
+  <text x="60" y="215" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#334155">Monthly revenue</text>
+  <rect x="60" y="230" width="680" height="56" rx="6" fill="#10b981"/>
+  <text x="400" y="265" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">20 reseller accounts × $6.95 = $139.00</text>
+
+  <rect x="60" y="315" width="320" height="70" rx="10" fill="#0f172a"/>
+  <text x="80" y="345" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#34d399">≈ 77.5% gross margin</text>
+  <text x="80" y="370" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#cbd5e1">(139.00 − 31.33) ÷ 139.00</text>
+
+  <rect x="400" y="315" width="340" height="70" rx="10" fill="#fff1f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="420" y="345" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#b91c1c">Same node at retail stack:</text>
+  <text x="420" y="370" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#9f1239">$72–$100 software → only 15–36% margin</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="40" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0f172a">Fix VPS IP Blacklisting: Detect → Repair → Delist</text>
+
+  <rect x="30" y="70" width="230" height="110" rx="12" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <text x="145" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#b91c1c">1. Spam source</text>
+  <text x="145" y="126" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">Compromised account,</text>
+  <text x="145" y="146" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">contact-form spam,</text>
+  <text x="145" y="166" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">stolen SMTP password</text>
+
+  <line x1="260" y1="125" x2="285" y2="125" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="285,125 275,120 275,130" fill="#94a3b8"/>
+
+  <rect x="285" y="70" width="230" height="110" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="400" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#b45309">2. VPS IP listed on RBLs</text>
+  <text x="400" y="126" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">Spamhaus · SpamCop</text>
+  <text x="400" y="146" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">Barracuda · SORBS</text>
+  <text x="400" y="166" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">dig +short IP.rbl.zone</text>
+
+  <line x1="515" y1="125" x2="540" y2="125" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="540,125 530,120 530,130" fill="#94a3b8"/>
+
+  <rect x="540" y="70" width="230" height="110" rx="12" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <text x="655" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#b91c1c">3. Mail rejected</text>
+  <text x="655" y="126" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">550 blocklist response,</text>
+  <text x="655" y="146" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">all domains on the box</text>
+  <text x="655" y="166" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">bounce before SMTP DATA</text>
+
+  <rect x="30" y="215" width="740" height="150" rx="12" fill="#0f172a"/>
+  <text x="50" y="245" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#93c5fd">REPAIR SEQUENCE — run in this order</text>
+  <text x="50" y="275" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#e2e8f0">a. Find the source: exim log burst → suspend account → malware scan → drain queue</text>
+  <text x="50" y="303" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#e2e8f0">b. Set forward-confirmed rDNS: provider PTR → mail.domain.com → A record → same IP</text>
+  <text x="50" y="331" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#e2e8f0">c. Answer abuse contact within 24h → self-service delist → re-run RBL sweep</text>
+  <text x="750" y="275" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">SPF · DKIM · DMARC</text>
+  <text x="750" y="303" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">weekly RBL check</text>
+  <text x="750" y="331" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">queue depth alarm</text>
+  <text x="400" y="400" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">Delisting takes hours to 3 days · fix the source first or the IP re-lists</text>
+</svg>
