@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="38" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a">Fixing TLS 1.3, SSL Chain &amp; Mixed Content Errors</text>
+  <text x="400" y="60" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Diagnostic order across Nginx, Apache, and reverse-proxied Linux VPS nodes</text>
+
+  <rect x="40" y="86" width="225" height="196" rx="12" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <rect x="40" y="86" width="225" height="36" rx="12" fill="#ef4444"/>
+  <rect x="40" y="110" width="225" height="12" fill="#ef4444"/>
+  <text x="152" y="109" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">1. INCOMPLETE CA CHAIN</text>
+  <text x="56" y="146" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Symptom:</text>
+  <text x="56" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Verify return code: 21</text>
+  <text x="56" y="181" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">unable to verify first cert</text>
+  <text x="56" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Fix:</text>
+  <text x="56" y="228" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Serve fullchain.pem in Nginx</text>
+  <text x="56" y="246" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">and Apache 2.4.8+ vhosts;</text>
+  <text x="56" y="264" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">omit expired root CAs</text>
+
+  <rect x="287" y="86" width="225" height="196" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="287" y="86" width="225" height="36" rx="12" fill="#3b82f6"/>
+  <rect x="287" y="110" width="225" height="12" fill="#3b82f6"/>
+  <text x="399" y="109" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">2. TLS 1.3 HANDSHAKE</text>
+  <text x="303" y="146" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Symptom:</text>
+  <text x="303" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Protocol mismatch or</text>
+  <text x="303" y="181" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">TLS 1.0/1.1 still active</text>
+  <text x="303" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Fix:</text>
+  <text x="303" y="228" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">OpenSSL 1.1.1+ backend;</text>
+  <text x="303" y="246" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">enable TLSv1.2 + TLSv1.3;</text>
+  <text x="303" y="264" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">drop legacy ciphers &amp; SNI gap</text>
+
+  <rect x="535" y="86" width="225" height="196" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="535" y="86" width="225" height="36" rx="12" fill="#10b981"/>
+  <rect x="535" y="110" width="225" height="12" fill="#10b981"/>
+  <text x="647" y="109" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">3. MIXED CONTENT</text>
+  <text x="551" y="146" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Symptom:</text>
+  <text x="551" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Blocked http:// scripts,</text>
+  <text x="551" y="181" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">redirect loops behind proxy</text>
+  <text x="551" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Fix:</text>
+  <text x="551" y="228" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Set X-Forwarded-Proto;</text>
+  <text x="551" y="246" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">update DB http:// URLs;</text>
+  <text x="551" y="264" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">add HSTS &amp; CSP headers</text>
+
+  <rect x="40" y="306" width="720" height="72" rx="12" fill="#0f172a"/>
+  <text x="60" y="334" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">VERIFY EVERY FIX</text>
+  <text x="60" y="358" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">openssl s_client -connect domain:443 -tls1_3 -showcerts  →  Verify return code: 0 (ok)  →  SSL Checker</text>
+  <text x="400" y="404" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Check certificate order, protocol negotiation, and subresource URLs before grading with an SSL test</text>
+</svg>
