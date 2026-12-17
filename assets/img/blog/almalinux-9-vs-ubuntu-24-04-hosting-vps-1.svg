@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="38" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a">AlmaLinux 9 vs Ubuntu 24.04 LTS for Licensed Hosting Nodes</text>
+  <text x="400" y="60" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Panel compatibility, CloudLinux support, security lifecycle, and operations compared</text>
+
+  <rect x="40" y="86" width="345" height="218" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="40" y="86" width="345" height="38" rx="12" fill="#2563eb"/>
+  <rect x="40" y="112" width="345" height="12" fill="#2563eb"/>
+  <text x="212" y="111" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">ALMALINUX 9 (RHEL 9 ABI)</text>
+  <text x="58" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">• Security updates through May 2032 (10 yr)</text>
+  <text x="58" y="174" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">• Package &amp; firewall: dnf + firewalld + SELinux</text>
+  <text x="58" y="198" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#166534" font-weight="bold">• CloudLinux OS supported via cldeploy</text>
+  <text x="58" y="222" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">• Primary target for cPanel &amp; WP Squared</text>
+  <text x="58" y="246" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">• Runs Plesk, LiteSpeed, Imunify360, JetBackup</text>
+  <text x="58" y="280" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e40af">Best for: Shared/reseller cPanel &amp; WP nodes</text>
+
+  <rect x="415" y="86" width="345" height="218" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <rect x="415" y="86" width="345" height="38" rx="12" fill="#ea580c"/>
+  <rect x="415" y="112" width="345" height="12" fill="#ea580c"/>
+  <text x="587" y="111" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">UBUNTU 24.04 LTS (NOBLE)</text>
+  <text x="433" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">• Standard LTS through 2029 (5 yr; ESM opt)</text>
+  <text x="433" y="174" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">• Package &amp; firewall: apt + ufw + AppArmor</text>
+  <text x="433" y="198" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#b91c1c" font-weight="bold">• No CloudLinux OS LVE kernel conversion</text>
+  <text x="433" y="222" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">• Strong fit for Plesk, Webuzo &amp; LiteSpeed</text>
+  <text x="433" y="246" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">• Newer Linux 6.8 kernel &amp; modern runtimes</text>
+  <text x="433" y="280" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9a3412">Best for: Plesk agencies, containers &amp; app VPS</text>
+
+  <rect x="40" y="324" width="720" height="56" rx="10" fill="#0f172a"/>
+  <text x="400" y="348" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#93c5fd">DECISION CHECK: Need CloudLinux OS or WP Squared? → Pick AlmaLinux 9. Running Plesk or Docker apps? → Ubuntu 24.04 LTS works great.</text>
+  <text x="400" y="368" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#e2e8f0">LicenBase provides independent automated IP-based licensing across both OS ecosystems with free IP reissues</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Check exact end-of-life dates before deploying long-lived production nodes</text>
+</svg>
