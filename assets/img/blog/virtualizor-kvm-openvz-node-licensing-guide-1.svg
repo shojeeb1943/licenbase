@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="38" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a">Virtualizor Node Licensing: KVM vs OpenVZ 7 vs Proxmox</text>
+  <text x="400" y="60" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">One $3.50/mo Virtualizor host license orchestrates unlimited virtual machines per physical node</text>
+
+  <rect x="40" y="86" width="225" height="196" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="40" y="86" width="225" height="36" rx="12" fill="#2563eb"/>
+  <rect x="40" y="110" width="225" height="12" fill="#2563eb"/>
+  <text x="152" y="109" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">KVM HYPERVISOR</text>
+  <text x="56" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Hardware Virtualization</text>
+  <text x="56" y="168" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Dedicated kernel per VM</text>
+  <text x="56" y="186" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Linux, Windows &amp; custom ISO</text>
+  <text x="56" y="204" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Full Docker &amp; WireGuard</text>
+  <text x="56" y="222" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Strong memory/CPU isolation</text>
+  <text x="56" y="258" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e40af">Best for: Retail public VPS</text>
+
+  <rect x="287" y="86" width="225" height="196" rx="12" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+  <rect x="287" y="86" width="225" height="36" rx="12" fill="#6366f1"/>
+  <rect x="287" y="110" width="225" height="12" fill="#6366f1"/>
+  <text x="399" y="109" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">OPENVZ 7 / LXC</text>
+  <text x="303" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">OS Container Virtualization</text>
+  <text x="303" y="168" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Shared host Linux kernel</text>
+  <text x="303" y="186" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Lower RAM overhead per CT</text>
+  <text x="303" y="204" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Instant container boot speed</text>
+  <text x="303" y="222" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Linux-only guest templates</text>
+  <text x="303" y="258" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#4338ca">Best for: High-density Linux</text>
+
+  <rect x="535" y="86" width="225" height="196" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="535" y="86" width="225" height="36" rx="12" fill="#10b981"/>
+  <rect x="535" y="110" width="225" height="12" fill="#10b981"/>
+  <text x="647" y="109" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">PROXMOX BRIDGE</text>
+  <text x="551" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Proxmox VE + Virtualizor</text>
+  <text x="551" y="168" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Proxmox handles KVM/LXC</text>
+  <text x="551" y="186" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Virtualizor adds client panel</text>
+  <text x="551" y="204" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Automated WHMCS billing</text>
+  <text x="551" y="222" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• IP pool &amp; OS template sync</text>
+  <text x="551" y="258" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#065f46">Best for: Existing PVE fleets</text>
+
+  <rect x="40" y="306" width="720" height="72" rx="12" fill="#0f172a"/>
+  <text x="400" y="334" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">BILLING &amp; LICENSING FLOW: WHMCS Order → Virtualizor Host ($3.50/mo) → Unlimited Guest VMs</text>
+  <text x="400" y="358" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">LicenBase provides independent automated IP-based licensing — no per-VM fee surcharges</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Verify CPU virtualization flags (vmx/svm) and bridge networking before installing Virtualizor</text>
+</svg>
