@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="36" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="bold" fill="#0f172a">cPanel + CloudLinux + LiteSpeed: Monthly TCO Breakdown</text>
+  <text x="400" y="58" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Standalone LicenBase wholesale pricing vs synchronized Combo Deals per server IP</text>
+
+  <rect x="40" y="82" width="228" height="202" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="40" y="82" width="228" height="36" rx="12" fill="#334155"/>
+  <rect x="40" y="106" width="228" height="12" fill="#334155"/>
+  <text x="154" y="105" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">3-CORE STANDALONE (VPS)</text>
+  <text x="56" y="142" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">cPanel &amp; WHM VPS: $4.00/mo</text>
+  <text x="56" y="162" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">CloudLinux OS: $4.00/mo</text>
+  <text x="56" y="182" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">LiteSpeed 2-Core: $4.00/mo</text>
+  <text x="56" y="206" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">No WAF, backup, or installer</text>
+  <text x="56" y="226" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Full 8-tool standalone: $19.00</text>
+  <text x="56" y="264" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">Total: $12.00 – $19.00/mo</text>
+
+  <rect x="286" y="82" width="228" height="202" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="286" y="82" width="228" height="36" rx="12" fill="#2563eb"/>
+  <rect x="286" y="106" width="228" height="12" fill="#2563eb"/>
+  <text x="400" y="105" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">ULTIMATE COMBO (VPS)</text>
+  <text x="302" y="142" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">cPanel VPS + CloudLinux OS</text>
+  <text x="302" y="162" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">LiteSpeed 2-Core + Imunify360</text>
+  <text x="302" y="182" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">JetBackup 5 + WHMReseller</text>
+  <text x="302" y="202" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Softaculous + SitePad (8 tools)</text>
+  <text x="302" y="226" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#15803d">Saves $4.50/mo vs standalone</text>
+  <text x="302" y="264" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1d4ed8">Bundle: $14.50/mo</text>
+
+  <rect x="532" y="82" width="228" height="202" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="532" y="82" width="228" height="36" rx="12" fill="#10b981"/>
+  <rect x="532" y="106" width="228" height="12" fill="#10b981"/>
+  <text x="646" y="105" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">ULTIMATE DEDICATED</text>
+  <text x="548" y="142" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">cPanel Dedicated ($8/mo val.)</text>
+  <text x="548" y="162" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">CloudLinux + LiteSpeed 2-Core</text>
+  <text x="548" y="182" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Imunify360 + JetBackup 5</text>
+  <text x="548" y="202" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">WHMReseller + Softaculous + SitePad</text>
+  <text x="548" y="226" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#065f46">3-core standalone alone: $16/mo</text>
+  <text x="548" y="264" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#047857">Bundle: $18.50/mo</text>
+
+  <rect x="40" y="308" width="720" height="72" rx="12" fill="#0f172a"/>
+  <text x="400" y="336" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">SINGLE IP BINDING: One Click Reissues All 8 Licenses Together During Server Migration</text>
+  <text x="400" y="360" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">Independent automated IP-based licensing via LicenBase — 100 accounts = $0.145/account/mo</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Skip CloudLinux &amp; JetBackup? Special Basic 6-license bundle starts at $12.00/mo (VPS) or $15.50/mo (Dedicated)</text>
+</svg>

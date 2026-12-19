@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="36" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="bold" fill="#0f172a">JetBackup 5 S3 Backup Failed &amp; Quota Error Triage</text>
+  <text x="400" y="58" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Isolate local staging disk exhaustion vs S3 bucket quotas, IAM delete rights, and clock skew</text>
+
+  <rect x="36" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <rect x="36" y="84" width="166" height="34" rx="10" fill="#ef4444"/>
+  <rect x="36" y="106" width="166" height="12" fill="#ef4444"/>
+  <text x="119" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. LOCAL STAGING</text>
+  <text x="48" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Workspace Full</text>
+  <text x="48" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check df -h &amp; df -i</text>
+  <text x="48" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• /usr/local/jetapps/</text>
+  <text x="48" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Stuck temp tarballs</text>
+  <text x="48" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Account quota cap</text>
+  <text x="48" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">Fix: Move workspace</text>
+
+  <rect x="223" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="223" y="84" width="166" height="34" rx="10" fill="#f59e0b"/>
+  <rect x="223" y="106" width="166" height="12" fill="#f59e0b"/>
+  <text x="306" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. S3 BUCKET QUOTA</text>
+  <text x="235" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Hidden Usage Bloat</text>
+  <text x="235" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Orphan multipart parts</text>
+  <text x="235" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Destination Free % cap</text>
+  <text x="235" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Object versioning bloat</text>
+  <text x="235" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Provider TB hard limit</text>
+  <text x="235" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Fix: Abort + lifecycle</text>
+
+  <rect x="410" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="410" y="84" width="166" height="34" rx="10" fill="#2563eb"/>
+  <rect x="410" y="106" width="166" height="12" fill="#2563eb"/>
+  <text x="493" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. IAM &amp; RETENTION</text>
+  <text x="422" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Prune Denied = Full</text>
+  <text x="422" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Missing DeleteObject</text>
+  <text x="422" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Object Lock / WORM</text>
+  <text x="422" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• RequestTimeTooSkewed</text>
+  <text x="422" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• SSL / endpoint mismatch</text>
+  <text x="422" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Fix: Grant IAM + NTP</text>
+
+  <rect x="597" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="597" y="84" width="166" height="34" rx="10" fill="#10b981"/>
+  <rect x="597" y="106" width="166" height="12" fill="#10b981"/>
+  <text x="680" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. VERIFY &amp; TUNE</text>
+  <text x="609" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Clean Job Completion</text>
+  <text x="609" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Exclude cache &amp; logs</text>
+  <text x="609" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Reindex destination</text>
+  <text x="609" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Run Retention Cleanup</text>
+  <text x="609" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Test single-acct job</text>
+  <text x="609" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Result: Green queue</text>
+
+  <rect x="36" y="304" width="727" height="74" rx="12" fill="#0f172a"/>
+  <text x="400" y="332" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">INSPECT LOGS FIRST: /usr/local/jetapps/var/log/jetbackup5/ &amp; systemctl status jetbackup5d</text>
+  <text x="400" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">JetBackup 5 IP license is $1.50/mo via LicenBase — independent automated IP-based licensing</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Ensure S3 IAM policies include PutObject, GetObject, ListBucket, DeleteObject, and AbortMultipartUpload</text>
+</svg>
