@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="36" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="bold" fill="#0f172a">IP-Based Licensing vs Official Retail Billing: Portability</text>
+  <text x="400" y="58" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">How IP-bound activation, server migrations, and per-node billing compare</text>
+
+  <rect x="44" y="84" width="340" height="202" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="44" y="84" width="340" height="36" rx="12" fill="#2563eb"/>
+  <rect x="44" y="108" width="340" height="12" fill="#2563eb"/>
+  <text x="214" y="107" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">INDEPENDENT IP-BASED LICENSING</text>
+  <text x="64" y="144" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Bound to server primary public IPv4</text>
+  <text x="64" y="166" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Reissue IP in client portal on migration</text>
+  <text x="64" y="188" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Flat wholesale node rate (cPanel $4/mo VPS)</text>
+  <text x="64" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Bundle stack updates all IPs together (/deals)</text>
+  <text x="64" y="232" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Independent service (non-vendor-affiliated)</text>
+  <text x="64" y="266" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">Best for: Multi-provider VPS &amp; cost control</text>
+
+  <rect x="416" y="84" width="340" height="202" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="416" y="84" width="340" height="36" rx="12" fill="#475569"/>
+  <rect x="416" y="108" width="340" height="12" fill="#475569"/>
+  <text x="586" y="107" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">OFFICIAL RETAIL / DC PARTNER BILLING</text>
+  <text x="436" y="144" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Direct vendor account or host-locked token</text>
+  <text x="436" y="166" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• DC-bundled licenses cannot leave that host</text>
+  <text x="436" y="188" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Account-tier pricing scales per cPanel user</text>
+  <text x="436" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Separate invoices across each software vendor</text>
+  <text x="436" y="232" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">• Includes direct vendor ticket escalation</text>
+  <text x="436" y="266" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Best for: Vendor-SLA compliance requirements</text>
+
+  <rect x="44" y="306" width="712" height="72" rx="12" fill="#0f172a"/>
+  <text x="400" y="334" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">MIGRATION WORKFLOW: Provision New IP → Sync Data → Reissue IP in Portal → Verify Activation</text>
+  <text x="400" y="358" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">Switch VPS hosts across providers without losing your license billing cycle</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">LicenBase provides independent automated IP-based licensing — review /license-policy before migrating</text>
+</svg>
