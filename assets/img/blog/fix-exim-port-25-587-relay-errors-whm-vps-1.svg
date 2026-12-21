@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="36" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="bold" fill="#0f172a">Fix Exim Port 25/587 Connection Refused &amp; Relay Errors</text>
+  <text x="400" y="58" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Trace WHM Exim listeners, CSF SMTP_BLOCK, /etc/localdomains, and hypervisor port 25 filters</text>
+
+  <rect x="36" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="36" y="84" width="166" height="34" rx="10" fill="#2563eb"/>
+  <rect x="36" y="106" width="166" height="12" fill="#2563eb"/>
+  <text x="119" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. CHECK LISTENER</text>
+  <text x="48" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Port 25, 465 &amp; 587</text>
+  <text x="48" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• ss -tulpn | grep exim</text>
+  <text x="48" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• systemctl status exim</text>
+  <text x="48" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• WHM Service Manager</text>
+  <text x="48" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Enable daemon_smtp</text>
+  <text x="48" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Fix local refusal first</text>
+
+  <rect x="223" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <rect x="223" y="84" width="166" height="34" rx="10" fill="#ef4444"/>
+  <rect x="223" y="106" width="166" height="12" fill="#ef4444"/>
+  <text x="306" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. FIREWALL &amp; ISP</text>
+  <text x="235" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">CSF vs Upstream Block</text>
+  <text x="235" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check CSF TCP_IN/OUT</text>
+  <text x="235" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• SMTP_BLOCK in csf.conf</text>
+  <text x="235" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Test nc -zv mx 25</text>
+  <text x="235" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Cloud hypervisor drop</text>
+  <text x="235" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">Use Open-25 or Relay</text>
+
+  <rect x="410" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="410" y="84" width="166" height="34" rx="10" fill="#f59e0b"/>
+  <rect x="410" y="106" width="166" height="12" fill="#f59e0b"/>
+  <text x="493" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. RELAY &amp; AUTH</text>
+  <text x="422" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">550 Relay Not Permitted</text>
+  <text x="422" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check /etc/localdomains</text>
+  <text x="422" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check /etc/remotedomains</text>
+  <text x="422" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Require AUTH on 587</text>
+  <text x="422" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Fix TLS cert / SNI</text>
+  <text x="422" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Verify MX routing mode</text>
+
+  <rect x="597" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="597" y="84" width="166" height="34" rx="10" fill="#10b981"/>
+  <rect x="597" y="106" width="166" height="12" fill="#10b981"/>
+  <text x="680" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. VERIFY DELIVERY</text>
+  <text x="609" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Test Queue &amp; Logs</text>
+  <text x="609" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• exim -bt user@dom</text>
+  <text x="609" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• openssl s_client 587</text>
+  <text x="609" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Flush queue (exim -qf)</text>
+  <text x="609" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check PTR / SPF / DKIM</text>
+  <text x="609" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Confirm 250 OK logs</text>
+
+  <rect x="36" y="304" width="727" height="74" rx="12" fill="#0f172a"/>
+  <text x="400" y="332" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">DIAGNOSE FAST: tail -n 50 /var/log/exim_mainlog &amp; ss -tulpn | grep -E ':25|:465|:587'</text>
+  <text x="400" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">Need unrestricted outbound SMTP? LicenBase offers Port 25 Open VPS with clean PTR/rDNS</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Keep SMTP Restrictions enabled in WHM and authenticate apps over port 587 or 465 with valid TLS</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="36" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="bold" fill="#0f172a">License IP Changes &amp; Reissues When Scaling a VPS</text>
+  <text x="400" y="58" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Vertical upgrades vs cross-node migrations without breaking cPanel, CloudLinux, or LiteSpeed</text>
+
+  <rect x="36" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="36" y="84" width="166" height="34" rx="10" fill="#2563eb"/>
+  <rect x="36" y="106" width="166" height="12" fill="#2563eb"/>
+  <text x="119" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. CHECK NEW IP</text>
+  <text x="48" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Verify Outbound IPv4</text>
+  <text x="48" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• curl -4 ifconfig.me</text>
+  <text x="48" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check default route</text>
+  <text x="48" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Confirm static IPv4</text>
+  <text x="48" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Match VPS vs Dedi</text>
+  <text x="48" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Avoid NAT/failover IP</text>
+
+  <rect x="223" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+  <rect x="223" y="84" width="166" height="34" rx="10" fill="#6366f1"/>
+  <rect x="223" y="106" width="166" height="12" fill="#6366f1"/>
+  <text x="306" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. SYNC DATA FIRST</text>
+  <text x="235" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Respect 24h Cooldown</text>
+  <text x="235" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Rsync / WHM Transfer</text>
+  <text x="235" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Keep old node live</text>
+  <text x="235" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Prep DNS TTL early</text>
+  <text x="235" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check CPU core tier</text>
+  <text x="235" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#4338ca">Reissue once ready</text>
+
+  <rect x="410" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="410" y="84" width="166" height="34" rx="10" fill="#f59e0b"/>
+  <rect x="410" y="106" width="166" height="12" fill="#f59e0b"/>
+  <text x="493" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. REISSUE IN PORTAL</text>
+  <text x="422" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Update IPv4 Binding</text>
+  <text x="422" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• LicenBase Dashboard</text>
+  <text x="422" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Combo syncs all tools</text>
+  <text x="422" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• WHMCS: Reissue Key</text>
+  <text x="422" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• 24h IP change cooldown</text>
+  <text x="422" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Single-click for bundles</text>
+
+  <rect x="597" y="84" width="166" height="196" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="597" y="84" width="166" height="34" rx="10" fill="#10b981"/>
+  <rect x="597" y="106" width="166" height="12" fill="#10b981"/>
+  <text x="680" y="106" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. VERIFY ON NODE</text>
+  <text x="609" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Refresh Local Daemons</text>
+  <text x="609" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• cpkeyclt (cPanel)</text>
+  <text x="609" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• cldetect --update</text>
+  <text x="609" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• lswsctrl restart</text>
+  <text x="609" y="212" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Confirm WHM active</text>
+  <text x="609" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Cut over DNS safely</text>
+
+  <rect x="36" y="304" width="727" height="74" rx="12" fill="#0f172a"/>
+  <text x="400" y="332" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">IN-PLACE RESIZE vs NEW NODE: Keep Same IP = No Reissue | New IP = Portal Reissue</text>
+  <text x="400" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">Independent automated IP-based licensing via LicenBase — cPanel VPS $4/mo, Dedicated $8/mo</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Review /license-policy for 24-hour IP change cooldowns and VPS vs Dedicated hardware alignment</text>
+</svg>
