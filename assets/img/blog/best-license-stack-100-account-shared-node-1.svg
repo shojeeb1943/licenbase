@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Best License Stack for a 100-Account Shared Hosting Node</text>
+  <text x="400" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Four architectural layers that isolate tenants, speed up PHP, block exploits, and protect off-server backups</text>
+
+  <rect x="36" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="36" y="82" width="166" height="34" rx="10" fill="#2563eb"/>
+  <rect x="36" y="104" width="166" height="12" fill="#2563eb"/>
+  <text x="119" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. CONTROL &amp; BILLING</text>
+  <text x="48" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Panel &amp; Client Tools</text>
+  <text x="48" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• cPanel &amp; WHM ($4/mo)</text>
+  <text x="48" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Softaculous ($1/mo)</text>
+  <text x="48" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• SitePad ($1/mo)</text>
+  <text x="48" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• WHMReseller ($1/mo)</text>
+  <text x="48" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Provisioning &amp; DNS</text>
+
+  <rect x="223" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+  <rect x="223" y="82" width="166" height="34" rx="10" fill="#6366f1"/>
+  <rect x="223" y="104" width="166" height="12" fill="#6366f1"/>
+  <text x="306" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. LVE ISOLATION</text>
+  <text x="235" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">CloudLinux OS ($4/mo)</text>
+  <text x="235" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Per-tenant CPU/RAM</text>
+  <text x="235" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• CageFS filesystem lock</text>
+  <text x="235" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• MySQL Governor caps</text>
+  <text x="235" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Hardened PHP Selector</text>
+  <text x="235" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#4338ca">Stops noisy neighbors</text>
+
+  <rect x="410" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="410" y="82" width="166" height="34" rx="10" fill="#f59e0b"/>
+  <rect x="410" y="104" width="166" height="12" fill="#f59e0b"/>
+  <text x="493" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. WEB &amp; SECURITY</text>
+  <text x="422" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Speed + WAF Defense</text>
+  <text x="422" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• LiteSpeed 2-4 Core</text>
+  <text x="422" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• LSCache &amp; HTTP/3</text>
+  <text x="422" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Imunify360 ($1.50/mo)</text>
+  <text x="422" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• ModSecurity + Malware</text>
+  <text x="422" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309">High density + safety</text>
+
+  <rect x="597" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="597" y="82" width="166" height="34" rx="10" fill="#10b981"/>
+  <rect x="597" y="104" width="166" height="12" fill="#10b981"/>
+  <text x="680" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. BACKUPS &amp; DR</text>
+  <text x="609" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">JetBackup 5 ($1.50/mo)</text>
+  <text x="609" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Incremental S3 sync</text>
+  <text x="609" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Self-service restores</text>
+  <text x="609" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Off-node retention</text>
+  <text x="609" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Low disk I/O window</text>
+  <text x="609" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Zero-drama recovery</text>
+
+  <rect x="36" y="302" width="727" height="76" rx="12" fill="#0f172a"/>
+  <text x="400" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">PER-ACCOUNT LICENSE COST ON A 100-ACCOUNT SHARED HOSTING NODE</text>
+  <text x="400" y="354" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">Ultimate Combo VPS ($14.50/mo) = $0.145/account | Ultimate Dedicated ($18.50/mo) = $0.185/account</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Independent automated IP-based licensing via LicenBase — model your stack with /tools/server-license-stack-calculator/</text>
+</svg>

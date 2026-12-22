@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/assets/js/consent.js"></script>
+    <!-- Google Tag Manager (Non-blocking) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function loadGTM() {
+      if (window.gtmLoaded) return;
+      window.gtmLoaded = true;
+      window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      var f = document.getElementsByTagName('script')[0],
+          j = document.createElement('script');
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MWQQGP5R';
+      f.parentNode.insertBefore(j, f);
+    }
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(function() { setTimeout(loadGTM, 1500); });
+    } else {
+      setTimeout(loadGTM, 2000);
+    }
+    ['scroll', 'keydown', 'touchstart', 'mousemove', 'click'].forEach(function(e) {
+      window.addEventListener(e, loadGTM, { once: true, passive: true });
+    });
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fix CSF/LFD Blocking Admin & API IPs | LicenBase</title>
+  <meta name="description" content="Fix CSF and LFD blocking legitimate admin, WHMCS API, and webhook IPs on a Linux VPS: inspect lfd.log, whitelist via csf.allow, and tune LF_MODSEC triggers." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://licenbase.com/blog/fix-csf-lfd-blocking-admin-api-ips-vps" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LicenBase" />
+  <meta property="og:title" content="Fix CSF/LFD Blocking Admin & API IPs" />
+  <meta property="og:description" content="Fix CSF and LFD blocking legitimate admin, WHMCS API, and webhook IPs on a Linux VPS: inspect lfd.log, whitelist via csf.allow, and tune LF_MODSEC triggers." />
+  <meta property="og:url" content="https://licenbase.com/blog/fix-csf-lfd-blocking-admin-api-ips-vps" />
+  <meta property="og:image" content="https://licenbase.com/assets/img/og/blog-fix-csf-lfd-blocking-admin-api-ips-vps.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Diagnostic workflow to fix CSF and LFD blocking legitimate admin, WHMCS API, and webhook IPs on a Linux VPS." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:section" content="How-to" />
+  <meta property="article:author" content="LicenBase" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://licenbase.com/assets/img/og/blog-fix-csf-lfd-blocking-admin-api-ips-vps.png" />
+  <meta name="twitter:image:alt" content="Diagnostic workflow to fix CSF and LFD blocking legitimate admin, WHMCS API, and webhook IPs on a Linux VPS." />
+  <meta name="twitter:title" content="Fix CSF/LFD Blocking Admin & API IPs" />
+  <meta name="twitter:description" content="Fix CSF and LFD blocking legitimate admin, WHMCS API, and webhook IPs on a Linux VPS: inspect lfd.log, whitelist via csf.allow, and tune LF_MODSEC triggers." />
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://licenbase.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://licenbase.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Fix CSF/LFD Blocking Legitimate Admin & API IPs on VPS", "item": "https://licenbase.com/blog/fix-csf-lfd-blocking-admin-api-ips-vps"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fix CSF/LFD Blocking Legitimate Admin & API IPs on VPS", "description": "Fix CSF and LFD blocking legitimate admin, WHMCS API, and webhook IPs on a Linux VPS: inspect lfd.log, whitelist via csf.allow, and tune LF_MODSEC triggers.", "image": ["https://licenbase.com/assets/img/og/blog-fix-csf-lfd-blocking-admin-api-ips-vps.png"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "LicenBase", "url": "https://licenbase.com/"}, "publisher": {"@type": "Organization", "name": "LicenBase", "logo": {"@type": "ImageObject", "url": "https://licenbase.com/assets/img/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://licenbase.com/blog/fix-csf-lfd-blocking-admin-api-ips-vps"}, "articleSection": "How-to", "inLanguage": "en", "wordCount": 1069}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check why CSF/LFD blocked an IP address on my VPS?", "acceptedAnswer": {"@type": "Answer", "text": "Run csf -g <IP> over SSH to see which blocklist (csf.deny or csf.tempban) holds the address and why, then inspect /var/log/lfd.log with grep <IP> /var/log/lfd.log to view the exact trigger rule such as LF_SSHD, LF_CPANEL, LF_MODSEC, or CT_LIMIT."}}, {"@type": "Question", "name": "What is the difference between csf.allow and csf.ignore?", "acceptedAnswer": {"@type": "Answer", "text": "Adding an IP to csf.allow (csf -a) bypasses firewall port filtering completely for that IP, whereas csf.ignore only instructs the Login Failure Daemon (LFD) not to auto-ban that IP while still enforcing normal TCP/UDP port rules."}}, {"@type": "Question", "name": "Why does CSF/LFD block WHMCS API calls or payment webhooks?", "acceptedAnswer": {"@type": "Answer", "text": "WHMCS billing servers and payment gateways often send bursts of parallel HTTPS requests or trigger ModSecurity rules on JSON payloads. That trips CT_LIMIT (connection tracking) or LF_MODSEC unless the billing IP is added to csf.allow or csf.ignore."}}, {"@type": "Question", "name": "Why did CSF block Cloudflare instead of my visitor's real IP?", "acceptedAnswer": {"@type": "Answer", "text": "If Apache or LiteSpeed logs the reverse-proxy IP instead of the client's X-Forwarded-For or CF-Connecting-IP header, LFD counts every visitor's failed login against Cloudflare's edge IP. Restore real visitor IPs in the web server and add trusted proxy ranges carefully."}}, {"@type": "Question", "name": "Should I run CSF alongside Imunify360 on a cPanel VPS?", "acceptedAnswer": {"@type": "Answer", "text": "Imunify360 includes its own firewall and integrates with CSF when configured properly, or runs standalone if you prefer one manager. With LicenBase, Imunify360 Unlimited costs $1.50/mo and cPanel VPS costs $4.00/mo via independent automated IP-based licensing (not an official vendor partnership)."}}]}</script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192x192.png?v=2" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/favicon-512x512.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0a0f1d" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+
+    <!-- Fonts (Optimized Non-Blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggexSg.woff2" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" /></noscript>
+
+  <!-- Swiper (Non-Blocking) -->
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" /></noscript>
+
+  <!-- Precompiled Production CSS -->
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=1" />
+  <link rel="stylesheet" href="/assets/css/styles.min.css?v=2" />
+</head>
+
+<body class="bg-white font-sans text-navy antialiased">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MWQQGP5R" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ============ 01 · TOP BAR ============ -->
+  <div class="lb-topbar">
+    <div class="lb-shell">
+
+
+      <header id="site-header" class="lb-header">
+        <div class="lb-header-inner">
+          <!-- Logo -->
+          <a href="/" class="lb-logo" aria-label="LicenBase home">
+            <img src="/assets/img/logo.png" alt="LicenBase" class="lb-logo-img" width="250" height="100" fetchpriority="high" decoding="async" />
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="lb-nav" aria-label="Main navigation">
+            <!-- Hosting -->
+            <div class="lb-drop lb-drop--mega">
+              <button type="button" class="lb-nav-link" data-drop aria-haspopup="true" aria-expanded="false">
+                Licenses <i data-lucide="chevron-down" class="h-3.5 w-3.5" aria-hidden="true"></i>
+              </button>
+              <div class="lb-drop-panel">
+                                <div class="lb-mega-tiles">
+                  <a href="/cpanel-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/cpanel.svg" alt="cPanel License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>cPanel License</span>
+                  </a>
+                  <a href="/litespeed-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/litespeed.svg" alt="LiteSpeed License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>LiteSpeed License</span>
+                  </a>
+                  <a href="/plesk-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/plesk.svg" alt="Plesk License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Plesk License</span>
+                  </a>
+                  <a href="/whmcs-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/whmcs.png" alt="WHMCS License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>WHMCS License</span>
+                  </a>
+                  <a href="/cloudlinux-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/cloudlinux.png" alt="CloudLinux License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>CloudLinux License</span>
+                  </a>
+                  <a href="/virtualizor-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/virtualizor.png" alt="Virtualizor License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Virtualizor License</span>
+                  </a>
+                  <a href="/sitepad-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/sitepad.png" alt="SitePad License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>SitePad License</span>
+                  </a>
+                  <a href="/whmreseller-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/whmreseller.png" alt="WHMReseller License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>WHMReseller License</span>
+                  </a>
+                  <a href="/softaculous-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/softaculous.png" alt="Softaculous License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Softaculous License</span>
+                  </a>
+                  <a href="/jetbackup-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/jetbackup.png" alt="JetBackup License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>JetBackup License</span>
+                  </a>
+                  <a href="/imunify360-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/imunify360.png" alt="Imunify360 License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Imunify360 License</span>
+                  </a>
+                  <a href="/webuzo-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/webuzo.png" alt="Webuzo Control Panel" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Webuzo Control Panel</span>
+                  </a>
+                  <a href="/wp-squared-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/wp-squared.svg" alt="WP Squared" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>WP Squared</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hosting mega menu -->
+            <div class="lb-drop lb-drop--mega">
+              <button type="button" class="lb-nav-link" data-drop aria-haspopup="true" aria-expanded="false">
+                Hosting <i data-lucide="chevron-down" class="h-3.5 w-3.5" aria-hidden="true"></i>
+              </button>
+              <div class="lb-drop-panel">
+                <div class="lb-mega-tiles">
+                  <a href="/shared-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="globe" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Shared Hosting<small class="block text-xs font-normal text-gray-500">Monthly, yearly &amp; lifetime</small></span>
+                  </a>
+                  <a href="/reseller-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="users" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Reseller Hosting<small class="block text-xs font-normal text-gray-500">Monthly, yearly &amp; lifetime</small></span>
+                  </a>
+                  <a href="/business-email" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="mail" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Business Email<small class="block text-xs font-normal text-gray-500">Email on your own domain</small></span>
+                  </a>
+                  <a href="/n8n-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="workflow" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>n8n Hosting<small class="block text-xs font-normal text-gray-500">Host your own n8n</small></span>
+                  </a>
+                  <a href="/openclaw-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="bot" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>OpenClaw Hosting<small class="block text-xs font-normal text-gray-500">Host your own OpenClaw</small></span>
+                  </a>
+                  <a href="/hermes-agent-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="bot" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Hermes Agent Hosting<small class="block text-xs font-normal text-gray-500">Host your own Hermes Agent</small></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- VPS mega menu -->
+            <div class="lb-drop lb-drop--mega">
+              <button type="button" class="lb-nav-link" data-drop aria-haspopup="true" aria-expanded="false">
+                VPS <i data-lucide="chevron-down" class="h-3.5 w-3.5" aria-hidden="true"></i>
+              </button>
+              <div class="lb-drop-panel">
+                <div class="lb-mega-tiles">
+                  <a href="/managed-vps" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="server" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Managed VPS<small class="block text-xs font-normal text-gray-500">cPanel &amp; license included</small></span>
+                  </a>
+                  <a href="/unmanaged-vps" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="terminal" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Unmanaged VPS<small class="block text-xs font-normal text-gray-500">Root access, no license</small></span>
+                  </a>
+                  <a href="/port-25-open-vps" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="mail" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Port 25 Open VPS<small class="block text-xs font-normal text-gray-500">Outbound port 25 open</small></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <a href="/deals" class="lb-nav-link lb-nav-link--plain">Deals</a>
+            <a href="/blog/" class="lb-nav-link lb-nav-link--plain text-brand font-bold" aria-current="page">Blog</a>
+            <a href="/tools/" class="lb-nav-link lb-nav-link--plain">Tools</a>
+            <a href="/contact" class="lb-nav-link lb-nav-link--plain">Contact</a>
+          </nav>
+
+          <!-- Right actions -->
+          <div class="lb-header-actions">
+            <a href="/products" class="lb-header-signin">All Products</a>
+            <a href="https://dashboard.licenbase.com/clientarea.php" class="lb-btn lb-btn--primary lb-header-cta">Dashboard</a>
+            <button id="menu-open" type="button" class="lb-icon-btn lb-menu-toggle" aria-label="Open menu">
+              <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <main id="main">
+
+  <section class="border-b border-gray-200 bg-mist py-12 lg:py-16">
+    <div class="lb-shell">
+      <div class="max-w-3xl">
+        <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500">
+          <a href="/" class="transition hover:text-brand">Home</a>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-gray-400"></i>
+          <a href="/blog/" class="transition hover:text-brand">Blog</a>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-gray-400"></i>
+          <span class="text-brand">How-to</span>
+        </nav>
+        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand">How-to</span>
+        <h1 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl lg:text-5xl">Fix CSF/LFD Blocking Legitimate Admin &amp; API IPs on VPS</h1>
+        <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
+          <span>By <span class="font-semibold text-navy">LicenBase Team</span></span>
+          <span>Published <time datetime="2026-12-22">December 22, 2026</time></span>
+          
+          <span>6 min read</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 lg:py-16">
+    <div class="lb-shell">
+      <div class="grid gap-12 lg:grid-cols-[1fr_300px]">
+        <div class="min-w-0 max-w-3xl">
+          <figure>
+            <img src="/assets/img/blog/fix-csf-lfd-blocking-admin-api-ips-vps-feature.webp" alt="Diagnostic workflow to fix CSF and LFD blocking legitimate admin, WHMCS API, and webhook IPs on a Linux VPS." width="1200" height="630" class="w-full rounded-2xl border border-gray-200" fetchpriority="high" decoding="async" />
+          </figure>
+          <article class="mt-10 space-y-10 leading-relaxed text-gray-700">
+<p class="text-lg text-gray-600">When <strong>CSF/LFD blocks legitimate admin and API IPs on a VPS</strong>, SSH sessions drop, WHM refuses connections, and <a href="/whmcs-license" class="text-blue-600 font-semibold hover:underline">WHMCS</a> provisioning calls time out unexpectedly. Disabling ConfigServer Security &amp; Firewall exposes your server to brute-force floods—instead, trace the exact LFD rule in seconds and whitelist cleanly.</p>
+
+<figure class="my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2"><img src="/assets/img/blog/fix-csf-lfd-blocking-admin-api-ips-vps-1.svg" alt="Diagnostic workflow to fix CSF and LFD blocking legitimate admin, WHMCS API, and webhook IPs on a Linux VPS." width="800" height="420" class="w-full h-auto rounded-lg shadow-sm" loading="lazy"><figcaption class="text-xs text-gray-500 text-center mt-2 px-2">Always check csf -g and /var/log/lfd.log before unblocking so you fix the root trigger (ModSecurity, CT_LIMIT, or proxy Real-IP) instead of disabling CSF.</figcaption></figure>
+
+<section class="space-y-4">
+<h2 id="1-confirm-the-block-read-the-exact-lfd-trigger" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">1. Confirm the Block &amp; Read the Exact LFD Trigger</h2>
+<p>Before editing any firewall file, connect from a fallback console (such as your VPS provider's VNC/serial console or a separate IP—check your current public IPv4 first with our <a href="/tools/my-ip-address/" class="text-blue-600 font-semibold hover:underline">my IP address tool</a>) and ask CSF directly why that IP is blocked:</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code># 1. Search all active CSF tables, csf.deny, and csf.tempban for the blocked IP
+csf -g 203.0.113.45
+
+# 2. Check the exact Login Failure Daemon trigger in lfd.log
+grep "203.0.113.45" /var/log/lfd.log | tail -n 20
+
+# 3. Remove a temporary ban or permanent deny entry immediately
+csf -tr 203.0.113.45
+csf -dr 203.0.113.45</code></pre>
+<p>Reading <code>/var/log/lfd.log</code> is essential: it tells you whether the ban came from failed SSH/WHM logins, ModSecurity hits, connection tracking limits, or IMAP/SMTP polling from an office network.</p>
+</section>
+
+<section class="space-y-4">
+<h2 id="2-common-csf-lfd-triggers-that-lock-out-admins-apis" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">2. Common CSF/LFD Triggers That Lock Out Admins &amp; APIs</h2>
+<p>Different triggers require different fixes. Match the log label from <code>lfd.log</code> against the table below before changing <code>/etc/csf/csf.conf</code>:</p>
+<div class="overflow-x-auto">
+<table class="min-w-full border border-gray-200 text-sm text-left">
+  <thead class="bg-gray-100 text-gray-900">
+    <tr>
+      <th class="px-4 py-2 border-b">LFD Log Trigger</th>
+      <th class="px-4 py-2 border-b">Typical Legitimate Cause</th>
+      <th class="px-4 py-2 border-b">Correct Fix</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-gray-200 text-gray-700">
+    <tr>
+      <td class="px-4 py-2 font-medium"><code>LF_SSHD</code> / <code>LF_CPANEL</code></td>
+      <td class="px-4 py-2">Cached wrong password in SFTP client, SSH agent trying 6+ keys, or WHM API token typo</td>
+      <td class="px-4 py-2">Fix client key/token, run <code>csf -tr</code>, whitelist admin/WHMCS IP</td>
+    </tr>
+    <tr>
+      <td class="px-4 py-2 font-medium"><code>LF_MODSEC</code></td>
+      <td class="px-4 py-2">Admin saving HTML/JS in WordPress/WHMCS triggers ModSecurity 5+ times</td>
+      <td class="px-4 py-2">Exclude false-positive WAF rule ID; raise <code>LF_MODSEC</code> threshold</td>
+    </tr>
+    <tr>
+      <td class="px-4 py-2 font-medium"><code>CT_LIMIT</code></td>
+      <td class="px-4 py-2">Billing cron, backup agent, or HTTP/2 asset burst exceeds simultaneous socket cap</td>
+      <td class="px-4 py-2">Set <code>CT_LIMIT = "0"</code> or raise limit (e.g., <code>300</code>) and ignore API IPs</td>
+    </tr>
+    <tr>
+      <td class="px-4 py-2 font-medium"><code>LF_POP3D</code> / <code>LF_IMAPD</code></td>
+      <td class="px-4 py-2">Shared office IP where one user's phone has a stale mail password</td>
+      <td class="px-4 py-2">Update mail password; add office static IP to <code>csf.ignore</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>If an API integration or remote port probe still cannot connect after unblocking, verify port reachability with our <a href="/tools/port-scanner/" class="text-blue-600 font-semibold hover:underline">port scanner</a> to confirm upstream cloud security groups are not also dropping traffic.</p>
+</section>
+
+<section class="space-y-4">
+<h2 id="3-use-csf-allow-csf-ignore-csf-dyndns-correctly" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">3. Use csf.allow, csf.ignore &amp; csf.dyndns Correctly</h2>
+<p>Many admins mistakenly throw every IP into <code>csf.allow</code> without realizing how <code>csf.allow</code> differs from <code>csf.ignore</code>:</p>
+<ul class="list-disc pl-6 space-y-2 text-gray-700">
+  <li><strong><code>/etc/csf/csf.allow</code> (Firewall + LFD bypass):</strong> Opens all TCP/UDP ports to that IP unless restricted with port syntax (such as <code>tcp|in|d=2087|s=203.0.113.10</code>). Always append <code># do not delete</code> or CSF's <code>CC_ALLOW</code>/<code>LF_IPSET</code> rotation rules may eventually remove old lines if <code>ALLOW_IP_LIMIT</code> is set.</li>
+  <li><strong><code>/etc/csf/csf.ignore</code> (LFD ignore only):</strong> Stops LFD from auto-banning an IP for login failures or connection counts while still keeping closed ports blocked by iptables/nftables. Ideal for trusted webhook senders, monitoring probes, or office IPs.</li>
+  <li><strong><code>/etc/csf/csf.dyndns</code> (Dynamic admin IPs):</strong> If your home ISP rotates your IPv4 address, point a free dynamic DNS hostname (e.g., <code>home-admin.example.net</code>) inside <code>csf.dyndns</code> and set <code>DYNDNS = "600"</code> in <code>csf.conf</code> so LFD refreshes your current IP every 10 minutes.</li>
+</ul>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code># Whitelist a static WHMCS billing server IP with a permanent comment
+csf -a 198.51.100.24 "WHMCS billing API # do not delete"
+
+# Or restrict a static admin IP to SSH (22) and WHM (2087) only in /etc/csf/csf.allow:
+# tcp|in|d=22|s=203.0.113.45 # Office SSH only
+# tcp|in|d=2087|s=203.0.113.45 # Office WHM only
+
+# Add trusted webhook/CDN IP to csf.ignore so LFD won't auto-ban it
+echo "198.51.100.24 # WHMCS API ignore" &gt;&gt; /etc/csf/csf.ignore
+csf -ra</code></pre>
+</section>
+
+<section class="space-y-4">
+<h2 id="4-prevent-reverse-proxy-cloudflare-modsecurity-lockouts" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">4. Prevent Reverse-Proxy (Cloudflare) &amp; ModSecurity Lockouts</h2>
+<p>Two classic misconfigurations cause recurring false blocks on <a href="/cpanel-license" class="text-blue-600 font-semibold hover:underline">cPanel &amp; WHM</a> and <a href="/litespeed-license" class="text-blue-600 font-semibold hover:underline">LiteSpeed</a> servers:</p>
+<ol class="list-decimal pl-6 space-y-2 text-gray-700">
+  <li><strong>Missing Real-IP Restoration Behind Cloudflare:</strong> If Apache lacks <code>mod_remoteip</code> or LiteSpeed does not have <em>Use Client IP in Header</em> enabled, every attacker hitting a proxied domain appears to originate from a Cloudflare IP—and LFD bans Cloudflare's edge node, taking your site offline. Enable trusted proxy headers in LiteSpeed/Apache so LFD sees the true client IPv4.</li>
+  <li><strong>Aggressive <code>LF_MODSEC</code> Thresholds:</strong> By default, CSF may ban an IP after 5 ModSecurity hits within an hour. When editors trigger benign WordPress or <a href="/whmcs-license" class="text-blue-600 font-semibold hover:underline">WHMCS</a> false positives, LFD locks out the office. Inspect <code>/var/log/apache2/modsec_audit.log</code>, disable noisy rule IDs per domain, and raise <code>LF_MODSEC = "15"</code> (or disable LFD banning on ModSecurity if <a href="/imunify360-license" class="text-blue-600 font-semibold hover:underline">Imunify360</a> already manages WAF blocking).</li>
+</ol>
+</section>
+
+<section class="space-y-4">
+<h2 id="5-coordinate-csf-with-imunify360-verify-licensing" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">5. Coordinate CSF With Imunify360 &amp; Verify Licensing</h2>
+<p>On production hosting servers running <a href="/imunify360-license" class="text-blue-600 font-semibold hover:underline">Imunify360 Unlimited</a> ($1.50/mo) alongside <a href="/cpanel-license" class="text-blue-600 font-semibold hover:underline">cPanel &amp; WHM</a> ($4.00/mo VPS) and <a href="/cloudlinux-license" class="text-blue-600 font-semibold hover:underline">CloudLinux OS</a> ($4.00/mo), avoid running conflicting blocklists blindly. Imunify360's Graylist/CAPTCHA intercepts automated bots cleanly before CSF has to issue hard IP drops, and Imunify360 natively recognizes CSF's allow/ignore lists when CSF integration is enabled.</p>
+<p>LicenBase provides <strong>independent automated IP-based licensing</strong> sourced through independent licensing networks—it is not an official vendor partnership. When whitelisting your server or changing management IPs, review our <a href="/license-policy" class="text-blue-600 font-semibold hover:underline">license policy</a> and <a href="/refund-policy" class="text-blue-600 font-semibold hover:underline">refund policy</a> (non-refundable once delivered, with replacement or store credit if a non-working key is reported within 72 hours), or <a href="/contact" class="text-blue-600 font-semibold hover:underline">contact our team</a> for assistance.</p>
+</section>
+<section class="space-y-4"><h2 id="faq" style="scroll-margin-top:7rem" class="font-display text-2xl font-bold tracking-tight text-navy">Frequently asked questions</h2><div class="lb-stagger mt-6 space-y-3">
+        <div class="lb-faq lb-faq-active rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-1" class="lb-faq-btn" type="button" aria-expanded="true" aria-controls="faq-answer-1">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">How do I check why CSF/LFD blocked an IP address on my VPS?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-1" class="lb-faq-panel lb-faq-open" role="region" aria-labelledby="faq-question-1">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">Run csf -g &lt;IP&gt; over SSH to see which blocklist (csf.deny or csf.tempban) holds the address and why, then inspect /var/log/lfd.log with grep &lt;IP&gt; /var/log/lfd.log to view the exact trigger rule such as LF_SSHD, LF_CPANEL, LF_MODSEC, or CT_LIMIT.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lb-faq rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-2" class="lb-faq-btn" type="button" aria-expanded="false" aria-controls="faq-answer-2">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">What is the difference between csf.allow and csf.ignore?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-2" class="lb-faq-panel" role="region" aria-labelledby="faq-question-2">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">Adding an IP to csf.allow (csf -a) bypasses firewall port filtering completely for that IP, whereas csf.ignore only instructs the Login Failure Daemon (LFD) not to auto-ban that IP while still enforcing normal TCP/UDP port rules.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lb-faq rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-3" class="lb-faq-btn" type="button" aria-expanded="false" aria-controls="faq-answer-3">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">Why does CSF/LFD block WHMCS API calls or payment webhooks?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-3" class="lb-faq-panel" role="region" aria-labelledby="faq-question-3">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">WHMCS billing servers and payment gateways often send bursts of parallel HTTPS requests or trigger ModSecurity rules on JSON payloads. That trips CT_LIMIT (connection tracking) or LF_MODSEC unless the billing IP is added to csf.allow or csf.ignore.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lb-faq rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-4" class="lb-faq-btn" type="button" aria-expanded="false" aria-controls="faq-answer-4">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">Why did CSF block Cloudflare instead of my visitor&#x27;s real IP?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-4" class="lb-faq-panel" role="region" aria-labelledby="faq-question-4">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">If Apache or LiteSpeed logs the reverse-proxy IP instead of the client&#x27;s X-Forwarded-For or CF-Connecting-IP header, LFD counts every visitor&#x27;s failed login against Cloudflare&#x27;s edge IP. Restore real visitor IPs in the web server and add trusted proxy ranges carefully.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lb-faq rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-5" class="lb-faq-btn" type="button" aria-expanded="false" aria-controls="faq-answer-5">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">Should I run CSF alongside Imunify360 on a cPanel VPS?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-5" class="lb-faq-panel" role="region" aria-labelledby="faq-question-5">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">Imunify360 includes its own firewall and integrates with CSF when configured properly, or runs standalone if you prefer one manager. With LicenBase, Imunify360 Unlimited costs $1.50/mo and cPanel VPS costs $4.00/mo via independent automated IP-based licensing (not an official vendor partnership).</p>
+            </div>
+          </div>
+        </div>
+</div></section>
+
+          </article>
+          <div class="mt-12 flex flex-wrap items-center gap-2 border-t border-gray-200 pt-6">
+            <span class="mr-2 text-sm font-bold text-navy">Share this article</span>
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Flicenbase.com%2Fblog%2Ffix-csf-lfd-blocking-admin-api-ips-vps&amp;text=Fix%20CSF%2FLFD%20Blocking%20Legitimate%20Admin%20%26%20API%20IPs%20on%20VPS" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-brand/30 hover:text-brand"><i data-lucide="twitter" class="h-3.5 w-3.5"></i>X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flicenbase.com%2Fblog%2Ffix-csf-lfd-blocking-admin-api-ips-vps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-brand/30 hover:text-brand"><i data-lucide="linkedin" class="h-3.5 w-3.5"></i>LinkedIn</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flicenbase.com%2Fblog%2Ffix-csf-lfd-blocking-admin-api-ips-vps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-brand/30 hover:text-brand"><i data-lucide="facebook" class="h-3.5 w-3.5"></i>Facebook</a><a href="mailto:?subject=Fix%20CSF%2FLFD%20Blocking%20Legitimate%20Admin%20%26%20API%20IPs%20on%20VPS&amp;body=https%3A%2F%2Flicenbase.com%2Fblog%2Ffix-csf-lfd-blocking-admin-api-ips-vps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-brand/30 hover:text-brand"><i data-lucide="mail" class="h-3.5 w-3.5"></i>Email</a>
+          </div>
+        </div>
+
+        <aside>
+          <div class="space-y-6 lg:sticky lg:top-28">
+            <nav id="toc" aria-label="Table of contents" class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500">In this article</h2>
+              <div class="mt-3 space-y-0.5"><a href="#1-confirm-the-block-read-the-exact-lfd-trigger" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">1. Confirm the Block &amp; Read the Exact LFD Trigger</a><a href="#2-common-csf-lfd-triggers-that-lock-out-admins-apis" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">2. Common CSF/LFD Triggers That Lock Out Admins &amp; APIs</a><a href="#3-use-csf-allow-csf-ignore-csf-dyndns-correctly" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">3. Use csf.allow, csf.ignore &amp; csf.dyndns Correctly</a><a href="#4-prevent-reverse-proxy-cloudflare-modsecurity-lockouts" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">4. Prevent Reverse-Proxy (Cloudflare) &amp; ModSecurity Lockouts</a><a href="#5-coordinate-csf-with-imunify360-verify-licensing" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">5. Coordinate CSF With Imunify360 &amp; Verify Licensing</a><a href="#faq" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">Frequently asked questions</a></div>
+            </nav>
+            <div class="rounded-2xl border border-gray-200 bg-mist p-5 shadow-sm">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500">Related licenses</h2>
+              <ul class="mt-3 space-y-1"><li><a href="/imunify360-license" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-navy transition hover:bg-brandSoft hover:text-brand">Imunify360 License<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></li><li><a href="/cpanel-license" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-navy transition hover:bg-brandSoft hover:text-brand">cPanel License<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></li><li><a href="/whmcs-license" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-navy transition hover:bg-brandSoft hover:text-brand">WHMCS License<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></li></ul>
+              <a href="/products" class="lb-btn lb-btn--primary mt-4 w-full text-center">Browse all licenses</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 bg-mist py-12 lg:py-16">
+    <div class="lb-shell">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-navy">Keep reading</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="/blog/fix-exim-port-25-587-relay-errors-whm-vps" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/fix-exim-port-25-587-relay-errors-whm-vps-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">How-to</span>
+                <span class="text-gray-400 font-medium">5 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">Fix Exim Port 25/587 Connection Refused &amp; Relay Errors on WHM</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Diagnose and resolve Exim port 25/587 connection refused, outbound ISP blocks, and 550 relay errors on cPanel & WHM VPS nodes.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 21, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/fix-var-tmp-disk-full-cpanel-linux-vps" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/fix-var-tmp-disk-full-cpanel-linux-vps-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">How-to</span>
+                <span class="text-gray-400 font-medium">5 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">Fix /var or /tmp 100% Disk Full Errors on cPanel VPS</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Diagnose and clear 100% full /var and /tmp partitions on cPanel VPS without breaking MariaDB, PHP sessions, or CloudLinux CageFS.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 20, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/fix-jetbackup-5-s3-backup-quota-errors" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/fix-jetbackup-5-s3-backup-quota-errors-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">How-to</span>
+                <span class="text-gray-400 font-medium">6 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">Fix JetBackup 5 S3 Backup Failed &amp; Quota Exceeded Errors</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Resolve JetBackup 5 S3 destination failures, local staging disk-full blocks, and object-lock or quota exceeded errors on cPanel VPS.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 19, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/fix-imunify360-modsecurity-403-false-positives" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/fix-imunify360-modsecurity-403-false-positives-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">How-to</span>
+                <span class="text-gray-400 font-medium">5 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">Fix Imunify360 ModSecurity False Positives &amp; 403 Blocks</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Trace ModSecurity rule IDs in Imunify360 logs and fix 403 false positives on WordPress and WHMCS without disabling your WAF.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 18, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/fix-high-disk-io-wait-mysql-slow-vps" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/fix-high-disk-io-wait-mysql-slow-vps-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">How-to</span>
+                <span class="text-gray-400 font-medium">5 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">Fix High Disk I/O Wait (%wa) &amp; Slow MySQL Queries on VPS</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Pinpoint high %wa disk bottlenecks and slow MySQL queries on Linux VPS with iostat, iotop, InnoDB tuning, and LVE I/O caps.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 17, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/fix-ssl-chain-tls-errors-nginx-apache-vps" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/fix-ssl-chain-tls-errors-nginx-apache-vps-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">How-to</span>
+                <span class="text-gray-400 font-medium">7 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">Fix TLS 1.3, Mixed Content &amp; Intermediate SSL Chain Errors</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Diagnose and fix broken intermediate SSL chains, TLS 1.3 handshake drops, and HTTP mixed content across Nginx, Apache, and cPanel VPS.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 16, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer id="footer" class="border-t border-gray-200 bg-white pt-16 pb-12 text-sm text-gray-500">
+    <div class="lb-shell">
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+        <!-- Col 1: Brand -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="/" class="inline-block" aria-label="LicenBase home">
+            <img src="/assets/img/logo.png" alt="LicenBase" class="lb-footer-logo h-18 w-auto" width="250" height="100" loading="lazy" decoding="async" />
+          </a>
+          <p class="text-xs text-gray-500 leading-relaxed max-w-sm">
+            LicenBase is the trusted software licensing platform for web hosts, enterprises, and digital agencies. Fast, automated, authentic license deployment.
+          </p>
+          <div class="flex items-center gap-2 text-xs font-semibold text-gray-600">
+            <i data-lucide="mail" class="h-4 w-4 text-brand"></i>
+            <a href="mailto:support@licenbase.com" class="transition hover:text-brand">support@licenbase.com</a>
+          </div>
+        </div>
+
+        <!-- Col 2: Popular Licenses -->
+        <div class="space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-navy">Popular Licenses</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/cpanel-license" class="transition hover:text-brand">cPanel &amp; WHM</a></li>
+            <li><a href="/litespeed-license" class="transition hover:text-brand">LiteSpeed Web Server</a></li>
+            <li><a href="/plesk-license" class="transition hover:text-brand">Plesk Control Panel</a></li>
+            <li><a href="/cloudlinux-license" class="transition hover:text-brand">CloudLinux OS</a></li>
+            <li><a href="/whmcs-license" class="transition hover:text-brand">WHMCS Billing</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Tools & Panels -->
+        <div class="space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-navy">Panels &amp; Utilities</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/virtualizor-license" class="transition hover:text-brand">Virtualizor VPS</a></li>
+            <li><a href="/imunify360-license" class="transition hover:text-brand">Imunify360 Security</a></li>
+            <li><a href="/jetbackup-license" class="transition hover:text-brand">JetBackup 5</a></li>
+            <li><a href="/softaculous-license" class="transition hover:text-brand">Softaculous</a></li>
+            <li><a href="/sitepad-license" class="transition hover:text-brand">SitePad Builder</a></li>
+          </ul>
+          <h3 class="pt-3 font-display text-xs font-bold uppercase tracking-wider text-navy">Hosting &amp; VPS</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/managed-vps" class="transition hover:text-brand">Managed VPS</a></li>
+            <li><a href="/unmanaged-vps" class="transition hover:text-brand">Unmanaged VPS</a></li>
+            <li><a href="/port-25-open-vps" class="transition hover:text-brand">Port 25 Open VPS</a></li>
+            <li><a href="/shared-hosting" class="transition hover:text-brand">Shared Hosting</a></li>
+            <li><a href="/reseller-hosting" class="transition hover:text-brand">Reseller Hosting</a></li>
+            <li><a href="/business-email" class="transition hover:text-brand">Business Email</a></li>
+            <li><a href="/n8n-hosting" class="transition hover:text-brand">n8n Hosting</a></li>
+            <li><a href="/openclaw-hosting" class="transition hover:text-brand">OpenClaw Hosting</a></li>
+            <li><a href="/hermes-agent-hosting" class="transition hover:text-brand">Hermes Agent Hosting</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Legal & Policies -->
+        <div class="space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-navy">Legal &amp; Policies</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/terms-of-service" class="transition hover:text-brand">Terms of Service</a></li>
+            <li><a href="/privacy-policy" class="transition hover:text-brand">Privacy Policy</a></li>
+            <li><a href="#cookie-settings" data-cookie-settings class="transition hover:text-brand">Cookie Settings</a></li>
+            <li><a href="/refund-policy" class="transition hover:text-brand">Refund Policy</a></li>
+            <li><a href="/license-policy" class="transition hover:text-brand">License Policy</a></li>
+            <li><a href="/blog/" class="transition hover:text-brand">Blog</a></li>
+            <li><a href="/tools/" class="transition hover:text-brand">Network Tools</a></li>
+            <li><a href="/about" class="transition hover:text-brand">About Us</a></li>
+            <li><a href="/contact" class="transition hover:text-brand">Contact</a></li>
+            <li><a href="https://dashboard.licenbase.com/submitticket.php" class="transition hover:text-brand">Support Center</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-8 text-xs text-gray-500 sm:flex-row">
+        <p>© 2026 LicenBase. All rights reserved. Registered trademark of genuine software licenses.</p>
+        <p class="flex items-center gap-1"><i data-lucide="lock" class="h-3.5 w-3.5 text-accent"></i> 256-Bit SSL Encrypted &amp; Non-Refundable Digital Provisioning</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="mobile-menu" class="pointer-events-none fixed inset-0 z-[60] lg:hidden" aria-hidden="true" inert>
+    <div id="drawer-backdrop" class="absolute inset-0 bg-navy/50 opacity-0 backdrop-blur-sm transition-opacity duration-300"></div>
+    <div id="drawer" class="absolute right-0 top-0 flex h-full w-[85%] max-w-sm translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out">
+      <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+        <a href="/" class="inline-block" aria-label="LicenBase home">
+          <img src="/assets/img/logo.png" alt="LicenBase" class="h-8 w-auto" width="70" height="28" loading="lazy" decoding="async" />
+        </a>
+        <button id="menu-close" type="button" aria-label="Close menu" class="grid h-9 w-9 place-items-center rounded-lg text-gray-500 transition hover:bg-mist hover:text-navy">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <nav class="flex-1 overflow-y-auto overscroll-contain px-5 py-4" aria-label="Mobile navigation" data-lenis-prevent>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-400">Browse</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="/products" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">All Products</a></li>
+          <li><a href="/deals" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Combo Deals</a></li>
+          <li><a href="/blog/" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Blog</a></li>
+          <li><a href="/tools/" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Tools</a></li>
+          <li><a href="/contact" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Contact</a></li>
+        </ul>
+        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-400">VPS</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="/managed-vps" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Managed VPS</a></li>
+          <li><a href="/unmanaged-vps" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Unmanaged VPS</a></li>
+          <li><a href="/port-25-open-vps" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Port 25 Open VPS</a></li>
+        </ul>
+        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-400">Hosting</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="/shared-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Shared Hosting</a></li>
+          <li><a href="/reseller-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Reseller Hosting</a></li>
+          <li><a href="/business-email" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Business Email</a></li>
+          <li><a href="/n8n-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">n8n Hosting</a></li>
+          <li><a href="/openclaw-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">OpenClaw Hosting</a></li>
+          <li><a href="/hermes-agent-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Hermes Agent Hosting</a></li>
+        </ul>
+        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-400">Licenses</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="/cpanel-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">cPanel & WHM</a></li>
+          <li><a href="/litespeed-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">LiteSpeed Web Server</a></li>
+          <li><a href="/plesk-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Plesk Control Panel</a></li>
+          <li><a href="/whmcs-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">WHMCS License</a></li>
+          <li><a href="/cloudlinux-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">CloudLinux OS</a></li>
+          <li><a href="/virtualizor-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Virtualizor</a></li>
+          <li><a href="/imunify360-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Imunify360</a></li>
+          <li><a href="/jetbackup-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">JetBackup</a></li>
+          <li><a href="/softaculous-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Softaculous</a></li>
+          <li><a href="/sitepad-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">SitePad</a></li>
+          <li><a href="/whmreseller-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">WHM Reseller</a></li>
+          <li><a href="/webuzo-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Webuzo Panel</a></li>
+          <li><a href="/wp-squared-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">WP Squared</a></li>
+        </ul>
+        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-400">Account</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="https://dashboard.licenbase.com/clientarea.php" class="lb-mobile-link block rounded-xl bg-brand px-3 py-3 text-center text-[15px] font-semibold text-white transition hover:bg-brandDeep">Dashboard</a></li>
+          <li><a href="/products" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">All Products</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Lucide Icons & Scripts -->
+  <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"></script>
+
+  <!-- Lazy-Loaded Tawk.to Live Chat -->
+  <script>
+    function loadTawk() {
+      if (window.tawkLoaded) return;
+      window.tawkLoaded = true;
+      window.Tawk_API = window.Tawk_API || {};
+      window.Tawk_LoadStart = new Date();
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/6aa54c1357bdd83448ee36a5/1k2ar2bta';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    }
+    window.loadTawk = loadTawk;
+    ['scroll', 'keydown', 'touchstart', 'mousemove', 'click'].forEach(function(e) {
+      window.addEventListener(e, loadTawk, { once: true, passive: true });
+    });
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(function() { setTimeout(loadTawk, 3500); });
+    } else {
+      setTimeout(loadTawk, 4000);
+    }
+  </script>
+
+  <script defer src="/assets/js/main.min.js?v=2"></script>
+</body>
+</html>

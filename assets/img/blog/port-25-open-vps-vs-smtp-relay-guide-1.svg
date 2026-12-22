@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Port 25 Open VPS vs External SMTP Relay Architecture</text>
+  <text x="400" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Compare direct MX delivery on an unblocked port 25 VPS against metered port 587/API smart hosts</text>
+
+  <rect x="44" y="84" width="340" height="202" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="44" y="84" width="340" height="36" rx="12" fill="#2563eb"/>
+  <rect x="44" y="106" width="340" height="14" fill="#2563eb"/>
+  <text x="214" y="107" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">PATH A: PORT 25 OPEN VPS (DIRECT MX)</text>
+  <text x="62" y="142" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Full Mail Server &amp; IP Ownership</text>
+  <text x="62" y="164" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Outbound TCP 25 unblocked by default</text>
+  <text x="62" y="184" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Flat monthly pricing ($9.96–$36.45/mo)</text>
+  <text x="62" y="204" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Clean IPv4 + instant PTR / rDNS control</text>
+  <text x="62" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Add dedicated extra IPs ($4/IP)</text>
+  <text x="62" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1d4ed8">Best for: cPanel/WHM mail, relays &amp; high volume</text>
+
+  <rect x="416" y="84" width="340" height="202" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="416" y="84" width="340" height="36" rx="12" fill="#10b981"/>
+  <rect x="416" y="106" width="340" height="14" fill="#10b981"/>
+  <text x="586" y="107" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">PATH B: EXTERNAL SMTP RELAY (PORT 587 / API)</text>
+  <text x="434" y="142" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Managed Smart Host Offload</text>
+  <text x="434" y="164" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Works when cloud host blocks port 25</text>
+  <text x="434" y="184" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Metered per-message / monthly tier cost</text>
+  <text x="434" y="204" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Shared IP pool (dedicated IP costs extra)</text>
+  <text x="434" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Strict template &amp; bounce-rate rules</text>
+  <text x="434" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#047857">Best for: Low-volume SaaS alerts &amp; app forms</text>
+
+  <rect x="44" y="306" width="712" height="72" rx="12" fill="#0f172a"/>
+  <text x="400" y="333" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">DELIVERABILITY CHECKLIST FOR BOTH PATHS</text>
+  <text x="400" y="357" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">Matching PTR/rDNS + SPF + DKIM + DMARC + TLS on port 25/587 + gradual IP warm-up</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Verify DNS, MX, SPF, DKIM, and PTR records with /tools/email-diagnostics/ and /port-25-open-vps</text>
+</svg>

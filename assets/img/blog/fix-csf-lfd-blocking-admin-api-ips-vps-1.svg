@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Fix CSF/LFD Blocking Legitimate Admin &amp; API IPs</text>
+  <text x="400" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Trace the exact trigger in lfd.log, separate firewall bypass from LFD ignore, and prevent repeat lockouts</text>
+
+  <rect x="36" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <rect x="36" y="82" width="166" height="34" rx="10" fill="#ef4444"/>
+  <rect x="36" y="104" width="166" height="12" fill="#ef4444"/>
+  <text x="119" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. INSPECT BLOCK</text>
+  <text x="48" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Find Rule &amp; Ban Type</text>
+  <text x="48" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• csf -g &lt;IP_ADDRESS&gt;</text>
+  <text x="48" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• grep IP /var/log/lfd.log</text>
+  <text x="48" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check csf.tempban</text>
+  <text x="48" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check csf.deny</text>
+  <text x="48" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">Never guess the trigger</text>
+
+  <rect x="223" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="223" y="82" width="166" height="34" rx="10" fill="#f59e0b"/>
+  <rect x="223" y="104" width="166" height="12" fill="#f59e0b"/>
+  <text x="306" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. COMMON TRIGGERS</text>
+  <text x="235" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Why Legit IPs Get Banned</text>
+  <text x="235" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• LF_SSHD / LF_CPANEL</text>
+  <text x="235" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• LF_MODSEC WAF hits</text>
+  <text x="235" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• CT_LIMIT conn floods</text>
+  <text x="235" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Missing Proxy Real-IP</text>
+  <text x="235" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Check WHMCS &amp; CDN IPs</text>
+
+  <rect x="410" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="410" y="82" width="166" height="34" rx="10" fill="#2563eb"/>
+  <rect x="410" y="104" width="166" height="12" fill="#2563eb"/>
+  <text x="493" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. WHITELIST SAFELY</text>
+  <text x="422" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Allow vs Ignore Files</text>
+  <text x="422" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• csf -tr / csf -dr &lt;IP&gt;</text>
+  <text x="422" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• csf.allow: static admin</text>
+  <text x="422" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• csf.ignore: skip LFD</text>
+  <text x="422" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• csf.dyndns: dynamic IP</text>
+  <text x="422" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Use "do not delete" tag</text>
+
+  <rect x="597" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="597" y="82" width="166" height="34" rx="10" fill="#10b981"/>
+  <rect x="597" y="104" width="166" height="12" fill="#10b981"/>
+  <text x="680" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. TUNE &amp; VERIFY</text>
+  <text x="609" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Stop False Positives</text>
+  <text x="609" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Raise LF_MODSEC cap</text>
+  <text x="609" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Restore CDN real IP</text>
+  <text x="609" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Sync Imunify360 rules</text>
+  <text x="609" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Run csf -ra &amp; test API</text>
+  <text x="609" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Keep brute-force defense</text>
+
+  <rect x="36" y="302" width="727" height="76" rx="12" fill="#0f172a"/>
+  <text x="400" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">KEY RULE: csf.allow BYPASSES PORTS | csf.ignore SKIPS LFD BANS ONLY</text>
+  <text x="400" y="354" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">Add # do not delete on permanent entries or DENY_IP_LIMIT rotation will purge older blocks</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Check your current public IPv4 with /tools/my-ip-address/ before editing /etc/csf/csf.allow</text>
+</svg>
