@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">LiteSpeed Enterprise vs OpenLiteSpeed on Licensed Hosting</text>
+  <text x="400" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">How control-panel integration, .htaccess handling, and CloudLinux isolation separate the two editions</text>
+
+  <rect x="44" y="84" width="340" height="202" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="44" y="84" width="340" height="36" rx="12" fill="#2563eb"/>
+  <rect x="44" y="106" width="340" height="14" fill="#2563eb"/>
+  <text x="214" y="107" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">LITESPEED ENTERPRISE (LSWS)</text>
+  <text x="62" y="142" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Drop-In Panel &amp; Multi-Tenant Engine</text>
+  <text x="62" y="164" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Native cPanel, Plesk &amp; CloudLinux LVE</text>
+  <text x="62" y="184" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Live .htaccess parsing without reload</text>
+  <text x="62" y="204" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Full Apache httpd.conf &amp; ModSecurity</text>
+  <text x="62" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Built-in ESI + LSCache enterprise tiers</text>
+  <text x="62" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1d4ed8">From $4.00/mo (2-Core) via LicenBase</text>
+
+  <rect x="416" y="84" width="340" height="202" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="416" y="84" width="340" height="36" rx="12" fill="#10b981"/>
+  <rect x="416" y="106" width="340" height="14" fill="#10b981"/>
+  <text x="586" y="107" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">OPENLITESPEED (OLS)</text>
+  <text x="434" y="142" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Open-Source Single-Stack Engine</text>
+  <text x="434" y="164" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• No cPanel, Plesk, or CloudLinux plugin</text>
+  <text x="434" y="184" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Only RewriteRule in .htaccess (needs restart)</text>
+  <text x="434" y="204" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Custom vhost config via WebAdmin GUI</text>
+  <text x="434" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Basic LSCache (no ESI block caching)</text>
+  <text x="434" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#047857">Free GPLv3 — best for unmanaged single apps</text>
+
+  <rect x="44" y="306" width="712" height="72" rx="12" fill="#0f172a"/>
+  <text x="400" y="333" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">WORKER LICENSING TIERS AT LICENBASE (2-CORE TO X-CORE)</text>
+  <text x="400" y="357" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">2-Core $4.00/mo | 4-Core $7.50/mo | 8-Core $10.50/mo | X-Core $11.50/mo (or bundled in /deals)</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Size worker count before ordering with /tools/litespeed-license-calculator/</text>
+</svg>

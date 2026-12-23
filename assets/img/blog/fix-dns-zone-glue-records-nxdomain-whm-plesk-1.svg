@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Fix DNS Propagation, Glue Records &amp; NXDOMAIN on WHM/Plesk</text>
+  <text x="400" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Trace the delegation chain from TLD root servers to your VPS BIND zone to isolate where lookup fails</text>
+
+  <rect x="36" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <rect x="36" y="82" width="166" height="34" rx="10" fill="#ef4444"/>
+  <rect x="36" y="104" width="166" height="12" fill="#ef4444"/>
+  <text x="119" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. TRACE TLD CHAIN</text>
+  <text x="48" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Find Delegation Break</text>
+  <text x="48" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• dig +trace example.com</text>
+  <text x="48" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check TLD NS referrals</text>
+  <text x="48" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Query @1.1.1.1 vs @8.8.8.8</text>
+  <text x="48" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check DNSSEC DS match</text>
+  <text x="48" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">Separate cache vs zone</text>
+
+  <rect x="223" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="223" y="82" width="166" height="34" rx="10" fill="#f59e0b"/>
+  <rect x="223" y="104" width="166" height="12" fill="#f59e0b"/>
+  <text x="306" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. FIX GLUE RECORDS</text>
+  <text x="235" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Custom ns1 / ns2 Hosts</text>
+  <text x="235" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Register child NS at TLD</text>
+  <text x="235" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Match ns1/ns2 A in zone</text>
+  <text x="235" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Avoid circular NS lookup</text>
+  <text x="235" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Open UDP/TCP port 53</text>
+  <text x="235" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Fixes NXDOMAIN / timeout</text>
+
+  <rect x="410" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="410" y="82" width="166" height="34" rx="10" fill="#2563eb"/>
+  <rect x="410" y="104" width="166" height="12" fill="#2563eb"/>
+  <text x="493" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. AUDIT LOCAL ZONE</text>
+  <text x="422" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">WHM &amp; Plesk BIND</text>
+  <text x="422" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• named-checkzone check</text>
+  <text x="422" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Bump SOA serial number</text>
+  <text x="422" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Verify A/CNAME syntax</text>
+  <text x="422" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Sync WHM / Plesk DNS</text>
+  <text x="422" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Reload rndc cleanly</text>
+
+  <rect x="597" y="82" width="166" height="198" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="597" y="82" width="166" height="34" rx="10" fill="#10b981"/>
+  <rect x="597" y="104" width="166" height="12" fill="#10b981"/>
+  <text x="680" y="104" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. VERIFY GLOBAL TTL</text>
+  <text x="609" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Confirm Propagation</text>
+  <text x="609" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Query @&lt;vps-ip&gt; directly</text>
+  <text x="609" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check negative SOA TTL</text>
+  <text x="609" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Flush Google/CF cache</text>
+  <text x="609" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Re-run AutoSSL / LE</text>
+  <text x="609" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Zero NXDOMAIN errors</text>
+
+  <rect x="36" y="302" width="727" height="76" rx="12" fill="#0f172a"/>
+  <text x="400" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">DIRECT AUTHORITATIVE TEST: dig @YOUR_VPS_IP example.com A +norecurse</text>
+  <text x="400" y="354" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">If local VPS answers NOERROR while public resolvers return NXDOMAIN, fix registrar NS/glue or DNSSEC DS</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Check live nameserver delegation and resolvers with /tools/nameserver-delegation-checker/</text>
+</svg>
