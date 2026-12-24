@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Swap and zram sizing for 2 GB, 4 GB and 8 GB VPS</title>
+  <desc id="desc">Three cards comparing RAM, swap file and zram sizes for 2 GB, 4 GB and 8 GB Linux VPS nodes.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Swap and zram starting sizes for small VPS nodes</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Bar length is proportional to size in GB · zram uses zstd compression</text>
+
+  <rect x="40" y="92" width="226" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="58" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">2 GB VPS</text>
+  <text x="58" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">RAM — 2 GB</text>
+  <rect x="58" y="158" width="48" height="14" rx="4" fill="#1e3a8a"/>
+  <text x="58" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Swap file — 2 GB</text>
+  <rect x="58" y="202" width="48" height="14" rx="4" fill="#60a5fa"/>
+  <text x="58" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Zram — 1 GB</text>
+  <rect x="58" y="246" width="24" height="14" rx="4" fill="#34d399"/>
+  <text x="58" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Small control-panel node</text>
+  <text x="58" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">with a few sites</text>
+
+  <rect x="287" y="92" width="226" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="305" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">4 GB VPS</text>
+  <text x="305" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">RAM — 4 GB</text>
+  <rect x="305" y="158" width="95" height="14" rx="4" fill="#1e3a8a"/>
+  <text x="305" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Swap file — 2 to 4 GB</text>
+  <rect x="305" y="202" width="95" height="14" rx="4" fill="#60a5fa"/>
+  <text x="305" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Zram — 1 to 2 GB</text>
+  <rect x="305" y="246" width="48" height="14" rx="4" fill="#34d399"/>
+  <text x="305" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Reseller node with a few</text>
+  <text x="305" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">dozen WordPress sites</text>
+
+  <rect x="534" y="92" width="226" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="552" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">8 GB VPS</text>
+  <text x="552" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">RAM — 8 GB</text>
+  <rect x="552" y="158" width="190" height="14" rx="4" fill="#1e3a8a"/>
+  <text x="552" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Swap file — 4 GB</text>
+  <rect x="552" y="202" width="95" height="14" rx="4" fill="#60a5fa"/>
+  <text x="552" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Zram — 2 GB</text>
+  <rect x="552" y="246" width="48" height="14" rx="4" fill="#34d399"/>
+  <text x="552" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Busy shared node; buffers</text>
+  <text x="552" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">PHP-FPM and MySQL spikes</text>
+
+  <text x="40" y="398" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Starting points only — confirm with vmstat si/so, /proc/pressure/memory and dmesg OOM checks.</text>
+</svg>

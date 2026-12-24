@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Security layers on a hosting VPS</title>
+  <desc id="desc">Stack diagram: incoming HTTP requests pass through Imunify360, optional ClamAV signature scanning, KernelCare kernel patching, down to the Linux kernel.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Security layers on a hosting VPS</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">ClamAV is one layer; Imunify360 and KernelCare cover the gaps around it</text>
+
+  <rect x="40" y="88" width="720" height="50" rx="12" fill="#1e3a8a"/>
+  <text x="60" y="119" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#ffffff">Incoming HTTP requests from the internet</text>
+
+  <path d="M400 142 l10 0 l-10 12 l-10 -12 z" fill="#94a3b8"/>
+
+  <rect x="40" y="158" width="720" height="54" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="60" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">Imunify360</text>
+  <text x="60" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af">Web firewall · malware detection · Proactive Defense · auto-cleanup</text>
+  <text x="744" y="190" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">licensed</text>
+
+  <path d="M400 216 l10 0 l-10 12 l-10 -12 z" fill="#94a3b8"/>
+
+  <rect x="40" y="232" width="720" height="54" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="60" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#334155">ClamAV</text>
+  <text x="60" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Signature scan of files · on demand or scheduled · no WAF, no cleanup</text>
+  <text x="744" y="264" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#64748b">free</text>
+
+  <path d="M400 290 l10 0 l-10 12 l-10 -12 z" fill="#94a3b8"/>
+
+  <rect x="40" y="306" width="720" height="48" rx="12" fill="#d1fae5" stroke="#34d399" stroke-width="1.5"/>
+  <text x="60" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#065f46">KernelCare</text>
+  <text x="60" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#047857">Live kernel patching · security fixes without a reboot</text>
+  <text x="744" y="334" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#047857">separate plan</text>
+
+  <path d="M400 358 l10 0 l-10 12 l-10 -12 z" fill="#94a3b8"/>
+
+  <rect x="40" y="372" width="720" height="36" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text x="60" y="395" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Linux kernel + OS packages (dnf / apt updates)</text>
+</svg>

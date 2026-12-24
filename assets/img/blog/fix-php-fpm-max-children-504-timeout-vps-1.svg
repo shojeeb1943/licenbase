@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">PHP-FPM pool saturation causes 504 Gateway Timeout</title>
+  <desc id="desc">Diagram of a PHP-FPM pool with every pm.max_children worker busy, new requests waiting in the queue until the proxy timeout returns 504.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Why PHP-FPM returns 504: workers full, requests queue</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Example pool with pm.max_children = 5 while six requests arrive</text>
+
+  <rect x="40" y="98" width="460" height="200" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="60" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">PHP-FPM pool — pm.max_children = 5</text>
+
+  <rect x="58" y="146" width="76" height="62" rx="10" fill="#f59e0b"/>
+  <text x="96" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">busy</text>
+  <rect x="142" y="146" width="76" height="62" rx="10" fill="#f59e0b"/>
+  <text x="180" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">busy</text>
+  <rect x="226" y="146" width="76" height="62" rx="10" fill="#f59e0b"/>
+  <text x="264" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">busy</text>
+  <rect x="310" y="146" width="76" height="62" rx="10" fill="#f59e0b"/>
+  <text x="348" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">busy</text>
+  <rect x="394" y="146" width="76" height="62" rx="10" fill="#f59e0b"/>
+  <text x="432" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">busy</text>
+
+  <text x="60" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af">All workers occupied → no free slot for the next request</text>
+  <text x="60" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af">Log: “server reached pm.max_children setting (5)”</text>
+  <text x="60" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af">Fix: raise the limit only after measuring child RSS</text>
+
+  <rect x="530" y="98" width="230" height="44" rx="10" fill="#1e3a8a"/>
+  <text x="645" y="126" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">New request arrives</text>
+  <path d="M645 146 l9 0 l-9 12 l-9 -12 z" fill="#94a3b8"/>
+
+  <rect x="530" y="162" width="230" height="44" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="645" y="189" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#92400e">Waits in listen queue</text>
+  <path d="M645 210 l9 0 l-9 12 l-9 -12 z" fill="#94a3b8"/>
+
+  <rect x="530" y="226" width="230" height="44" rx="10" fill="#dc2626"/>
+  <text x="645" y="253" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Proxy timeout → 504</text>
+  <path d="M645 274 l9 0 l-9 12 l-9 -12 z" fill="#94a3b8"/>
+
+  <rect x="530" y="290" width="230" height="44" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text x="645" y="312" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Visitor sees Gateway Timeout</text>
+  <text x="645" y="327" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">even though PHP-FPM is up</text>
+
+  <rect x="40" y="322" width="460" height="66" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="60" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">pm.max_children = PHP RAM budget ÷ average child RSS</text>
+  <text x="60" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Example: 6,000 MB ÷ 55 MB ≈ 109 → set 80 with headroom</text>
+</svg>
