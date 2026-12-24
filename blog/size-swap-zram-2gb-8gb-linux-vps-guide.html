@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/assets/js/consent.js"></script>
+    <!-- Google Tag Manager (Non-blocking) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function loadGTM() {
+      if (window.gtmLoaded) return;
+      window.gtmLoaded = true;
+      window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      var f = document.getElementsByTagName('script')[0],
+          j = document.createElement('script');
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MWQQGP5R';
+      f.parentNode.insertBefore(j, f);
+    }
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(function() { setTimeout(loadGTM, 1500); });
+    } else {
+      setTimeout(loadGTM, 2000);
+    }
+    ['scroll', 'keydown', 'touchstart', 'mousemove', 'click'].forEach(function(e) {
+      window.addEventListener(e, loadGTM, { once: true, passive: true });
+    });
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swap and Zram Sizing for 2 GB to 8 GB VPS | LicenBase</title>
+  <meta name="description" content="Size swap and zram correctly on a 2 GB to 8 GB Linux VPS: swap file setup, swappiness tuning and zram-generator config that reduces OOM kills." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://licenbase.com/blog/size-swap-zram-2gb-8gb-linux-vps-guide" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LicenBase" />
+  <meta property="og:title" content="Swap and Zram Sizing for 2 GB to 8 GB VPS" />
+  <meta property="og:description" content="Size swap and zram correctly on a 2 GB to 8 GB Linux VPS: swap file setup, swappiness tuning and zram-generator config that reduces OOM kills." />
+  <meta property="og:url" content="https://licenbase.com/blog/size-swap-zram-2gb-8gb-linux-vps-guide" />
+  <meta property="og:image" content="https://licenbase.com/assets/img/og/blog-size-swap-zram-2gb-8gb-linux-vps-guide.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Swap and zram sizing chart for 2 GB, 4 GB and 8 GB Linux VPS servers showing recommended swap file sizes" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-12-24" />
+  <meta property="article:modified_time" content="2026-12-24" />
+  <meta property="article:section" content="Guide" />
+  <meta property="article:author" content="LicenBase" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://licenbase.com/assets/img/og/blog-size-swap-zram-2gb-8gb-linux-vps-guide.png" />
+  <meta name="twitter:image:alt" content="Swap and zram sizing chart for 2 GB, 4 GB and 8 GB Linux VPS servers showing recommended swap file sizes" />
+  <meta name="twitter:title" content="Swap and Zram Sizing for 2 GB to 8 GB VPS" />
+  <meta name="twitter:description" content="Size swap and zram correctly on a 2 GB to 8 GB Linux VPS: swap file setup, swappiness tuning and zram-generator config that reduces OOM kills." />
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://licenbase.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://licenbase.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to Size Swap and Zram on 2 GB to 8 GB Linux VPS", "item": "https://licenbase.com/blog/size-swap-zram-2gb-8gb-linux-vps-guide"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Size Swap and Zram on 2 GB to 8 GB Linux VPS", "description": "Size swap and zram correctly on a 2 GB to 8 GB Linux VPS: swap file setup, swappiness tuning and zram-generator config that reduces OOM kills.", "image": ["https://licenbase.com/assets/img/og/blog-size-swap-zram-2gb-8gb-linux-vps-guide.png"], "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "LicenBase", "url": "https://licenbase.com/"}, "publisher": {"@type": "Organization", "name": "LicenBase", "logo": {"@type": "ImageObject", "url": "https://licenbase.com/assets/img/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://licenbase.com/blog/size-swap-zram-2gb-8gb-linux-vps-guide"}, "articleSection": "Guide", "inLanguage": "en", "wordCount": 1437}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much swap should a 2 GB Linux VPS have?", "acceptedAnswer": {"@type": "Answer", "text": "A common starting point is a 2 GB swap file on a 2 GB node, optionally paired with about 1 GB of zram. Then watch the si and so columns in vmstat and OOM messages in dmesg: add more swap if the node spikes regularly, or trim it if swap is barely touched."}}, {"@type": "Question", "name": "Is zram better than a swap file on a VPS?", "acceptedAnswer": {"@type": "Answer", "text": "They solve different problems. zram compresses swapped pages inside RAM, so it is fast but still consumes memory. A disk swap file adds capacity once RAM is exhausted but is slower. Many small nodes use both: zram at a higher swap priority and a disk swap file as overflow."}}, {"@type": "Question", "name": "Can I enable swap inside an OpenVZ or LXC container?", "acceptedAnswer": {"@type": "Answer", "text": "Usually no. OpenVZ and most container-based setups do not allow swapon inside the container because the host node manages swap. KVM and other full-virtualization VPS can create and enable their own swap file normally."}}, {"@type": "Question", "name": "What swappiness value should I use on a VPS?", "acceptedAnswer": {"@type": "Answer", "text": "Many servers run well with vm.swappiness between 10 and 30 so active pages stay in RAM. When zram is the primary swap device a higher value such as 60 to 100 makes sense because pages go to compressed RAM. Since Linux 5.8 the accepted range is 0 to 200."}}, {"@type": "Question", "name": "How do I make swap permanent after a reboot?", "acceptedAnswer": {"@type": "Answer", "text": "Add the swap file to /etc/fstab, for example /swapfile none swap sw 0 0. For zram, use zram-generator with a configuration file in /etc/systemd/zram-generator.conf so the compressed device and its swap area are recreated at every boot."}}]}</script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192x192.png?v=2" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/favicon-512x512.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0a0f1d" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+
+    <!-- Fonts (Optimized Non-Blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggexSg.woff2" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" /></noscript>
+
+  <!-- Swiper (Non-Blocking) -->
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" /></noscript>
+
+  <!-- Precompiled Production CSS -->
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=1" />
+  <link rel="stylesheet" href="/assets/css/styles.min.css?v=2" />
+</head>
+
+<body class="bg-white font-sans text-navy antialiased">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MWQQGP5R" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ============ 01 · TOP BAR ============ -->
+  <div class="lb-topbar">
+    <div class="lb-shell">
+
+
+      <header id="site-header" class="lb-header">
+        <div class="lb-header-inner">
+          <!-- Logo -->
+          <a href="/" class="lb-logo" aria-label="LicenBase home">
+            <img src="/assets/img/logo.png" alt="LicenBase" class="lb-logo-img" width="250" height="100" fetchpriority="high" decoding="async" />
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="lb-nav" aria-label="Main navigation">
+            <!-- Hosting -->
+            <div class="lb-drop lb-drop--mega">
+              <button type="button" class="lb-nav-link" data-drop aria-haspopup="true" aria-expanded="false">
+                Licenses <i data-lucide="chevron-down" class="h-3.5 w-3.5" aria-hidden="true"></i>
+              </button>
+              <div class="lb-drop-panel">
+                                <div class="lb-mega-tiles">
+                  <a href="/cpanel-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/cpanel.svg" alt="cPanel License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>cPanel License</span>
+                  </a>
+                  <a href="/litespeed-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/litespeed.svg" alt="LiteSpeed License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>LiteSpeed License</span>
+                  </a>
+                  <a href="/plesk-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/plesk.svg" alt="Plesk License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Plesk License</span>
+                  </a>
+                  <a href="/whmcs-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/whmcs.png" alt="WHMCS License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>WHMCS License</span>
+                  </a>
+                  <a href="/cloudlinux-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/cloudlinux.png" alt="CloudLinux License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>CloudLinux License</span>
+                  </a>
+                  <a href="/virtualizor-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/virtualizor.png" alt="Virtualizor License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Virtualizor License</span>
+                  </a>
+                  <a href="/sitepad-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/sitepad.png" alt="SitePad License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>SitePad License</span>
+                  </a>
+                  <a href="/whmreseller-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/whmreseller.png" alt="WHMReseller License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>WHMReseller License</span>
+                  </a>
+                  <a href="/softaculous-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/softaculous.png" alt="Softaculous License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Softaculous License</span>
+                  </a>
+                  <a href="/jetbackup-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/jetbackup.png" alt="JetBackup License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>JetBackup License</span>
+                  </a>
+                  <a href="/imunify360-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/imunify360.png" alt="Imunify360 License" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Imunify360 License</span>
+                  </a>
+                  <a href="/webuzo-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/webuzo.png" alt="Webuzo Control Panel" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>Webuzo Control Panel</span>
+                  </a>
+                  <a href="/wp-squared-license" class="lb-mega-tile flex items-center gap-2.5">
+                    <img src="/assets/img/icons/wp-squared.svg" alt="WP Squared" class="h-4 w-4 shrink-0 object-contain"  width="16" height="16" decoding="async" loading="lazy" />
+                    <span>WP Squared</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hosting mega menu -->
+            <div class="lb-drop lb-drop--mega">
+              <button type="button" class="lb-nav-link" data-drop aria-haspopup="true" aria-expanded="false">
+                Hosting <i data-lucide="chevron-down" class="h-3.5 w-3.5" aria-hidden="true"></i>
+              </button>
+              <div class="lb-drop-panel">
+                <div class="lb-mega-tiles">
+                  <a href="/shared-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="globe" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Shared Hosting<small class="block text-xs font-normal text-gray-500">Monthly, yearly &amp; lifetime</small></span>
+                  </a>
+                  <a href="/reseller-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="users" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Reseller Hosting<small class="block text-xs font-normal text-gray-500">Monthly, yearly &amp; lifetime</small></span>
+                  </a>
+                  <a href="/business-email" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="mail" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Business Email<small class="block text-xs font-normal text-gray-500">Email on your own domain</small></span>
+                  </a>
+                  <a href="/n8n-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="workflow" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>n8n Hosting<small class="block text-xs font-normal text-gray-500">Host your own n8n</small></span>
+                  </a>
+                  <a href="/openclaw-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="bot" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>OpenClaw Hosting<small class="block text-xs font-normal text-gray-500">Host your own OpenClaw</small></span>
+                  </a>
+                  <a href="/hermes-agent-hosting" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="bot" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Hermes Agent Hosting<small class="block text-xs font-normal text-gray-500">Host your own Hermes Agent</small></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- VPS mega menu -->
+            <div class="lb-drop lb-drop--mega">
+              <button type="button" class="lb-nav-link" data-drop aria-haspopup="true" aria-expanded="false">
+                VPS <i data-lucide="chevron-down" class="h-3.5 w-3.5" aria-hidden="true"></i>
+              </button>
+              <div class="lb-drop-panel">
+                <div class="lb-mega-tiles">
+                  <a href="/managed-vps" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="server" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Managed VPS<small class="block text-xs font-normal text-gray-500">cPanel &amp; license included</small></span>
+                  </a>
+                  <a href="/unmanaged-vps" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="terminal" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Unmanaged VPS<small class="block text-xs font-normal text-gray-500">Root access, no license</small></span>
+                  </a>
+                  <a href="/port-25-open-vps" class="lb-mega-tile flex items-center gap-2.5">
+                    <i data-lucide="mail" class="h-4 w-4 shrink-0 text-brand" aria-hidden="true"></i>
+                    <span>Port 25 Open VPS<small class="block text-xs font-normal text-gray-500">Outbound port 25 open</small></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <a href="/deals" class="lb-nav-link lb-nav-link--plain">Deals</a>
+            <a href="/blog/" class="lb-nav-link lb-nav-link--plain text-brand font-bold" aria-current="page">Blog</a>
+            <a href="/tools/" class="lb-nav-link lb-nav-link--plain">Tools</a>
+            <a href="/contact" class="lb-nav-link lb-nav-link--plain">Contact</a>
+          </nav>
+
+          <!-- Right actions -->
+          <div class="lb-header-actions">
+            <a href="/products" class="lb-header-signin">All Products</a>
+            <a href="https://dashboard.licenbase.com/clientarea.php" class="lb-btn lb-btn--primary lb-header-cta">Dashboard</a>
+            <button id="menu-open" type="button" class="lb-icon-btn lb-menu-toggle" aria-label="Open menu">
+              <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <main id="main">
+
+  <section class="border-b border-gray-200 bg-mist py-12 lg:py-16">
+    <div class="lb-shell">
+      <div class="max-w-3xl">
+        <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500">
+          <a href="/" class="transition hover:text-brand">Home</a>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-gray-400"></i>
+          <a href="/blog/" class="transition hover:text-brand">Blog</a>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-gray-400"></i>
+          <span class="text-brand">Guide</span>
+        </nav>
+        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand">Guide</span>
+        <h1 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl lg:text-5xl">How to Size Swap and Zram on 2 GB to 8 GB Linux VPS</h1>
+        <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
+          <span>By <span class="font-semibold text-navy">LicenBase Team</span></span>
+          <span>Published <time datetime="2026-12-24">December 24, 2026</time></span>
+          
+          <span>8 min read</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 lg:py-16">
+    <div class="lb-shell">
+      <div class="grid gap-12 lg:grid-cols-[1fr_300px]">
+        <div class="min-w-0 max-w-3xl">
+          <figure>
+            <img src="/assets/img/blog/size-swap-zram-2gb-8gb-linux-vps-guide-feature.webp" alt="Swap and zram sizing chart for 2 GB, 4 GB and 8 GB Linux VPS servers showing recommended swap file sizes" width="1200" height="630" class="w-full rounded-2xl border border-gray-200" fetchpriority="high" decoding="async" />
+          </figure>
+          <article class="mt-10 space-y-10 leading-relaxed text-gray-700">
+<p class="text-lg text-gray-600">Small <strong>Linux VPS</strong> nodes rarely run out of memory at a steady pace; they run out in bursts when a backup starts, a PHP-FPM pool spikes or a package update unpacks. Sizing <strong>swap and zram</strong> correctly on a 2 GB to 8 GB server gives the kernel room to breathe instead of letting the OOM killer pick a process. This guide covers the numbers, the commands and the tuning that actually matters.</p>
+
+<figure class="my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-900/5 p-2"><img src="/assets/img/blog/size-swap-zram-2gb-8gb-linux-vps-guide-1.svg" alt="Swap and zram sizing chart for 2 GB, 4 GB and 8 GB Linux VPS servers showing recommended swap file sizes" width="800" height="420" class="w-full h-auto rounded-lg shadow-sm" loading="lazy"><figcaption class="text-xs text-gray-500 text-center mt-2 px-2">Starting points for swap and zram on 2 GB, 4 GB and 8 GB VPS nodes; measure real pressure before increasing them.</figcaption></figure>
+
+<section class="space-y-4">
+<h2 id="1-why-small-vps-nodes-need-swap-and-zram" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">1. Why Small VPS Nodes Need Swap and Zram</h2>
+<p>Linux uses free RAM as a disk cache, so a healthy server often looks like it has almost no memory left. Problems appear when an application asks for memory that is not free: the kernel can either reclaim cache, push idle pages to swap, or kill a process.</p>
+<ul class="list-disc pl-6 space-y-2 text-gray-700">
+  <li><strong>Swap file:</strong> a file on the VPS disk (SSD or NVMe) that extends RAM. It is slower than memory but keeps a process alive during a spike instead of triggering an OOM kill.</li>
+  <li><strong>Zram:</strong> a compressed block device that lives in RAM. Pages moved there are compressed, typically to a fraction of their original size, and stay fast. The trade-off is that it still uses physical memory.</li>
+  <li><strong>What to expect:</strong> the OOM killer is a last resort. Swap gives the administration room to fix the leak or add workers.</li>
+</ul>
+</section>
+
+<section class="space-y-4">
+<h2 id="2-swap-size-rules-of-thumb-for-2-gb-to-8-gb" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">2. Swap Size Rules of Thumb for 2 GB to 8 GB</h2>
+<p>The table below is a starting point for typical hosting workloads. Treat it as a baseline and adjust with the measurements in section 6.</p>
+<div class="overflow-x-auto">
+<table class="min-w-full border border-gray-200 text-sm text-left">
+  <thead class="bg-gray-100 text-gray-900">
+    <tr>
+      <th class="px-4 py-2 border-b">VPS RAM</th>
+      <th class="px-4 py-2 border-b">Swap file</th>
+      <th class="px-4 py-2 border-b">Zram (zstd)</th>
+      <th class="px-4 py-2 border-b">Typical use</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-gray-200 text-gray-700">
+    <tr>
+      <td class="px-4 py-2 font-medium">2 GB</td>
+      <td class="px-4 py-2">2 GB</td>
+      <td class="px-4 py-2">1 GB</td>
+      <td class="px-4 py-2">Small control-panel node, a few sites, control panel overhead</td>
+    </tr>
+    <tr>
+      <td class="px-4 py-2 font-medium">4 GB</td>
+      <td class="px-4 py-2">2 to 4 GB</td>
+      <td class="px-4 py-2">1 to 2 GB</td>
+      <td class="px-4 py-2">Reseller node with a few dozen WordPress sites</td>
+    </tr>
+    <tr>
+      <td class="px-4 py-2 font-medium">8 GB</td>
+      <td class="px-4 py-2">4 GB</td>
+      <td class="px-4 py-2">2 GB</td>
+      <td class="px-4 py-2">Busy shared node; spillover for PHP-FPM and MySQL spikes</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Do not forget that a swap file sits on your VPS disk: keep at least 10 to 15 percent of the disk free for normal operation. On a 40 GB disk, a 4 GB swap file plus logs can be tight.</p>
+</section>
+
+<section class="space-y-4">
+<h2 id="3-create-and-persist-a-swap-file" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">3. Create and Persist a Swap File</h2>
+<p>Check what is active first, then create the file. The example uses 4 GB; substitute 2G for a 2 GB node.</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code># What is active right now?
+swapon --show
+free -h
+
+# Create the swap file (fallocate is instant on ext4 and xfs)
+fallocate -l 4G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=4096 status=progress
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+
+# Confirm it is on
+swapon --show
+free -h</code></pre>
+<p>Make it survive a reboot by adding one line to <code>/etc/fstab</code>:</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>echo '/swapfile none swap sw 0 0' &gt;&gt; /etc/fstab
+mount -a   # verifies there are no syntax errors in fstab</code></pre>
+<p>If you later resize the file, turn swap off first with <code>swapoff /swapfile</code>, recreate it, then enable it again.</p>
+</section>
+
+<section class="space-y-4">
+<h2 id="4-tune-swappiness-and-cache-pressure" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">4. Tune swappiness and Cache Pressure</h2>
+<p><code>vm.swappiness</code> tells the kernel how willing it is to move pages to swap versus reclaiming file cache. The default is 60; since Linux 5.8 values up to 200 are accepted. Read the current value, test a lower one, then make it persistent:</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>sysctl vm.swappiness
+sysctl -w vm.swappiness=20
+sysctl -w vm.vfs_cache_pressure=50
+
+cat &gt;/etc/sysctl.d/99-swap.conf &lt;&lt;'EOF'
+vm.swappiness=20
+vm.vfs_cache_pressure=50
+EOF
+sysctl --system</code></pre>
+<p>How to choose the number:</p>
+<ul class="list-disc pl-6 space-y-2 text-gray-700">
+  <li><strong>10 to 30:</strong> a good default for a disk swap file on a busy hosting node. It keeps active pages in RAM and avoids early swapping.</li>
+  <li><strong>60 to 100:</strong> sensible when zram is the primary swap device, because the pages go to fast compressed RAM instead of disk.</li>
+  <li><strong>0:</strong> avoid on production VPS. It does not disable swap and can leave the kernel in a corner during a memory spike.</li>
+</ul>
+<p><code>vm.vfs_cache_pressure=50</code> lets the kernel keep directory and inode cache longer, which helps servers with many small files such as mail spools and WordPress uploads.</p>
+</section>
+
+<section class="space-y-4">
+<h2 id="5-set-up-zram-compression" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">5. Set Up Zram Compression</h2>
+<p>Zram creates a compressed block device in RAM. You can create one manually to test, then add persistence with zram-generator.</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code># Load the module and create a 2 GB compressed zram device
+modprobe zram
+zramctl --find --size 2048M --algorithm zstd
+mkswap /dev/zram0
+swapon -p 100 /dev/zram0
+
+# Check device and priorities (zram should sit above disk swap)
+zramctl
+swapon --show</code></pre>
+<p>The swap priority of 100 means the kernel uses zram before the disk swap file, which typically has priority -2. To make it persistent on Ubuntu, Debian or Fedora, install the generator and write a small config:</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code># Package name: systemd-zram-generator on Ubuntu/Debian; zram-generator on Fedora
+cat &gt;/etc/systemd/zram-generator.conf &lt;&lt;'EOF'
+[zram0]
+zram-size = min(ram / 2, 2048)
+compression-algorithm = zstd
+swap-priority = 100
+EOF
+systemctl daemon-reload
+systemctl start systemd-zram-setup@zram0.service
+swapon --show</code></pre>
+<p>Keep zram at about half of RAM and never more than 2 GB on these small nodes. Because compressed pages still occupy physical memory, an oversized zram device can push a busy 2 GB server back into OOM territory.</p>
+</section>
+
+<section class="space-y-4">
+<h2 id="6-check-whether-swap-is-actually-helping" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">6. Check Whether Swap Is Actually Helping</h2>
+<p>After a day of normal traffic, look at three signals before changing anything else:</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code># si (swap in) and so (swap out) should mostly be 0 when the node is idle
+vmstat 1 10
+
+# Memory pressure stall information (kernels with CONFIG_PSI)
+cat /proc/pressure/memory
+
+# Any OOM kills?
+dmesg -T | grep -i -E "oom|killed process" | tail -20</code></pre>
+<ul class="list-disc pl-6 space-y-2 text-gray-700">
+  <li><strong>si and so stay near zero, no OOM messages:</strong> the node is comfortable. Leave the settings alone.</li>
+  <li><strong>si and so appear in bursts during backups or updates:</strong> normal, and zram at a higher priority will absorb most of it.</li>
+  <li><strong>Continuous swapping plus OOM kills:</strong> memory is genuinely short. Find the leaking process (often an unlimited PHP-FPM pool or a runaway MySQL query) before increasing swap again.</li>
+</ul>
+</section>
+
+<section class="space-y-4">
+<h2 id="7-common-mistakes-and-licensing-notes" style="scroll-margin-top:7rem" class="text-2xl font-bold text-gray-900 mt-8 mb-3">7. Common Mistakes and Licensing Notes</h2>
+<p>The same handful of mistakes show up on small VPS nodes:</p>
+<ul class="list-disc pl-6 space-y-2 text-gray-700">
+  <li><strong>Using swap to hide a leak.</strong> A PHP-FPM pool with no memory limit will grow until swap is full too. Set a sane <code>pm.max_children</code> and a memory limit first.</li>
+  <li><strong>Forgetting the fstab line.</strong> Swap works until the first reboot, then the OOM killer returns silently.</li>
+  <li><strong>Rebuilding the swap file while it is active.</strong> Run <code>swapoff /swapfile</code> before changing its size, otherwise the kernel keeps using the old space.</li>
+  <li><strong>Trying swapon inside an OpenVZ or LXC container.</strong> Container-based VPS usually cannot manage swap; the host node does that for you.</li>
+</ul>
+<p>Once the node is stable, make sure the licensed stack on top of it is sized for the same 2 GB to 8 GB budget. LicenBase provides <strong>independent automated IP-based licensing</strong> for a <a href="/cpanel-license" class="text-blue-600 font-semibold hover:underline">cPanel &amp; WHM license</a>, <a href="/cloudlinux-license" class="text-blue-600 font-semibold hover:underline">CloudLinux license</a> and <a href="/virtualizor-license" class="text-blue-600 font-semibold hover:underline">Virtualizor license</a>; it is not an official vendor partnership. Digital licenses are non-refundable once delivered, and a non-working key reported within 72 hours is replaced or credited. Read the <a href="/license-policy" class="text-blue-600 font-semibold hover:underline">license policy</a>, <a href="/refund-policy" class="text-blue-600 font-semibold hover:underline">refund policy</a>, <a href="/deals" class="text-blue-600 font-semibold hover:underline">combo deals</a> or <a href="/contact" class="text-blue-600 font-semibold hover:underline">contact support</a> for help sizing a node.</p>
+</section>
+<section class="space-y-4"><h2 id="faq" style="scroll-margin-top:7rem" class="font-display text-2xl font-bold tracking-tight text-navy">Frequently asked questions</h2><div class="lb-stagger mt-6 space-y-3">
+        <div class="lb-faq lb-faq-active rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-1" class="lb-faq-btn" type="button" aria-expanded="true" aria-controls="faq-answer-1">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">How much swap should a 2 GB Linux VPS have?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-1" class="lb-faq-panel lb-faq-open" role="region" aria-labelledby="faq-question-1">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">A common starting point is a 2 GB swap file on a 2 GB node, optionally paired with about 1 GB of zram. Then watch the si and so columns in vmstat and OOM messages in dmesg: add more swap if the node spikes regularly, or trim it if swap is barely touched.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lb-faq rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-2" class="lb-faq-btn" type="button" aria-expanded="false" aria-controls="faq-answer-2">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">Is zram better than a swap file on a VPS?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-2" class="lb-faq-panel" role="region" aria-labelledby="faq-question-2">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">They solve different problems. zram compresses swapped pages inside RAM, so it is fast but still consumes memory. A disk swap file adds capacity once RAM is exhausted but is slower. Many small nodes use both: zram at a higher swap priority and a disk swap file as overflow.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lb-faq rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-3" class="lb-faq-btn" type="button" aria-expanded="false" aria-controls="faq-answer-3">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">Can I enable swap inside an OpenVZ or LXC container?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-3" class="lb-faq-panel" role="region" aria-labelledby="faq-question-3">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">Usually no. OpenVZ and most container-based setups do not allow swapon inside the container because the host node manages swap. KVM and other full-virtualization VPS can create and enable their own swap file normally.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lb-faq rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-4" class="lb-faq-btn" type="button" aria-expanded="false" aria-controls="faq-answer-4">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">What swappiness value should I use on a VPS?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-4" class="lb-faq-panel" role="region" aria-labelledby="faq-question-4">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">Many servers run well with vm.swappiness between 10 and 30 so active pages stay in RAM. When zram is the primary swap device a higher value such as 60 to 100 makes sense because pages go to compressed RAM. Since Linux 5.8 the accepted range is 0 to 200.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lb-faq rounded-2xl border border-gray-200 bg-white shadow-sm transition">
+          <button id="faq-question-5" class="lb-faq-btn" type="button" aria-expanded="false" aria-controls="faq-answer-5">
+            <span class="lb-faq-icon-wrap"><i data-lucide="help-circle" class="h-5 w-5" aria-hidden="true"></i></span>
+            <span class="lb-faq-question">How do I make swap permanent after a reboot?</span>
+            <span class="lb-faq-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lb-faq-icon h-5 w-5"></i></span>
+          </button>
+          <div id="faq-answer-5" class="lb-faq-panel" role="region" aria-labelledby="faq-question-5">
+            <div class="lb-faq-answer-wrap">
+              <p class="lb-faq-answer">Add the swap file to /etc/fstab, for example /swapfile none swap sw 0 0. For zram, use zram-generator with a configuration file in /etc/systemd/zram-generator.conf so the compressed device and its swap area are recreated at every boot.</p>
+            </div>
+          </div>
+        </div>
+</div></section>
+
+          </article>
+          <div class="mt-12 flex flex-wrap items-center gap-2 border-t border-gray-200 pt-6">
+            <span class="mr-2 text-sm font-bold text-navy">Share this article</span>
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Flicenbase.com%2Fblog%2Fsize-swap-zram-2gb-8gb-linux-vps-guide&amp;text=How%20to%20Size%20Swap%20and%20Zram%20on%202%20GB%20to%208%20GB%20Linux%20VPS" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-brand/30 hover:text-brand"><i data-lucide="twitter" class="h-3.5 w-3.5"></i>X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flicenbase.com%2Fblog%2Fsize-swap-zram-2gb-8gb-linux-vps-guide" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-brand/30 hover:text-brand"><i data-lucide="linkedin" class="h-3.5 w-3.5"></i>LinkedIn</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flicenbase.com%2Fblog%2Fsize-swap-zram-2gb-8gb-linux-vps-guide" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-brand/30 hover:text-brand"><i data-lucide="facebook" class="h-3.5 w-3.5"></i>Facebook</a><a href="mailto:?subject=How%20to%20Size%20Swap%20and%20Zram%20on%202%20GB%20to%208%20GB%20Linux%20VPS&amp;body=https%3A%2F%2Flicenbase.com%2Fblog%2Fsize-swap-zram-2gb-8gb-linux-vps-guide" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-brand/30 hover:text-brand"><i data-lucide="mail" class="h-3.5 w-3.5"></i>Email</a>
+          </div>
+        </div>
+
+        <aside>
+          <div class="space-y-6 lg:sticky lg:top-28">
+            <nav id="toc" aria-label="Table of contents" class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500">In this article</h2>
+              <div class="mt-3 space-y-0.5"><a href="#1-why-small-vps-nodes-need-swap-and-zram" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">1. Why Small VPS Nodes Need Swap and Zram</a><a href="#2-swap-size-rules-of-thumb-for-2-gb-to-8-gb" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">2. Swap Size Rules of Thumb for 2 GB to 8 GB</a><a href="#3-create-and-persist-a-swap-file" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">3. Create and Persist a Swap File</a><a href="#4-tune-swappiness-and-cache-pressure" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">4. Tune swappiness and Cache Pressure</a><a href="#5-set-up-zram-compression" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">5. Set Up Zram Compression</a><a href="#6-check-whether-swap-is-actually-helping" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">6. Check Whether Swap Is Actually Helping</a><a href="#7-common-mistakes-and-licensing-notes" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">7. Common Mistakes and Licensing Notes</a><a href="#faq" class="block rounded-lg px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-brandSoft hover:text-brand">Frequently asked questions</a></div>
+            </nav>
+            <div class="rounded-2xl border border-gray-200 bg-mist p-5 shadow-sm">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500">Related licenses</h2>
+              <ul class="mt-3 space-y-1"><li><a href="/cpanel-license" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-navy transition hover:bg-brandSoft hover:text-brand">cPanel License<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></li><li><a href="/cloudlinux-license" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-navy transition hover:bg-brandSoft hover:text-brand">CloudLinux License<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></li><li><a href="/virtualizor-license" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-navy transition hover:bg-brandSoft hover:text-brand">Virtualizor License<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></li></ul>
+              <a href="/products" class="lb-btn lb-btn--primary mt-4 w-full text-center">Browse all licenses</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 bg-mist py-12 lg:py-16">
+    <div class="lb-shell">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-navy">Keep reading</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="/blog/best-license-stack-100-account-shared-node" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/best-license-stack-100-account-shared-node-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">Guide</span>
+                <span class="text-gray-400 font-medium">5 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">Best License Stack for 100-Account Shared Hosting Nodes</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Architect a stable 100-account shared hosting server with cPanel, CloudLinux OS, LiteSpeed, Imunify360, and JetBackup 5 at $0.145/account.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 22, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/how-license-ip-changes-reissues-work-vps" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/how-license-ip-changes-reissues-work-vps-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">Guide</span>
+                <span class="text-gray-400 font-medium">4 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">How License IP Changes &amp; Reissues Work When Scaling a VPS</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Step-by-step guide to reissuing IP-bound cPanel, CloudLinux, LiteSpeed, and WHMCS licenses cleanly when scaling or migrating a VPS.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 21, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/wp-squared-license-managed-wordpress-stack" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/wp-squared-license-managed-wordpress-stack-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">Guide</span>
+                <span class="text-gray-400 font-medium">5 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">WP Squared License: Managed WordPress Hosting Stack on cPanel</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Launch a dedicated managed WordPress hosting stack with a $4.00/mo WP Squared license, tenant isolation, WP-CLI, and staging.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 17, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/whmreseller-master-alpha-reseller-license" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/whmreseller-master-alpha-reseller-license-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">Guide</span>
+                <span class="text-gray-400 font-medium">6 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">WHMReseller Plugin License: Master &amp; Alpha Reseller Setup</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Enable Master and Alpha reseller tiers on cPanel & WHM with a $1.50/mo WHMReseller license, ACL controls, and built-in migrations.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 16, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/reseller-hosting-profit-margin-license-stack" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/reseller-hosting-profit-margin-license-stack-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">Guide</span>
+                <span class="text-gray-400 font-medium">6 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">Reseller Hosting Profit Margin &amp; License Stack Blueprint</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">Model your reseller hosting profit margin with real license stack costs, package pricing math and markup rules that hold as you scale.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 15, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+        <a href="/blog/sitepad-website-builder-license-resellers" data-card-index="0" class="lb-blog-card group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-brand/30 hover:shadow-lg">
+          <img src="/assets/img/blog/sitepad-website-builder-license-resellers-thumb.webp" alt="" width="640" height="336" class="aspect-[1200/630] w-full object-cover" loading="lazy" decoding="async" />
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-mist px-2.5 py-1 font-bold text-brand uppercase tracking-wider">Guide</span>
+                <span class="text-gray-400 font-medium">6 min read</span>
+              </div>
+              <h2 class="mt-3 font-display text-lg font-bold text-navy transition-colors group-hover:text-brand">SitePad Website Builder License for Shared &amp; Reseller Hosting</h2>
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">SitePad server license at $5/mo or $55/yr covers every account on your node; enduser plans run $12–$36/yr for 1 to 10 sites.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+              <span class="font-medium text-gray-400">December 15, 2026</span>
+              <span class="inline-flex items-center gap-1 font-bold text-brand">Read article <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer id="footer" class="border-t border-gray-200 bg-white pt-16 pb-12 text-sm text-gray-500">
+    <div class="lb-shell">
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+        <!-- Col 1: Brand -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="/" class="inline-block" aria-label="LicenBase home">
+            <img src="/assets/img/logo.png" alt="LicenBase" class="lb-footer-logo h-18 w-auto" width="250" height="100" loading="lazy" decoding="async" />
+          </a>
+          <p class="text-xs text-gray-500 leading-relaxed max-w-sm">
+            LicenBase is the trusted software licensing platform for web hosts, enterprises, and digital agencies. Fast, automated, authentic license deployment.
+          </p>
+          <div class="flex items-center gap-2 text-xs font-semibold text-gray-600">
+            <i data-lucide="mail" class="h-4 w-4 text-brand"></i>
+            <a href="mailto:support@licenbase.com" class="transition hover:text-brand">support@licenbase.com</a>
+          </div>
+        </div>
+
+        <!-- Col 2: Popular Licenses -->
+        <div class="space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-navy">Popular Licenses</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/cpanel-license" class="transition hover:text-brand">cPanel &amp; WHM</a></li>
+            <li><a href="/litespeed-license" class="transition hover:text-brand">LiteSpeed Web Server</a></li>
+            <li><a href="/plesk-license" class="transition hover:text-brand">Plesk Control Panel</a></li>
+            <li><a href="/cloudlinux-license" class="transition hover:text-brand">CloudLinux OS</a></li>
+            <li><a href="/whmcs-license" class="transition hover:text-brand">WHMCS Billing</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Tools & Panels -->
+        <div class="space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-navy">Panels &amp; Utilities</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/virtualizor-license" class="transition hover:text-brand">Virtualizor VPS</a></li>
+            <li><a href="/imunify360-license" class="transition hover:text-brand">Imunify360 Security</a></li>
+            <li><a href="/jetbackup-license" class="transition hover:text-brand">JetBackup 5</a></li>
+            <li><a href="/softaculous-license" class="transition hover:text-brand">Softaculous</a></li>
+            <li><a href="/sitepad-license" class="transition hover:text-brand">SitePad Builder</a></li>
+          </ul>
+          <h3 class="pt-3 font-display text-xs font-bold uppercase tracking-wider text-navy">Hosting &amp; VPS</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/managed-vps" class="transition hover:text-brand">Managed VPS</a></li>
+            <li><a href="/unmanaged-vps" class="transition hover:text-brand">Unmanaged VPS</a></li>
+            <li><a href="/port-25-open-vps" class="transition hover:text-brand">Port 25 Open VPS</a></li>
+            <li><a href="/shared-hosting" class="transition hover:text-brand">Shared Hosting</a></li>
+            <li><a href="/reseller-hosting" class="transition hover:text-brand">Reseller Hosting</a></li>
+            <li><a href="/business-email" class="transition hover:text-brand">Business Email</a></li>
+            <li><a href="/n8n-hosting" class="transition hover:text-brand">n8n Hosting</a></li>
+            <li><a href="/openclaw-hosting" class="transition hover:text-brand">OpenClaw Hosting</a></li>
+            <li><a href="/hermes-agent-hosting" class="transition hover:text-brand">Hermes Agent Hosting</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Legal & Policies -->
+        <div class="space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-navy">Legal &amp; Policies</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/terms-of-service" class="transition hover:text-brand">Terms of Service</a></li>
+            <li><a href="/privacy-policy" class="transition hover:text-brand">Privacy Policy</a></li>
+            <li><a href="#cookie-settings" data-cookie-settings class="transition hover:text-brand">Cookie Settings</a></li>
+            <li><a href="/refund-policy" class="transition hover:text-brand">Refund Policy</a></li>
+            <li><a href="/license-policy" class="transition hover:text-brand">License Policy</a></li>
+            <li><a href="/blog/" class="transition hover:text-brand">Blog</a></li>
+            <li><a href="/tools/" class="transition hover:text-brand">Network Tools</a></li>
+            <li><a href="/about" class="transition hover:text-brand">About Us</a></li>
+            <li><a href="/contact" class="transition hover:text-brand">Contact</a></li>
+            <li><a href="https://dashboard.licenbase.com/submitticket.php" class="transition hover:text-brand">Support Center</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-8 text-xs text-gray-500 sm:flex-row">
+        <p>© 2026 LicenBase. All rights reserved. Registered trademark of genuine software licenses.</p>
+        <p class="flex items-center gap-1"><i data-lucide="lock" class="h-3.5 w-3.5 text-accent"></i> 256-Bit SSL Encrypted &amp; Non-Refundable Digital Provisioning</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="mobile-menu" class="pointer-events-none fixed inset-0 z-[60] lg:hidden" aria-hidden="true" inert>
+    <div id="drawer-backdrop" class="absolute inset-0 bg-navy/50 opacity-0 backdrop-blur-sm transition-opacity duration-300"></div>
+    <div id="drawer" class="absolute right-0 top-0 flex h-full w-[85%] max-w-sm translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out">
+      <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+        <a href="/" class="inline-block" aria-label="LicenBase home">
+          <img src="/assets/img/logo.png" alt="LicenBase" class="h-8 w-auto" width="70" height="28" loading="lazy" decoding="async" />
+        </a>
+        <button id="menu-close" type="button" aria-label="Close menu" class="grid h-9 w-9 place-items-center rounded-lg text-gray-500 transition hover:bg-mist hover:text-navy">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <nav class="flex-1 overflow-y-auto overscroll-contain px-5 py-4" aria-label="Mobile navigation" data-lenis-prevent>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-400">Browse</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="/products" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">All Products</a></li>
+          <li><a href="/deals" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Combo Deals</a></li>
+          <li><a href="/blog/" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Blog</a></li>
+          <li><a href="/tools/" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Tools</a></li>
+          <li><a href="/contact" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Contact</a></li>
+        </ul>
+        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-400">VPS</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="/managed-vps" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Managed VPS</a></li>
+          <li><a href="/unmanaged-vps" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Unmanaged VPS</a></li>
+          <li><a href="/port-25-open-vps" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Port 25 Open VPS</a></li>
+        </ul>
+        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-400">Hosting</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="/shared-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Shared Hosting</a></li>
+          <li><a href="/reseller-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Reseller Hosting</a></li>
+          <li><a href="/business-email" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Business Email</a></li>
+          <li><a href="/n8n-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">n8n Hosting</a></li>
+          <li><a href="/openclaw-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">OpenClaw Hosting</a></li>
+          <li><a href="/hermes-agent-hosting" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Hermes Agent Hosting</a></li>
+        </ul>
+        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-400">Licenses</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="/cpanel-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">cPanel & WHM</a></li>
+          <li><a href="/litespeed-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">LiteSpeed Web Server</a></li>
+          <li><a href="/plesk-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Plesk Control Panel</a></li>
+          <li><a href="/whmcs-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">WHMCS License</a></li>
+          <li><a href="/cloudlinux-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">CloudLinux OS</a></li>
+          <li><a href="/virtualizor-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Virtualizor</a></li>
+          <li><a href="/imunify360-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Imunify360</a></li>
+          <li><a href="/jetbackup-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">JetBackup</a></li>
+          <li><a href="/softaculous-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Softaculous</a></li>
+          <li><a href="/sitepad-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">SitePad</a></li>
+          <li><a href="/whmreseller-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">WHM Reseller</a></li>
+          <li><a href="/webuzo-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">Webuzo Panel</a></li>
+          <li><a href="/wp-squared-license" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">WP Squared</a></li>
+        </ul>
+        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-400">Account</p>
+        <ul class="mt-3 space-y-1">
+          <li><a href="https://dashboard.licenbase.com/clientarea.php" class="lb-mobile-link block rounded-xl bg-brand px-3 py-3 text-center text-[15px] font-semibold text-white transition hover:bg-brandDeep">Dashboard</a></li>
+          <li><a href="/products" class="lb-mobile-link block rounded-xl px-3 py-2.5 font-semibold text-navy transition hover:bg-mist">All Products</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Lucide Icons & Scripts -->
+  <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"></script>
+
+  <!-- Lazy-Loaded Tawk.to Live Chat -->
+  <script>
+    function loadTawk() {
+      if (window.tawkLoaded) return;
+      window.tawkLoaded = true;
+      window.Tawk_API = window.Tawk_API || {};
+      window.Tawk_LoadStart = new Date();
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/6aa54c1357bdd83448ee36a5/1k2ar2bta';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    }
+    window.loadTawk = loadTawk;
+    ['scroll', 'keydown', 'touchstart', 'mousemove', 'click'].forEach(function(e) {
+      window.addEventListener(e, loadTawk, { once: true, passive: true });
+    });
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(function() { setTimeout(loadTawk, 3500); });
+    } else {
+      setTimeout(loadTawk, 4000);
+    }
+  </script>
+
+  <script defer src="/assets/js/main.min.js?v=2"></script>
+</body>
+</html>
