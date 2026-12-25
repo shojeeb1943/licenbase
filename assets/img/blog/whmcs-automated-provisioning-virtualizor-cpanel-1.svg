@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">WHMCS Automated Provisioning: Virtualizor &amp; cPanel Flow</text>
+  <text x="400" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">End-to-end API provisioning from paid invoice to live KVM VPS or cPanel hosting account</text>
+
+  <!-- Step 1: Client Order & Payment -->
+  <rect x="34" y="88" width="166" height="180" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="34" y="88" width="166" height="34" rx="10" fill="#2563eb"/>
+  <rect x="34" y="110" width="166" height="12" fill="#2563eb"/>
+  <text x="117" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. ORDER &amp; INVOICE</text>
+  <text x="46" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">WHMCS Billing Core</text>
+  <text x="46" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Client selects product</text>
+  <text x="46" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Gateway marks Paid</text>
+  <text x="46" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Server Group picks node</text>
+  <text x="46" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Triggers ModuleCreate</text>
+  <text x="46" y="252" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Cron &amp; Instant Hooks</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="200" y1="178" x2="226" y2="178" stroke="#64748b" stroke-width="2"/>
+  <polygon points="226,173 236,178 226,183" fill="#64748b"/>
+
+  <!-- Step 2: API Dispatch -->
+  <rect x="236" y="88" width="166" height="180" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+  <rect x="236" y="88" width="166" height="34" rx="10" fill="#6366f1"/>
+  <rect x="236" y="110" width="166" height="12" fill="#6366f1"/>
+  <text x="319" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. API DISPATCH</text>
+  <text x="248" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Authenticated TLS Calls</text>
+  <text x="248" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Port 4085: Virtualizor</text>
+  <text x="248" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• API Key + API Pass</text>
+  <text x="248" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Port 2087: cPanel WHM</text>
+  <text x="248" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Scoped WHM API Token</text>
+  <text x="248" y="252" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#4338ca">CSF Allowlist Required</text>
+
+  <!-- Arrow 2 -> 3 & 4 -->
+  <line x1="402" y1="145" x2="432" y2="145" stroke="#64748b" stroke-width="2"/>
+  <polygon points="432,140 442,145 432,150" fill="#64748b"/>
+  <line x1="402" y1="225" x2="432" y2="225" stroke="#64748b" stroke-width="2"/>
+  <polygon points="432,220 442,225 432,230" fill="#64748b"/>
+
+  <!-- Step 3: Virtualizor Node -->
+  <rect x="442" y="88" width="166" height="90" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="442" y="88" width="166" height="28" rx="10" fill="#f59e0b"/>
+  <rect x="442" y="106" width="166" height="10" fill="#f59e0b"/>
+  <text x="525" y="107" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">3A. VIRTUALIZOR VPS</text>
+  <text x="454" y="135" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Allocates IP from pool</text>
+  <text x="454" y="153" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Clones OS template</text>
+  <text x="454" y="170" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Boots KVM/LXC + VNC</text>
+
+  <!-- Step 3B: cPanel WHM Node -->
+  <rect x="442" y="186" width="166" height="90" rx="10" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+  <rect x="442" y="186" width="166" height="28" rx="10" fill="#0ea5e9"/>
+  <rect x="442" y="204" width="166" height="10" fill="#0ea5e9"/>
+  <text x="525" y="205" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">3B. CPANEL &amp; WHM</text>
+  <text x="454" y="233" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Matches WHM package</text>
+  <text x="454" y="251" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Creates DNS &amp; Home dir</text>
+  <text x="454" y="268" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">AutoSSL &amp; SSO Ready</text>
+
+  <!-- Arrow to Step 4 -->
+  <line x1="608" y1="178" x2="626" y2="178" stroke="#64748b" stroke-width="2"/>
+  <polygon points="626,173 636,178 626,183" fill="#64748b"/>
+
+  <!-- Step 4: Lifecycle Sync -->
+  <rect x="636" y="88" width="130" height="188" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="636" y="88" width="130" height="34" rx="10" fill="#10b981"/>
+  <rect x="636" y="110" width="130" height="12" fill="#10b981"/>
+  <text x="701" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. LIFECYCLE</text>
+  <text x="646" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Ongoing Sync</text>
+  <text x="646" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Welcome email</text>
+  <text x="646" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Usage stats</text>
+  <text x="646" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Auto suspend</text>
+  <text x="646" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Unsuspend</text>
+  <text x="646" y="234" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Terminate</text>
+  <text x="646" y="260" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Zero manual work</text>
+
+  <!-- Summary Banner -->
+  <rect x="34" y="302" width="732" height="74" rx="12" fill="#0f172a"/>
+  <text x="400" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">FULL AUTOMATION LICENSE STACK PRICING VIA LICENBASE</text>
+  <text x="400" y="354" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">WHMCS ($4/mo or $20 one-time) + Virtualizor Node ($3.50/mo) + cPanel VPS ($4/mo)</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Independent automated IP-based licensing via LicenBase — model margins at /tools/whmcs-license-calculator/</text>
+</svg>
