@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Fix MariaDB/MySQL Crash Loop &amp; InnoDB Corruption</text>
+  <text x="400" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Safe four-stage recovery sequence to snapshot raw tablespaces, dump data, and stabilize memory</text>
+
+  <!-- Step 1 -->
+  <rect x="34" y="88" width="166" height="186" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <rect x="34" y="88" width="166" height="34" rx="10" fill="#ef4444"/>
+  <rect x="34" y="110" width="166" height="12" fill="#ef4444"/>
+  <text x="117" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. STOP &amp; TRIAGE</text>
+  <text x="46" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Find Crash Root Cause</text>
+  <text x="46" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• journalctl -u mariadb</text>
+  <text x="46" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check OOM in dmesg -T</text>
+  <text x="46" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Check df -h &amp; df -i</text>
+  <text x="46" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Copy /var/lib/mysql</text>
+  <text x="46" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">Never skip cold backup</text>
+
+  <line x1="200" y1="181" x2="226" y2="181" stroke="#64748b" stroke-width="2"/>
+  <polygon points="226,176 236,181 226,186" fill="#64748b"/>
+
+  <!-- Step 2 -->
+  <rect x="236" y="88" width="166" height="186" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="236" y="88" width="166" height="34" rx="10" fill="#f59e0b"/>
+  <rect x="236" y="110" width="166" height="12" fill="#f59e0b"/>
+  <text x="319" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. FORCE RECOVERY</text>
+  <text x="248" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Read-Only Boot Ladder</text>
+  <text x="248" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Start at level 1, not 6</text>
+  <text x="248" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• 1-3: skip corrupt pages</text>
+  <text x="248" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• 4-6: skip redo/undo logs</text>
+  <text x="248" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Keep innodb_purge=0</text>
+  <text x="248" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Lowest level that starts</text>
+
+  <line x1="402" y1="181" x2="428" y2="181" stroke="#64748b" stroke-width="2"/>
+  <polygon points="428,176 438,181 428,186" fill="#64748b"/>
+
+  <!-- Step 3 -->
+  <rect x="438" y="88" width="166" height="186" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="438" y="88" width="166" height="34" rx="10" fill="#2563eb"/>
+  <rect x="438" y="110" width="166" height="12" fill="#2563eb"/>
+  <text x="521" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. DUMP &amp; REBUILD</text>
+  <text x="450" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Clean Tablespace Export</text>
+  <text x="450" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• mysqldump per database</text>
+  <text x="450" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Fresh mysql_install_db</text>
+  <text x="450" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Remove recovery line</text>
+  <text x="450" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Re-import clean SQL</text>
+  <text x="450" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Or restore via JetBackup 5</text>
+
+  <line x1="604" y1="181" x2="626" y2="181" stroke="#64748b" stroke-width="2"/>
+  <polygon points="626,176 636,181 626,186" fill="#64748b"/>
+
+  <!-- Step 4 -->
+  <rect x="636" y="88" width="130" height="186" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="636" y="88" width="130" height="34" rx="10" fill="#10b981"/>
+  <rect x="636" y="110" width="130" height="12" fill="#10b981"/>
+  <text x="701" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. HARDEN RAM</text>
+  <text x="646" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Prevent Next Crash</text>
+  <text x="646" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Size buffer_pool</text>
+  <text x="646" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Cap max_conn</text>
+  <text x="646" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• MySQL Governor</text>
+  <text x="646" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Verify mysqlcheck</text>
+  <text x="646" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Stable InnoDB node</text>
+
+  <!-- Summary Banner -->
+  <rect x="34" y="302" width="732" height="74" rx="12" fill="#0f172a"/>
+  <text x="400" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">GOLDEN RULE: NEVER LEAVE innodb_force_recovery ENABLED IN PRODUCTION</text>
+  <text x="400" y="354" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">Level 4+ skips crash-recovery checks and risks permanent data loss — dump, rebuild, and remove it immediately</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Independent automated IP-based licensing via LicenBase — size RAM safely with /tools/mysql-ram-calculator/</text>
+</svg>

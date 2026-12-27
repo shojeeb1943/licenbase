@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">VPS Bandwidth Overages: How to Cap &amp; Monitor Traffic</text>
+  <text x="400" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Four control layers to track egress in real time, enforce tenant caps, cache assets, and block bots</text>
+
+  <!-- Layer 1 -->
+  <rect x="34" y="88" width="168" height="186" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="34" y="88" width="168" height="34" rx="10" fill="#2563eb"/>
+  <rect x="34" y="110" width="168" height="12" fill="#2563eb"/>
+  <text x="118" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. MONITOR EGRESS</text>
+  <text x="46" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Real-Time &amp; Monthly</text>
+  <text x="46" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• vnstat -m / vnstat -d</text>
+  <text x="46" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• iftop -nNP live flows</text>
+  <text x="46" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• ss -tunap top sockets</text>
+  <text x="46" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• 80% / 90% alert hooks</text>
+  <text x="46" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Catch spikes early</text>
+
+  <!-- Layer 2 -->
+  <rect x="222" y="88" width="168" height="186" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+  <rect x="222" y="88" width="168" height="34" rx="10" fill="#6366f1"/>
+  <rect x="222" y="110" width="168" height="12" fill="#6366f1"/>
+  <text x="306" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. HARD/SOFT CAPS</text>
+  <text x="234" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Virtualizor &amp; WHM</text>
+  <text x="234" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Virtualizor VM TB limit</text>
+  <text x="234" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Shape Mbps on overage</text>
+  <text x="234" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• whmapi1 limitbw per acct</text>
+  <text x="234" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• tc / wondershaper cap</text>
+  <text x="234" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#4338ca">Stop runaway tenants</text>
+
+  <!-- Layer 3 -->
+  <rect x="410" y="88" width="168" height="186" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="410" y="88" width="168" height="34" rx="10" fill="#f59e0b"/>
+  <rect x="410" y="110" width="168" height="12" fill="#f59e0b"/>
+  <text x="494" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. CACHE &amp; CDN</text>
+  <text x="422" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Shrink Origin Bytes</text>
+  <text x="422" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• LiteSpeed Brotli/Gzip</text>
+  <text x="422" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Offload media to CDN</text>
+  <text x="422" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Long static Cache-Control</text>
+  <text x="422" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Block hotlink video/PDF</text>
+  <text x="422" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Cut origin egress 50-80%</text>
+
+  <!-- Layer 4 -->
+  <rect x="598" y="88" width="168" height="186" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="598" y="88" width="168" height="34" rx="10" fill="#10b981"/>
+  <rect x="598" y="110" width="168" height="12" fill="#10b981"/>
+  <text x="682" y="110" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. BLOCK ABUSE</text>
+  <text x="610" y="142" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">WAF &amp; Malware Control</text>
+  <text x="610" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Imunify360 DoS/bot rules</text>
+  <text x="610" y="180" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Rate-limit AI scrapers</text>
+  <text x="610" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Stop outbound UDP flood</text>
+  <text x="610" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">• Audit backup S3 egress</text>
+  <text x="610" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Zero surprise overage bills</text>
+
+  <!-- Summary Banner -->
+  <rect x="34" y="302" width="732" height="74" rx="12" fill="#0f172a"/>
+  <text x="400" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#93c5fd">MONTHLY EGRESS MATH: SUSTAINED MBIT/S TO TERABYTES</text>
+  <text x="400" y="354" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#e2e8f0">10 Mbps continuous = ~3.2 TB/mo  |  50 Mbps continuous = ~16.2 TB/mo  |  100 Mbps = ~32.4 TB/mo</text>
+
+  <text x="400" y="405" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#64748b">Independent automated IP-based licensing via LicenBase — model transfer at /tools/bandwidth-cost-calculator/</text>
+</svg>
