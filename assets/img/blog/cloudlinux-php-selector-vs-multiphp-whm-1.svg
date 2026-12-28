@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">CloudLinux PHP Selector vs cPanel MultiPHP Manager</title>
+  <desc id="desc">Comparison of PHP Selector, a per-user CloudLinux feature using alt-php builds, and cPanel MultiPHP Manager, an admin tool assigning EasyApache PHP versions per domain.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">PHP Selector vs MultiPHP Manager on a cPanel VPS</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">One is user-driven per account; the other is admin-driven per domain</text>
+
+  <rect x="30" y="92" width="350" height="276" rx="16" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+  <text x="52" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#065f46">CloudLinux PHP Selector</text>
+  <text x="52" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#047857">Each cPanel user chooses</text>
+  <circle cx="60" cy="180" r="3.5" fill="#047857"/>
+  <text x="72" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">alt-php builds, 5.6 through 8.4</text>
+  <circle cx="60" cy="210" r="3.5" fill="#047857"/>
+  <text x="72" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Toggles extensions per account</text>
+  <circle cx="60" cy="240" r="3.5" fill="#047857"/>
+  <text x="72" y="245" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Works with CageFS and LVE</text>
+  <circle cx="60" cy="270" r="3.5" fill="#047857"/>
+  <text x="72" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Client self-service, fewer tickets</text>
+  <circle cx="60" cy="300" r="3.5" fill="#047857"/>
+  <text x="72" y="305" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Comes with CloudLinux ($4.00/mo)</text>
+  <text x="52" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Best for shared and reseller nodes</text>
+
+  <circle cx="400" cy="230" r="24" fill="#0f172a"/>
+  <text x="400" y="237" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">vs</text>
+
+  <rect x="420" y="92" width="350" height="276" rx="16" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="442" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a">cPanel MultiPHP Manager</text>
+  <text x="442" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">WHM administrator chooses</text>
+  <circle cx="450" cy="180" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">ea-php packages via EasyApache 4</text>
+  <circle cx="450" cy="210" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">One PHP version per domain</text>
+  <circle cx="450" cy="240" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="245" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">MultiPHP INI Editor for limits</text>
+  <circle cx="450" cy="270" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Extensions installed system-wide</text>
+  <circle cx="450" cy="300" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="305" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Included with cPanel &amp; WHM</text>
+  <text x="442" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Best for admin-managed domains</text>
+
+  <text x="40" y="398" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Typical setup: MultiPHP Manager sets the default version, PHP Selector lets the client switch later.</text>
+</svg>

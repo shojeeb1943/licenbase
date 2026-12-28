@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">SSH too many authentication failures</title>
+  <desc id="desc">Diagram of six SSH key attempts, where each rejected key counts as a failed authentication, reaching MaxAuthTries and causing the server to disconnect.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Why SSH says: Too many authentication failures</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Every key the agent offers counts as an attempt — the right key may never be reached</text>
+
+  <text x="50" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">ssh-agent loaded with several keys</text>
+  <text x="750" y="112" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">each rejected key = 1 failed attempt</text>
+
+  <rect x="50" y="124" width="110" height="78" rx="12" fill="#fee2e2" stroke="#f87171" stroke-width="1.5"/>
+  <text x="105" y="152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">key 1</text>
+  <text x="105" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#b91c1c">rejected</text>
+
+  <rect x="168" y="124" width="110" height="78" rx="12" fill="#fee2e2" stroke="#f87171" stroke-width="1.5"/>
+  <text x="223" y="152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">key 2</text>
+  <text x="223" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#b91c1c">rejected</text>
+
+  <rect x="286" y="124" width="110" height="78" rx="12" fill="#fee2e2" stroke="#f87171" stroke-width="1.5"/>
+  <text x="341" y="152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">key 3</text>
+  <text x="341" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#b91c1c">rejected</text>
+
+  <rect x="404" y="124" width="110" height="78" rx="12" fill="#fee2e2" stroke="#f87171" stroke-width="1.5"/>
+  <text x="459" y="152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">key 4</text>
+  <text x="459" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#b91c1c">rejected</text>
+
+  <rect x="522" y="124" width="110" height="78" rx="12" fill="#fee2e2" stroke="#f87171" stroke-width="1.5"/>
+  <text x="577" y="152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">key 5</text>
+  <text x="577" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#b91c1c">rejected</text>
+
+  <rect x="640" y="124" width="110" height="78" rx="12" fill="#b91c1c"/>
+  <text x="695" y="152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">key 6</text>
+  <text x="695" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#fecaca">disconnect</text>
+
+  <path d="M400 202 V222" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <path d="M400 226 l9 0 l-9 12 l-9 -12 z" fill="#94a3b8"/>
+
+  <text x="400" y="256" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#991b1b">Received disconnect: Too many authentication failures</text>
+  <text x="400" y="276" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">sshd default MaxAuthTries = 6 per connection</text>
+
+  <rect x="30" y="292" width="365" height="94" rx="14" fill="#d1fae5" stroke="#34d399" stroke-width="1.5"/>
+  <text x="46" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#065f46">Client fix: offer only the right key</text>
+  <text x="46" y="340" font-family="Consolas, Menlo, monospace" font-size="12" fill="#065f46">ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes</text>
+  <text x="46" y="360" font-family="Consolas, Menlo, monospace" font-size="12" fill="#065f46">ssh-add -l    then    ssh-add -D</text>
+  <text x="46" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#047857">~/.ssh/config: IdentitiesOnly yes</text>
+
+  <rect x="405" y="292" width="365" height="94" rx="14" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="421" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">Server fix: right key still rejected</text>
+  <text x="421" y="340" font-family="Consolas, Menlo, monospace" font-size="12" fill="#1e3a8a">chmod 700 ~/.ssh &amp;&amp; chmod 600 authorized_keys</text>
+  <text x="421" y="360" font-family="Consolas, Menlo, monospace" font-size="12" fill="#1e3a8a">chown -R user:user ~/.ssh &amp;&amp; restorecon -Rv ~/.ssh</text>
+  <text x="421" y="378" font-family="Consolas, Menlo, monospace" font-size="12" fill="#1e3a8a">sshd -T | grep -i maxauthtries</text>
+
+  <text x="40" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Fix the client first; raising MaxAuthTries only hides the cause.</text>
+</svg>
