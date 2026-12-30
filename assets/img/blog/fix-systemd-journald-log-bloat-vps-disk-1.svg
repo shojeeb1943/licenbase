@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Where log bloat fills a small VPS disk</title>
+  <desc id="desc">Horizontal bar chart comparing typical /var/log offenders: systemd journal, Apache logs, Nginx access log, rotated archives and PHP-FPM error logs.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Where log bloat fills a small VPS disk</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Relative size of the usual /var/log offenders — measure yours before cleaning</text>
+
+  <text x="290" y="127" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1e293b">systemd-journald (/var/log/journal)</text>
+  <rect x="300" y="112" width="380" height="22" rx="6" fill="#6366f1"/>
+
+  <text x="290" y="171" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Apache access logs + domlogs</text>
+  <rect x="300" y="156" width="330" height="22" rx="6" fill="#ef4444"/>
+
+  <text x="290" y="215" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Nginx access.log</text>
+  <rect x="300" y="200" width="250" height="22" rx="6" fill="#f59e0b"/>
+
+  <text x="290" y="259" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Rotated .1 and .gz archives</text>
+  <rect x="300" y="244" width="190" height="22" rx="6" fill="#94a3b8"/>
+
+  <text x="290" y="303" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1e293b">PHP-FPM / error logs</text>
+  <rect x="300" y="288" width="110" height="22" rx="6" fill="#34d399"/>
+
+  <text x="40" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Fix in order:</text>
+  <text x="40" y="358" font-family="Consolas, Menlo, monospace" font-size="12" fill="#334155">journalctl --vacuum-size=200M   →   cap SystemMaxUse in journald.conf</text>
+  <text x="40" y="378" font-family="Consolas, Menlo, monospace" font-size="12" fill="#334155">logrotate: daily · rotate 14 · compress + postrotate reload</text>
+  <text x="40" y="398" font-family="Consolas, Menlo, monospace" font-size="12" fill="#334155">truncate -s 0 access.log  →  then check lsof +L1 for deleted files</text>
+</svg>

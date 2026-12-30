@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">WP Squared vs Plesk WordPress Toolkit</title>
+  <desc id="desc">Two cards comparing WP Squared, a standalone WordPress hosting platform, with Plesk WordPress Toolkit, a WordPress extension inside a full Plesk hosting panel.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">WP Squared vs Plesk WordPress Toolkit</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">A WordPress-only platform versus WordPress tools inside a full hosting panel</text>
+
+  <rect x="30" y="92" width="350" height="276" rx="16" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+  <text x="52" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#065f46">WP Squared</text>
+  <text x="52" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#047857">Standalone WordPress platform</text>
+  <circle cx="60" cy="180" r="3.5" fill="#047857"/>
+  <text x="72" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Built by the cPanel team</text>
+  <circle cx="60" cy="210" r="3.5" fill="#047857"/>
+  <text x="72" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">No standard cPanel needed</text>
+  <circle cx="60" cy="240" r="3.5" fill="#047857"/>
+  <text x="72" y="245" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Container isolation per site</text>
+  <circle cx="60" cy="270" r="3.5" fill="#047857"/>
+  <text x="72" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">1-click staging · built-in WP-CLI</text>
+  <circle cx="60" cy="300" r="3.5" fill="#047857"/>
+  <text x="72" y="305" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">$4.00/mo Enterprise license</text>
+  <text x="52" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Best for WordPress-only nodes</text>
+
+  <circle cx="400" cy="230" r="24" fill="#0f172a"/>
+  <text x="400" y="237" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">vs</text>
+
+  <rect x="420" y="92" width="350" height="276" rx="16" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="442" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a">Plesk + WordPress Toolkit</text>
+  <text x="442" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">WordPress inside a full panel</text>
+  <circle cx="450" cy="180" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Toolkit extension on Plesk</text>
+  <circle cx="450" cy="210" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Updates, hardening, clones</text>
+  <circle cx="450" cy="240" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="245" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Mail, DNS and databases too</text>
+  <circle cx="450" cy="270" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Reseller service plans</text>
+  <circle cx="450" cy="300" r="3.5" fill="#1d4ed8"/>
+  <text x="462" y="305" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1e293b">Panel from $2.50/mo (VPS)</text>
+  <text x="442" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Best for mixed hosting stacks</text>
+
+  <text x="40" y="398" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Both licenses are charged per server IP — cost grows with nodes, not with the number of WordPress sites.</text>
+</svg>
