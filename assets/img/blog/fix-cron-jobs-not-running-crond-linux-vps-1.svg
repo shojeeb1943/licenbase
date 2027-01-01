@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Cron job not running: check in this order</title>
+  <desc id="desc">Five-step checklist for silent cron failures on a Linux VPS: service status, crontab, permissions, environment and logs.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Cron job not running? Check in this order</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Five checks that explain almost every silent cron failure on a Linux VPS</text>
+
+  <rect x="40" y="96" width="720" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="68" cy="118" r="14" fill="#1e3a8a"/>
+  <text x="68" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text x="96" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Service</text>
+  <text x="96" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">systemctl status crond (or cron) — a stopped or failed daemon runs nothing</text>
+
+  <rect x="40" y="148" width="720" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="68" cy="170" r="14" fill="#1e3a8a"/>
+  <text x="68" y="175" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text x="96" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Crontab</text>
+  <text x="96" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">installed for the right user? trailing newline? escape % signs as \%</text>
+
+  <rect x="40" y="200" width="720" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="68" cy="222" r="14" fill="#1e3a8a"/>
+  <text x="68" y="227" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text x="96" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Permissions</text>
+  <text x="96" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">user crontab 600 owned by user · /etc/cron.d root:root 644 · restorecon -Rv</text>
+
+  <rect x="40" y="252" width="720" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="68" cy="274" r="14" fill="#1e3a8a"/>
+  <text x="68" y="279" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text x="96" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Environment</text>
+  <text x="96" y="287" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">cron PATH is /usr/bin:/bin · add SHELL=/bin/bash · use absolute paths</text>
+
+  <rect x="40" y="304" width="720" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="68" cy="326" r="14" fill="#1e3a8a"/>
+  <text x="68" y="331" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text x="96" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Logs</text>
+  <text x="96" y="339" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">/var/log/cron or journalctl -u crond · no CRON line = the job never fired</text>
+
+  <text x="40" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Test exactly as cron runs it:</text>
+  <text x="40" y="398" font-family="Consolas, Menlo, monospace" font-size="12" fill="#334155">sudo -u user env -i HOME=/home/user SHELL=/bin/sh PATH=/usr/bin:/bin /bin/sh -c '...'</text>
+</svg>

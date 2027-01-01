@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">2027 hosting license budget in six steps</title>
+  <desc id="desc">Six cards: inventory server IPs, price each stack, forecast node growth, compare combo vs standalone, build a renewal calendar, add a 10 percent buffer.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">2027 hosting license budget in six steps</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">From a server IP inventory to a padded annual number finance can approve</text>
+
+  <rect x="30" y="96" width="350" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="64" cy="126" r="16" fill="#1e3a8a"/>
+  <text x="64" y="131" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">1</text>
+  <text x="92" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Inventory</text>
+  <text x="92" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">every server IP and its licences</text>
+
+  <rect x="420" y="96" width="350" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="454" cy="126" r="16" fill="#1e3a8a"/>
+  <text x="454" y="131" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">2</text>
+  <text x="482" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Price each stack</text>
+  <text x="482" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">current product-page rates, per IP</text>
+
+  <rect x="30" y="192" width="350" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="64" cy="222" r="16" fill="#1e3a8a"/>
+  <text x="64" y="227" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">3</text>
+  <text x="92" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Forecast growth</text>
+  <text x="92" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">base + new nodes - retired nodes</text>
+
+  <rect x="420" y="192" width="350" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="454" cy="222" r="16" fill="#1e3a8a"/>
+  <text x="454" y="227" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">4</text>
+  <text x="482" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Combo or standalone</text>
+  <text x="482" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Ultimate VPS $14.50 vs $19.00 separate</text>
+
+  <rect x="30" y="288" width="350" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="64" cy="318" r="16" fill="#1e3a8a"/>
+  <text x="64" y="323" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">5</text>
+  <text x="92" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Renewal calendar</text>
+  <text x="92" y="342" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">renewal dates + migration overlap</text>
+
+  <rect x="420" y="288" width="350" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="454" cy="318" r="16" fill="#1e3a8a"/>
+  <text x="454" y="323" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">6</text>
+  <text x="482" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Add a buffer</text>
+  <text x="482" y="342" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">10% contingency, review quarterly</text>
+
+  <text x="40" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Prices shown are examples from LicenBase product pages at the time of writing — confirm current rates before locking a budget.</text>
+</svg>

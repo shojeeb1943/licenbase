@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">LicenBase combo deals compared</title>
+  <desc id="desc">Two stacks: Special Basic VPS at $12.00 per month with six licenses, Ultimate VPS at $14.50 per month with eight licenses including CloudLinux and JetBackup.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">LicenBase combo deals: what is inside each stack</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">One monthly price per server IP — Special Basic vs Ultimate Package (VPS shown)</text>
+
+  <rect x="30" y="92" width="350" height="292" rx="16" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="50" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a">Special Basic – VPS</text>
+  <text x="50" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">$12.00/mo · 6 licenses</text>
+  <rect x="50" y="156" width="310" height="30" rx="8" fill="#dbeafe"/>
+  <text x="64" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e3a8a">cPanel &amp; WHM license – VPS</text>
+  <rect x="50" y="192" width="310" height="30" rx="8" fill="#dbeafe"/>
+  <text x="64" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e3a8a">LiteSpeed license – 2 Core</text>
+  <rect x="50" y="228" width="310" height="30" rx="8" fill="#dbeafe"/>
+  <text x="64" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e3a8a">Imunify360 security license</text>
+  <rect x="50" y="264" width="310" height="30" rx="8" fill="#dbeafe"/>
+  <text x="64" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e3a8a">WHMReseller license</text>
+  <rect x="50" y="300" width="310" height="30" rx="8" fill="#dbeafe"/>
+  <text x="64" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e3a8a">Softaculous auto-installer</text>
+  <rect x="50" y="336" width="310" height="30" rx="8" fill="#dbeafe"/>
+  <text x="64" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e3a8a">SitePad website builder</text>
+
+  <rect x="420" y="92" width="350" height="292" rx="16" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+  <text x="440" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#065f46">Ultimate Package – VPS</text>
+  <text x="440" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#047857">$14.50/mo · 8 licenses</text>
+  <rect x="440" y="154" width="310" height="24" rx="7" fill="#dbeafe"/>
+  <text x="452" y="171" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1e3a8a">cPanel &amp; WHM license – VPS</text>
+  <rect x="440" y="182" width="310" height="24" rx="7" fill="#d1fae5" stroke="#34d399" stroke-width="1.5"/>
+  <text x="452" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#065f46">CloudLinux OS license  (added)</text>
+  <rect x="440" y="210" width="310" height="24" rx="7" fill="#dbeafe"/>
+  <text x="452" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1e3a8a">LiteSpeed license – 2 Core</text>
+  <rect x="440" y="238" width="310" height="24" rx="7" fill="#dbeafe"/>
+  <text x="452" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1e3a8a">Imunify360 security suite</text>
+  <rect x="440" y="266" width="310" height="24" rx="7" fill="#d1fae5" stroke="#34d399" stroke-width="1.5"/>
+  <text x="452" y="283" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#065f46">JetBackup 5 Enterprise  (added)</text>
+  <rect x="440" y="294" width="310" height="24" rx="7" fill="#dbeafe"/>
+  <text x="452" y="311" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1e3a8a">WHMReseller Pro license</text>
+  <rect x="440" y="322" width="310" height="24" rx="7" fill="#dbeafe"/>
+  <text x="452" y="339" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1e3a8a">Softaculous auto-installer</text>
+  <rect x="440" y="350" width="310" height="24" rx="7" fill="#dbeafe"/>
+  <text x="452" y="367" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1e3a8a">SitePad website builder</text>
+
+  <text x="40" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Dedicated variants exist for both tiers ($15.50 and $18.50/mo). Prices as listed on LicenBase at the time of writing.</text>
+</svg>
