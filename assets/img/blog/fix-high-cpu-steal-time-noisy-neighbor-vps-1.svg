@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Fixing high CPU steal time on a Linux VPS</title>
+  <desc id="desc">Four steps: measure steal time with top, vmstat and sar; rule out your own workload; collect evidence; then choose a fix such as dedicated vCPU, node migration or rethinking the plan.</desc>
+  <rect width="800" height="420" rx="16" fill="#f8fafc"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">High CPU steal time (%st) on a Linux VPS</text>
+  <text x="40" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Steal is time the host gave to another guest — measure it before you blame your own stack</text>
+
+  <rect x="24" y="100" width="170" height="200" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="38" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">1 · Measure</text>
+  <text x="38" y="156" font-family="Consolas, Menlo, monospace" font-size="11" fill="#334155">top -b -n1 | head -5</text>
+  <text x="38" y="174" font-family="Consolas, Menlo, monospace" font-size="11" fill="#334155">vmstat 1 5</text>
+  <text x="38" y="192" font-family="Consolas, Menlo, monospace" font-size="11" fill="#334155">sar -u 1 5</text>
+  <text x="38" y="210" font-family="Consolas, Menlo, monospace" font-size="11" fill="#334155">mpstat -P ALL 1 2</text>
+  <text x="38" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Watch the %st and st</text>
+  <text x="38" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">columns for 5+ minutes</text>
+
+  <path d="M198 198 l10 0 l-10 12 l-10 -12 z" fill="#94a3b8"/>
+
+  <rect x="212" y="100" width="170" height="200" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="226" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#b45309">2 · Rule out yourself</text>
+  <text x="226" y="156" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#334155">ps -eo pid,pcpu,comm</text>
+  <text x="226" y="171" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#334155">  --sort=-pcpu | head</text>
+  <text x="226" y="190" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#334155">uptime</text>
+  <text x="226" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Own CPU low + %st high</text>
+  <text x="226" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">= neighbour on the host</text>
+  <text x="226" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">High %wa instead?</text>
+  <text x="226" y="271" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">That is a disk problem</text>
+
+  <path d="M386 198 l10 0 l-10 12 l-10 -12 z" fill="#94a3b8"/>
+
+  <rect x="400" y="100" width="176" height="200" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="414" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f766e">3 · Collect evidence</text>
+  <text x="414" y="156" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#334155">vmstat 1 300 &gt;</text>
+  <text x="414" y="171" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#334155">  /tmp/steal.log</text>
+  <text x="414" y="189" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#334155">systemd-detect-virt</text>
+  <text x="414" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Log the UTC window,</text>
+  <text x="414" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">node IP and service tag</text>
+  <text x="414" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Numbers beat "it feels</text>
+  <text x="414" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">slow at noon"</text>
+
+  <path d="M580 198 l10 0 l-10 12 l-10 -12 z" fill="#94a3b8"/>
+
+  <rect x="594" y="100" width="176" height="200" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="608" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#065f46">4 · Apply a fix</text>
+  <text x="608" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">Ask for node migration</text>
+  <text x="608" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">Move to dedicated vCPU</text>
+  <text x="608" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">Cut your own peak load</text>
+  <text x="608" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">Add caching in front</text>
+  <text x="608" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Then re-measure %st</text>
+
+  <rect x="30" y="322" width="740" height="52" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="46" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#92400e">Steal time is charged to the hypervisor, not to your VPS usage.</text>
+  <text x="46" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#a16207">Tuning sysctl, adding swap or killing idle processes will not lower a %st that comes from a busy neighbour.</text>
+</svg>
